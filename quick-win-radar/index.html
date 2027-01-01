@@ -202,7 +202,89 @@ tr.flag td{color:var(--rust)}
 .note{font-size:13px;color:var(--slate)}
 .sect{margin-top:26px}
 
+/* Live run log */
+.log{display:none;background:var(--ink);color:#C9CBD2;border-radius:12px;padding:14px 18px;margin:0 0 16px;font-size:13px;line-height:1.7;max-height:190px;overflow:auto}
+.log.on{display:block}
+.log div{display:grid;grid-template-columns:70px 1fr auto;gap:12px;animation:fadein .2s}
+.log time{color:#7C7F88;font-variant-numeric:tabular-nums}
+.log b{color:#fff;font-weight:600}
+.log .amt{font-family:var(--display);font-weight:700;color:var(--gold2);font-variant-numeric:tabular-nums}
+.log .ok{color:#2FBF88}
+@keyframes fadein{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.dots{display:flex;gap:5px;margin-top:5px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line);transition:background .15s}
+.dots i.p{background:#8FD3B6}
+.dots i.f{background:var(--rust)}
+.qr.live{cursor:default;animation:fadein .2s}
+
+/* How it works */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.step{position:relative;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;min-height:168px;transition:border-color .2s,box-shadow .2s}
+.step:hover{border-color:#C9CBD2}
+.step[aria-pressed="true"]{border-color:var(--gold2);box-shadow:0 0 0 3px var(--goldlt)}
+.step:not(:last-child)::after{content:"";position:absolute;right:-12px;top:34px;width:12px;height:2px;background:var(--line)}
+.step.lit{border-color:var(--gold2);background:linear-gradient(180deg,#FFFCF6,#fff)}
+.step.lit:not(:last-child)::after{background:var(--gold2)}
+.step .n{font-family:var(--display);font-weight:800;font-size:13px;color:var(--gold);display:flex;align-items:center;gap:8px}
+.step .n .sp{width:14px;height:14px;border-radius:50%;border:2px solid var(--goldln);border-top-color:var(--gold);display:none;animation:spin .7s linear infinite}
+.step.busy .n .sp{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.step h3{margin:0;font-family:var(--display);font-size:16px;font-weight:700;line-height:1.25}
+.tools{display:flex;flex-wrap:wrap;gap:5px}
+.tool{font-size:11.5px;font-weight:600;border-radius:6px;padding:2px 7px;background:var(--line2);color:var(--slate)}
+.tool.ai{background:var(--ink);color:#fff}
+.tool.hu{background:var(--leaflt);color:var(--leaf)}
+.step .out{margin-top:auto;font-family:var(--display);font-weight:700;font-size:15px;color:var(--text);min-height:22px;font-variant-numeric:tabular-nums}
+.step .out small{display:block;font-family:var(--body);font-weight:500;font-size:12px;color:var(--mute)}
+.sd{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.sd h3{font-family:var(--display);font-size:19px;margin:0 0 6px}
+.sd p{margin:0 0 10px;color:var(--slate)}
+.sd dl{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;margin:12px 0 0;font-size:13.5px}
+.sd dt{color:var(--mute);font-weight:600}
+.sd dd{margin:0}
+.code{background:var(--ink);color:#DADCE2;border-radius:10px;padding:14px 16px;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow:auto;max-height:260px;margin:0}
+.code .k{color:var(--gold2)}
+.day{display:grid;gap:0}
+.day div{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--line2);font-size:14px}
+.day div:last-child{border-bottom:0}
+.day time{font-family:var(--display);font-weight:700;color:var(--gold)}
+.day span b{font-weight:600}
+.calc{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start}
+.sl{display:grid;gap:16px}
+.sl label{display:grid;gap:6px;font-size:13.5px;color:var(--slate)}
+.sl label span{display:flex;justify-content:space-between}
+.sl label b{font-family:var(--display);color:var(--text);font-variant-numeric:tabular-nums}
+.sl input[type=range]{accent-color:var(--gold);width:100%}
+.res{background:var(--ink);color:#E9EAED;border-radius:12px;padding:20px 22px;display:grid;gap:14px}
+.res .big{font-family:var(--display);font-size:40px;font-weight:800;color:#fff;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.res .big small{font-size:15px;color:#9A9DA6;font-weight:500;letter-spacing:0}
+.res .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px;color:#9A9DA6}
+.res .two b{display:block;font-family:var(--display);font-size:20px;color:#fff;font-variant-numeric:tabular-nums}
+
+/* Claude */
+.conn .cl{cursor:pointer;border:0;background:none;padding:0;color:inherit;font-size:12.5px;display:flex;align-items:center;gap:8px;text-align:left}
+.conn .cl:hover{color:#fff}
+.dot.off{background:#5A5D66}
+.aiw{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.aiw .btn.ai{background:var(--ink);border-color:var(--ink);color:#fff}
+.aiw .btn.ai:hover{background:var(--ink2)}
+.pill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--slate)}
+.pill:hover{border-color:var(--gold2);color:var(--text)}
+.tag{margin-left:auto;font-size:11.5px;font-weight:600;border-radius:6px;padding:2px 8px;background:var(--line2);color:var(--slate)}
+.tag.ai{background:var(--ink);color:#fff}
+.msg.typing::after{content:"";display:inline-block;width:7px;height:15px;background:var(--gold2);vertical-align:-2px;margin-left:2px;animation:blink .8s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.modal{position:fixed;inset:0;display:none;place-items:center;z-index:70;background:rgba(20,21,25,.45)}
+.modal.on{display:grid}
+.modal .box{background:var(--panel);border-radius:14px;padding:24px 26px;width:min(460px,92vw);display:grid;gap:12px}
+.modal h3{margin:0;font-family:var(--display);font-size:20px}
+.modal p{margin:0;color:var(--slate);font-size:13.5px}
+.modal input{border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+
 @media (max-width:1100px){
+  .pipe{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step::after{display:none}
+  .sd,.calc{grid-template-columns:1fr}
   .qh,.qr{grid-template-columns:34px 1.2fr 2fr 170px 110px}
   .qh .c4,.qr .c4{display:none}
   .lead{grid-template-columns:1fr}
@@ -250,12 +332,14 @@ tr.flag td{color:var(--rust)}
       <a href="#fixes" data-v="fixes"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Fixes and proof<span class="badge" id="nb-stuck">2</span></a>
       <a href="#retention" data-v="retention"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 12.5c3-1 4-7 11-9" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>Retention</a>
       <a href="#scoreboard" data-v="scoreboard"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="8" width="2.6" height="5" rx=".6" fill="currentColor"/><rect x="6.7" y="5" width="2.6" height="8" rx=".6" fill="currentColor"/><rect x="10.9" y="2.5" width="2.6" height="10.5" rx=".6" fill="currentColor"/></svg>Weekly scoreboard</a>
+      <a href="#how" data-v="how"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="8" r="1.8" fill="currentColor"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/><circle cx="13" cy="8" r="1.8" fill="currentColor"/><path d="M4.8 8h1.4M9.8 8h1.4" stroke="currentColor" stroke-width="1.4"/></svg>How it works</a>
       <a href="#tests" data-v="tests"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5v4L3 12.5c-.4.8.2 1.5 1 1.5h8c.8 0 1.4-.7 1-1.5L10 6.5v-4M5 2.5h6" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/></svg>Rule tests</a>
     </nav>
     <div class="conn">
       <div><span class="dot"></span>Seller Central exports, synced 06:45</div>
       <div><span class="dot"></span>Google Sheets engine</div>
       <div><span class="dot"></span>Slack, #client-ops</div>
+      <button class="cl" id="clBtn"><span class="dot off" id="clDot"></span><span id="clTxt">Claude API, not connected</span></button>
     </div>
     <div class="by">Built by Omotayo Adesiyan</div>
   </aside>
@@ -275,6 +359,7 @@ tr.flag td{color:var(--rust)}
           <div><b id="st-rec">$0</b><span>recovered in December</span></div>
         </div>
       </div>
+      <div class="log" id="log" aria-live="polite"></div>
       <div class="bar">
         <h2>The one thing, per brand</h2>
         <div class="seg" id="seg" role="group" aria-label="Filter by consultant"></div>
@@ -320,6 +405,22 @@ tr.flag td{color:var(--rust)}
       <div class="slack" id="slack"></div>
     </section>
 
+    <!-- HOW -->
+    <section class="view" id="v-how" aria-labelledby="h-how">
+      <div class="top"><div><h1 id="h-how">How it works</h1><p>Five steps run every morning. Rules decide the numbers, Claude writes the words, and a consultant approves before anything reaches a client. Click a step to see inside it.</p></div>
+      <div class="actions"><button class="btn pri" id="play">Play the 07:00 run</button></div></div>
+      <div class="pipe" id="pipe"></div>
+      <div class="card"><div class="sd" id="sd"></div></div>
+      <div class="g2 sect">
+        <div class="card"><h4>A normal day with it</h4><div class="day" id="day"></div></div>
+        <div class="card"><h4>Time it gives back</h4>
+          <div class="sl" id="sl"></div>
+          <div class="res" id="res" style="margin-top:16px"></div>
+          <p class="note" style="margin:10px 0 0">An estimate. Move the sliders to match how your team checks accounts today.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- TESTS -->
     <section class="view" id="v-tests" aria-labelledby="h-t">
       <div class="top"><div><h1 id="h-t">Rule tests</h1><p>Known accounts with known answers. Every change to a rule has to pass these before it goes live.</p></div>
@@ -333,9 +434,2429 @@ tr.flag td{color:var(--rust)}
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dTitle"></aside>
 <div class="toast" id="toast" role="status"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="box">
+  <h3 id="mTitle">Connect Claude</h3>
+  <p>Paste an Anthropic API key. It stays in this browser tab only and is cleared when the tab closes. Claude writes the messages; the numbers always come from the expert rules.</p>
+  <input type="password" id="keyIn" placeholder="sk-ant-..." autocomplete="off" aria-label="Anthropic API key">
+  <div class="row" style="margin-top:4px"><button class="btn pri" id="keySave">Connect</button><button class="btn" id="keyOff">Disconnect</button><button class="btn" id="keyX">Cancel</button></div>
+</div></div>
 
 <script>
-const DATA = {"generated":"2027-01-04T07:00:00","consultants":["Daniel Reyes","Priya Shah","Marco Lindqvist","Aisha Karim"],"rules":[{"id":"R1","name":"Search terms spending with no sales","area":"Advertising","plain":"A search term has had at least {min_clicks} clicks in 30 days and no orders.","params":{"min_clicks":15},"owner":"PPC lead","fix":"Add the terms as negative exact matches and move the budget to proven terms."},{"id":"R2","name":"ACoS above break-even","area":"Advertising","plain":"14-day ACoS is more than {margin_pts} points above the brand's break-even ACoS.","params":{"margin_pts":5},"owner":"PPC lead","fix":"Cut bids on the worst 20% of targets and pause placements above break-even."},{"id":"R3","name":"Bestseller running out before restock","area":"Inventory","plain":"A top-3 product has fewer days of stock than its restock lead time plus {buffer_days} days.","params":{"buffer_days":7},"owner":"Inventory lead","fix":"Place the reorder today, scale back ads on the product and send a partial shipment by air if needed."},{"id":"R4","name":"Conversion rate falling","area":"Listings","plain":"Unit session percentage is down more than {drop_pct}% against the 4-week average.","params":{"drop_pct":15},"owner":"Listings lead","fix":"Check price, Buy Box, reviews and main image changes from the last 14 days, then A/B test the main image."},{"id":"R5","name":"Buy Box share slipping","area":"Pricing","plain":"Buy Box share is more than {drop_pts} points below its 30-day average.","params":{"drop_pts":8},"owner":"Pricing lead","fix":"Check for hijackers and unauthorised resellers, then adjust the repricer floor."},{"id":"R6","name":"Discounts stacking on one product","area":"Profit","plain":"Two or more promotions overlap on a product and the stacked discount is above {max_stack}%.","params":{"max_stack":25},"owner":"Profit lead","fix":"End the overlapping coupon and keep the single deepest deal."},{"id":"R7","name":"Returns above category norm","area":"Profit","plain":"Return rate is more than {over_pts} points above the category benchmark.","params":{"over_pts":3},"owner":"Listings lead","fix":"Read the return reasons, fix the listing claim or size chart that drives them."},{"id":"R8","name":"Suppressed or inactive listing","area":"Account health","plain":"A listing that sold in the last 60 days is suppressed or inactive for more than {hours} hours.","params":{"hours":24},"owner":"Account health lead","fix":"Fix the flagged attribute and resubmit the listing the same day."}],"brands":[{"id":"B01","name":"Halcyon & Vine","category":"Beauty & Personal Care","hero":"Vitamin C Brightening Serum","consultant":"Daniel Reyes","monthly_revenue":276000,"net_margin":0.29,"aov":64,"sessions_30d":29807,"ad_sales_30d":128152,"breakeven_acos":27.19,"acos_14d":24.12,"days_cover":9,"lead_time_days":28,"cvr_4w":13.3,"buybox_30d":97.66,"return_rate":3.27,"return_benchmark":5.61,"hero_share":0.49,"promos":[],"suppressed":[],"search_terms":[{"term":"serum premium","clicks_30d":94,"spend_30d":150.95,"orders_30d":7},{"term":"serum set","clicks_30d":24,"spend_30d":27.69,"orders_30d":2},{"term":"serum organic","clicks_30d":114,"spend_30d":177.11,"orders_30d":11},{"term":"serum large","clicks_30d":113,"spend_30d":158.17,"orders_30d":13},{"term":"serum natural","clicks_30d":22,"spend_30d":37.88,"orders_30d":1},{"term":"serum bulk","clicks_30d":108,"spend_30d":114.48,"orders_30d":16},{"term":"serum large review","clicks_30d":12,"spend_30d":11.02,"orders_30d":0},{"term":"serum set review","clicks_30d":12,"spend_30d":12.33,"orders_30d":0},{"term":"serum gift review","clicks_30d":3,"spend_30d":3.33,"orders_30d":0}],"client_since":"2026-01-15","cvr_now":13.64,"buybox_now":94.7,"weekly_sales":[61032,65023,63031,64990,63689,67970,64888,65824]},{"id":"B02","name":"Ridgeline Supply Co.","category":"Sports & Outdoors","hero":"Ultralight Trekking Poles","consultant":"Priya Shah","monthly_revenue":276000,"net_margin":0.3,"aov":24,"sessions_30d":77022,"ad_sales_30d":112157,"breakeven_acos":27.47,"acos_14d":25.5,"days_cover":46,"lead_time_days":33,"cvr_4w":11.39,"buybox_30d":94.2,"return_rate":3.9,"return_benchmark":5.77,"hero_share":0.51,"promos":[],"suppressed":[],"search_terms":[{"term":"poles travel","clicks_30d":87,"spend_30d":144.73,"orders_30d":9},{"term":"poles natural","clicks_30d":140,"spend_30d":181.11,"orders_30d":13},{"term":"poles premium","clicks_30d":113,"spend_30d":175.13,"orders_30d":13},{"term":"poles cheap","clicks_30d":120,"spend_30d":212.5,"orders_30d":13},{"term":"poles best","clicks_30d":55,"spend_30d":95.49,"orders_30d":6},{"term":"poles bulk","clicks_30d":51,"spend_30d":87.09,"orders_30d":5},{"term":"poles set review","clicks_30d":9,"spend_30d":13.06,"orders_30d":0},{"term":"poles cheap review","clicks_30d":7,"spend_30d":9.98,"orders_30d":0},{"term":"poles bulk review","clicks_30d":4,"spend_30d":4.2,"orders_30d":0},{"term":"trekking poles cheap","clicks_30d":37,"spend_30d":98.94,"orders_30d":0},{"term":"free sample","clicks_30d":37,"spend_30d":125.32,"orders_30d":0},{"term":"diy poles","clicks_30d":79,"spend_30d":246.36,"orders_30d":0},{"term":"ultralight alternative","clicks_30d":46,"spend_30d":140.9,"orders_30d":0},{"term":"wholesale lot","clicks_30d":85,"spend_30d":244.06,"orders_30d":0},{"term":"used poles","clicks_30d":67,"spend_30d":232.66,"orders_30d":0},{"term":"how to clean","clicks_30d":67,"spend_30d":163.2,"orders_30d":0}],"client_since":"2026-02-22","cvr_now":11.46,"buybox_now":91.52,"weekly_sales":[61173,60154,61298,65015,60409,61731,64254,61103]},{"id":"B03","name":"Bramble Pup","category":"Pet Supplies","hero":"Salmon Skin Dog Chews","consultant":"Marco Lindqvist","monthly_revenue":104000,"net_margin":0.33,"aov":34,"sessions_30d":22712,"ad_sales_30d":44091,"breakeven_acos":29.2,"acos_14d":25.28,"days_cover":42,"lead_time_days":21,"cvr_4w":14.06,"buybox_30d":96.98,"return_rate":2.77,"return_benchmark":5.43,"hero_share":0.54,"promos":[{"product":"Salmon Skin Dog Chews","promos":["Coupon 15%","Prime Exclusive 12%","Subscribe & Save 5%"],"stack_pct":32,"units_30d":1070}],"suppressed":[],"search_terms":[{"term":"chews bulk","clicks_30d":95,"spend_30d":119.97,"orders_30d":10},{"term":"chews gift","clicks_30d":82,"spend_30d":91.44,"orders_30d":11},{"term":"chews best","clicks_30d":84,"spend_30d":108.96,"orders_30d":9},{"term":"chews premium","clicks_30d":81,"spend_30d":107.47,"orders_30d":7},{"term":"chews large","clicks_30d":29,"spend_30d":38.41,"orders_30d":2},{"term":"chews refill","clicks_30d":92,"spend_30d":87.3,"orders_30d":13},{"term":"chews 2 pack review","clicks_30d":11,"spend_30d":10.11,"orders_30d":0},{"term":"chews premium review","clicks_30d":6,"spend_30d":7.13,"orders_30d":0},{"term":"chews refill review","clicks_30d":10,"spend_30d":11.26,"orders_30d":0}],"client_since":"2026-05-10","cvr_now":13.53,"buybox_now":94.42,"weekly_sales":[23634,23073,25077,23216,25093,24058,23005,24465]},{"id":"B04","name":"Nordhaus Kitchen","category":"Home & Kitchen","hero":"Cast Iron Skillet Set","consultant":"Aisha Karim","monthly_revenue":276000,"net_margin":0.24,"aov":24,"sessions_30d":80186,"ad_sales_30d":100283,"breakeven_acos":22.6,"acos_14d":35.2,"days_cover":53,"lead_time_days":27,"cvr_4w":15.35,"buybox_30d":94.22,"return_rate":2.72,"return_benchmark":5.12,"hero_share":0.41,"promos":[],"suppressed":[],"search_terms":[{"term":"set set","clicks_30d":22,"spend_30d":21.9,"orders_30d":3},{"term":"set organic","clicks_30d":69,"spend_30d":95.92,"orders_30d":9},{"term":"set large","clicks_30d":134,"spend_30d":201.36,"orders_30d":21},{"term":"set men","clicks_30d":116,"spend_30d":157.85,"orders_30d":15},{"term":"set best","clicks_30d":42,"spend_30d":51.81,"orders_30d":3},{"term":"set premium","clicks_30d":64,"spend_30d":83.94,"orders_30d":5},{"term":"set large review","clicks_30d":4,"spend_30d":5.96,"orders_30d":0},{"term":"set organic review","clicks_30d":8,"spend_30d":8.93,"orders_30d":0},{"term":"set best review","clicks_30d":8,"spend_30d":9.01,"orders_30d":0}],"client_since":"2026-02-19","cvr_now":15.24,"buybox_now":94.1,"weekly_sales":[60036,60318,63158,66220,66262,60822,60036,61058]},{"id":"B05","name":"Lumen Theory","category":"Health & Household","hero":"Magnesium Glycinate Capsules","consultant":"Daniel Reyes","monthly_revenue":158000,"net_margin":0.29,"aov":72,"sessions_30d":14041,"ad_sales_30d":73302,"breakeven_acos":24.28,"acos_14d":20.96,"days_cover":63,"lead_time_days":28,"cvr_4w":14.95,"buybox_30d":97.35,"return_rate":3.36,"return_benchmark":5.46,"hero_share":0.48,"promos":[],"suppressed":[],"search_terms":[{"term":"capsules large","clicks_30d":56,"spend_30d":97.08,"orders_30d":5},{"term":"capsules kids","clicks_30d":57,"spend_30d":56.04,"orders_30d":5},{"term":"capsules for women","clicks_30d":128,"spend_30d":181.18,"orders_30d":12},{"term":"capsules gift","clicks_30d":39,"spend_30d":54.21,"orders_30d":4},{"term":"capsules natural","clicks_30d":116,"spend_30d":143.42,"orders_30d":15},{"term":"capsules set","clicks_30d":49,"spend_30d":78.86,"orders_30d":5},{"term":"capsules bulk review","clicks_30d":9,"spend_30d":12.23,"orders_30d":0},{"term":"capsules natural review","clicks_30d":3,"spend_30d":4.44,"orders_30d":0},{"term":"capsules men review","clicks_30d":3,"spend_30d":3.32,"orders_30d":0},{"term":"cheap knockoff","clicks_30d":26,"spend_30d":36.4,"orders_30d":0},{"term":"diy version","clicks_30d":22,"spend_30d":30.8,"orders_30d":0}],"client_since":"2026-03-08","cvr_now":11.64,"buybox_now":97.27,"weekly_sales":[35917,35058,36143,34686,36779,38516,30442,29618]},{"id":"B06","name":"Oakhart Baby","category":"Baby","hero":"Organic Muslin Swaddles","consultant":"Priya Shah","monthly_revenue":340000,"net_margin":0.33,"aov":29,"sessions_30d":73847,"ad_sales_30d":148609,"breakeven_acos":29.6,"acos_14d":25.72,"days_cover":39,"lead_time_days":22,"cvr_4w":16.68,"buybox_30d":96.84,"return_rate":2.99,"return_benchmark":4.98,"hero_share":0.43,"promos":[],"suppressed":[],"search_terms":[{"term":"swaddles best","clicks_30d":65,"spend_30d":80.18,"orders_30d":7},{"term":"swaddles 2 pack","clicks_30d":95,"spend_30d":162.33,"orders_30d":14},{"term":"swaddles cheap","clicks_30d":86,"spend_30d":89.71,"orders_30d":11},{"term":"swaddles kids","clicks_30d":108,"spend_30d":115.1,"orders_30d":11},{"term":"swaddles travel","clicks_30d":101,"spend_30d":115.46,"orders_30d":10},{"term":"swaddles natural","clicks_30d":83,"spend_30d":92.98,"orders_30d":11},{"term":"swaddles gift review","clicks_30d":4,"spend_30d":3.85,"orders_30d":0},{"term":"swaddles organic review","clicks_30d":7,"spend_30d":10.89,"orders_30d":0},{"term":"swaddles for women review","clicks_30d":8,"spend_30d":11.68,"orders_30d":0}],"client_since":"2026-01-05","cvr_now":16.67,"buybox_now":94.99,"weekly_sales":[82812,75455,83088,75205,77119,73879,78465,74582]},{"id":"B07","name":"Fieldnote Coffee","category":"Grocery","hero":"Single Origin Whole Bean","consultant":"Marco Lindqvist","monthly_revenue":88000,"net_margin":0.35,"aov":46,"sessions_30d":14505,"ad_sales_30d":29437,"breakeven_acos":31.6,"acos_14d":27.75,"days_cover":47,"lead_time_days":35,"cvr_4w":12.79,"buybox_30d":98.74,"return_rate":3.64,"return_benchmark":4.54,"hero_share":0.46,"promos":[],"suppressed":[],"search_terms":[{"term":"bean best","clicks_30d":77,"spend_30d":93.32,"orders_30d":9},{"term":"bean set","clicks_30d":69,"spend_30d":80.98,"orders_30d":8},{"term":"bean kids","clicks_30d":140,"spend_30d":182.31,"orders_30d":12},{"term":"bean travel","clicks_30d":57,"spend_30d":74.78,"orders_30d":6},{"term":"bean men","clicks_30d":39,"spend_30d":63.77,"orders_30d":6},{"term":"bean 2 pack","clicks_30d":137,"spend_30d":134.25,"orders_30d":14},{"term":"bean best review","clicks_30d":7,"spend_30d":7.71,"orders_30d":0},{"term":"bean refill review","clicks_30d":6,"spend_30d":9.52,"orders_30d":0},{"term":"bean kids review","clicks_30d":6,"spend_30d":9.35,"orders_30d":0}],"client_since":"2026-09-07","cvr_now":12.41,"buybox_now":98.08,"weekly_sales":[20360,21298,20389,20930,20738,20549,21358,20552]},{"id":"B08","name":"Kestrel Fitness","category":"Sports & Outdoors","hero":"Adjustable Kettlebell","consultant":"Aisha Karim","monthly_revenue":340000,"net_margin":0.27,"aov":64,"sessions_30d":35797,"ad_sales_30d":132129,"breakeven_acos":22.66,"acos_14d":20.01,"days_cover":44,"lead_time_days":21,"cvr_4w":15.69,"buybox_30d":96.97,"return_rate":2.43,"return_benchmark":5.92,"hero_share":0.44,"promos":[],"suppressed":[],"search_terms":[{"term":"kettlebell large","clicks_30d":45,"spend_30d":48.01,"orders_30d":6},{"term":"kettlebell refill","clicks_30d":107,"spend_30d":112.78,"orders_30d":13},{"term":"kettlebell travel","clicks_30d":120,"spend_30d":198.24,"orders_30d":12},{"term":"kettlebell for women","clicks_30d":71,"spend_30d":119.32,"orders_30d":9},{"term":"kettlebell cheap","clicks_30d":26,"spend_30d":34.39,"orders_30d":3},{"term":"kettlebell 2 pack","clicks_30d":73,"spend_30d":76.73,"orders_30d":7},{"term":"kettlebell kids review","clicks_30d":10,"spend_30d":12.02,"orders_30d":0},{"term":"kettlebell men review","clicks_30d":4,"spend_30d":4.27,"orders_30d":0},{"term":"kettlebell organic review","clicks_30d":10,"spend_30d":12.53,"orders_30d":0}],"client_since":"2026-07-08","cvr_now":15.8,"buybox_now":77.41,"weekly_sales":[74009,75630,76711,74356,77173,81717,80217,78718]},{"id":"B09","name":"Juniper Lane","category":"Home & Kitchen","hero":"Soy Candle Trio","consultant":"Daniel Reyes","monthly_revenue":212000,"net_margin":0.36,"aov":29,"sessions_30d":44074,"ad_sales_30d":96560,"breakeven_acos":30.68,"acos_14d":29.07,"days_cover":38,"lead_time_days":27,"cvr_4w":14.27,"buybox_30d":94.08,"return_rate":2.18,"return_benchmark":5.92,"hero_share":0.4,"promos":[],"suppressed":[],"search_terms":[{"term":"trio kids","clicks_30d":88,"spend_30d":86.5,"orders_30d":11},{"term":"trio organic","clicks_30d":36,"spend_30d":38.57,"orders_30d":4},{"term":"trio men","clicks_30d":46,"spend_30d":49.04,"orders_30d":6},{"term":"trio natural","clicks_30d":111,"spend_30d":188.74,"orders_30d":15},{"term":"trio travel","clicks_30d":69,"spend_30d":71.87,"orders_30d":9},{"term":"trio for women","clicks_30d":119,"spend_30d":212.59,"orders_30d":10},{"term":"trio 2 pack review","clicks_30d":3,"spend_30d":2.95,"orders_30d":0},{"term":"trio for women review","clicks_30d":8,"spend_30d":7.64,"orders_30d":0},{"term":"trio kids review","clicks_30d":7,"spend_30d":10.86,"orders_30d":0}],"client_since":"2026-09-23","cvr_now":14.25,"buybox_now":91.33,"weekly_sales":[47548,51132,48079,50829,46755,51550,48640,47409]},{"id":"B10","name":"Saltmarsh Swim","category":"Clothing & Accessories","hero":"Recycled Swim Shorts","consultant":"Priya Shah","monthly_revenue":340000,"net_margin":0.38,"aov":64,"sessions_30d":40815,"ad_sales_30d":132574,"breakeven_acos":31.43,"acos_14d":29.65,"days_cover":39,"lead_time_days":31,"cvr_4w":16.5,"buybox_30d":97.5,"return_rate":13.3,"return_benchmark":5.56,"hero_share":0.5,"promos":[],"suppressed":[],"search_terms":[{"term":"shorts refill","clicks_30d":77,"spend_30d":122.75,"orders_30d":10},{"term":"shorts large","clicks_30d":41,"spend_30d":54.69,"orders_30d":4},{"term":"shorts cheap","clicks_30d":28,"spend_30d":28.95,"orders_30d":3},{"term":"shorts bulk","clicks_30d":39,"spend_30d":42.63,"orders_30d":5},{"term":"shorts organic","clicks_30d":116,"spend_30d":131.48,"orders_30d":10},{"term":"shorts gift","clicks_30d":107,"spend_30d":176.66,"orders_30d":13},{"term":"shorts for women review","clicks_30d":5,"spend_30d":7.13,"orders_30d":0},{"term":"shorts men review","clicks_30d":8,"spend_30d":10.58,"orders_30d":0},{"term":"shorts natural review","clicks_30d":10,"spend_30d":14.64,"orders_30d":0}],"client_since":"2026-11-25","cvr_now":16.27,"buybox_now":94.89,"weekly_sales":[76666,81115,80875,82776,77715,74839,78677,80198]},{"id":"B11","name":"Pinecrest Tools","category":"Tools & Home Improvement","hero":"Magnetic Wristband","consultant":"Marco Lindqvist","monthly_revenue":158000,"net_margin":0.35,"aov":58,"sessions_30d":24522,"ad_sales_30d":65251,"breakeven_acos":32.69,"acos_14d":29.1,"days_cover":67,"lead_time_days":32,"cvr_4w":13.01,"buybox_30d":96.57,"return_rate":2.42,"return_benchmark":5.63,"hero_share":0.41,"promos":[],"suppressed":[],"search_terms":[{"term":"wristband gift","clicks_30d":121,"spend_30d":197.44,"orders_30d":11},{"term":"wristband refill","clicks_30d":105,"spend_30d":172.21,"orders_30d":14},{"term":"wristband cheap","clicks_30d":47,"spend_30d":83.99,"orders_30d":5},{"term":"wristband for women","clicks_30d":41,"spend_30d":55.98,"orders_30d":6},{"term":"wristband organic","clicks_30d":119,"spend_30d":116.07,"orders_30d":18},{"term":"wristband bulk","clicks_30d":76,"spend_30d":124.6,"orders_30d":9},{"term":"wristband large review","clicks_30d":3,"spend_30d":4.35,"orders_30d":0},{"term":"wristband for women review","clicks_30d":11,"spend_30d":10.75,"orders_30d":0},{"term":"wristband travel review","clicks_30d":10,"spend_30d":13.45,"orders_30d":0}],"client_since":"2026-06-03","cvr_now":13.39,"buybox_now":94.56,"weekly_sales":[36118,34308,36755,37323,36729,36054,36697,34758]},{"id":"B12","name":"Marigold Tea House","category":"Grocery","hero":"Turmeric Chai Loose Leaf","consultant":"Aisha Karim","monthly_revenue":158000,"net_margin":0.25,"aov":39,"sessions_30d":24626,"ad_sales_30d":52569,"breakeven_acos":20.87,"acos_14d":17.99,"days_cover":51,"lead_time_days":27,"cvr_4w":14.97,"buybox_30d":96.37,"return_rate":2.24,"return_benchmark":5.24,"hero_share":0.4,"promos":[],"suppressed":[],"search_terms":[{"term":"leaf refill","clicks_30d":38,"spend_30d":58.26,"orders_30d":4},{"term":"leaf set","clicks_30d":129,"spend_30d":183.27,"orders_30d":17},{"term":"leaf men","clicks_30d":114,"spend_30d":175.63,"orders_30d":11},{"term":"leaf gift","clicks_30d":28,"spend_30d":34.44,"orders_30d":3},{"term":"leaf kids","clicks_30d":138,"spend_30d":172.84,"orders_30d":11},{"term":"leaf travel","clicks_30d":47,"spend_30d":83.01,"orders_30d":6},{"term":"leaf cheap review","clicks_30d":4,"spend_30d":5.41,"orders_30d":0},{"term":"leaf best review","clicks_30d":12,"spend_30d":18.31,"orders_30d":0},{"term":"leaf for women review","clicks_30d":6,"spend_30d":8.81,"orders_30d":0}],"client_since":"2026-05-08","cvr_now":14.39,"buybox_now":95.63,"weekly_sales":[35809,37168,38236,36748,38556,37805,38101,38054]},{"id":"B13","name":"Copperfield Home","category":"Home & Kitchen","hero":"Linen Duvet Cover","consultant":"Daniel Reyes","monthly_revenue":276000,"net_margin":0.38,"aov":29,"sessions_30d":74375,"ad_sales_30d":96878,"breakeven_acos":32.9,"acos_14d":30.61,"days_cover":38,"lead_time_days":24,"cvr_4w":12.24,"buybox_30d":95.75,"return_rate":3.53,"return_benchmark":5.12,"hero_share":0.42,"promos":[],"suppressed":[],"search_terms":[{"term":"cover men","clicks_30d":39,"spend_30d":63.37,"orders_30d":5},{"term":"cover kids","clicks_30d":97,"spend_30d":158.17,"orders_30d":14},{"term":"cover bulk","clicks_30d":36,"spend_30d":59.83,"orders_30d":5},{"term":"cover cheap","clicks_30d":136,"spend_30d":215.33,"orders_30d":11},{"term":"cover set","clicks_30d":61,"spend_30d":84.0,"orders_30d":6},{"term":"cover best","clicks_30d":72,"spend_30d":87.7,"orders_30d":11},{"term":"cover 2 pack review","clicks_30d":5,"spend_30d":6.08,"orders_30d":0},{"term":"cover natural review","clicks_30d":9,"spend_30d":11.51,"orders_30d":0},{"term":"cover bulk review","clicks_30d":7,"spend_30d":7.36,"orders_30d":0}],"client_since":"2026-04-19","cvr_now":12.48,"buybox_now":95.58,"weekly_sales":[64997,62799,65342,65988,61702,67212,65390,65036]},{"id":"B14","name":"Atlas Grip","category":"Sports & Outdoors","hero":"Lifting Chalk Balls","consultant":"Priya Shah","monthly_revenue":62000,"net_margin":0.34,"aov":34,"sessions_30d":14875,"ad_sales_30d":28533,"breakeven_acos":28.43,"acos_14d":26.26,"days_cover":64,"lead_time_days":23,"cvr_4w":14.85,"buybox_30d":96.19,"return_rate":2.67,"return_benchmark":5.75,"hero_share":0.41,"promos":[],"suppressed":[],"search_terms":[{"term":"balls bulk","clicks_30d":32,"spend_30d":55.38,"orders_30d":3},{"term":"balls cheap","clicks_30d":114,"spend_30d":171.91,"orders_30d":12},{"term":"balls organic","clicks_30d":136,"spend_30d":182.28,"orders_30d":12},{"term":"balls refill","clicks_30d":98,"spend_30d":107.86,"orders_30d":13},{"term":"balls for women","clicks_30d":77,"spend_30d":133.61,"orders_30d":9},{"term":"balls natural","clicks_30d":136,"spend_30d":129.51,"orders_30d":15},{"term":"balls bulk review","clicks_30d":10,"spend_30d":11.3,"orders_30d":0},{"term":"balls 2 pack review","clicks_30d":4,"spend_30d":5.62,"orders_30d":0},{"term":"balls refill review","clicks_30d":11,"spend_30d":13.86,"orders_30d":0}],"client_since":"2026-06-13","cvr_now":14.73,"buybox_now":94.77,"weekly_sales":[14247,14932,13591,14212,13836,14509,14872,14191]}],"fix_log":[{"brand":"Marigold Tea House","rule":"R6","done":"2026-12-07","before":"3 promotions stacked, 34% off","after":"1 deal, 15% off","profit_before":4120,"profit_after":7480,"consultant":"Aisha Karim"},{"brand":"Pinecrest Tools","rule":"R1","done":"2026-12-09","before":"$2,310 a month on 11 dead terms","after":"$240 a month","profit_before":9310,"profit_after":11380,"consultant":"Daniel Reyes"},{"brand":"Copperfield Home","rule":"R3","done":"2026-12-10","before":"12 days of cover","after":"41 days of cover","profit_before":15200,"profit_after":19850,"consultant":"Priya Shah"},{"brand":"Atlas Grip","rule":"R2","done":"2026-12-14","before":"ACoS 38.4%","after":"ACoS 27.9%","profit_before":5640,"profit_after":8010,"consultant":"Marco Lindqvist"},{"brand":"Juniper Lane","rule":"R7","done":"2026-12-15","before":"Returns 11.2%","after":"Returns 6.1%","profit_before":6980,"profit_after":8420,"consultant":"Aisha Karim"},{"brand":"Kestrel Fitness","rule":"R4","done":"2026-12-16","before":"Conversion 9.8%","after":"Conversion 13.4%","profit_before":12400,"profit_after":15960,"consultant":"Daniel Reyes"},{"brand":"Oakhart Baby","rule":"R8","done":"2026-12-17","before":"2-pack suppressed 3 days","after":"Live, selling","profit_before":10150,"profit_after":11900,"consultant":"Priya Shah"},{"brand":"Fieldnote Coffee","rule":"R5","done":"2026-12-18","before":"Buy Box 74%","after":"Buy Box 96%","profit_before":7020,"profit_after":9310,"consultant":"Marco Lindqvist"}],"open_fixes":[{"brand":"Saltmarsh Swim","rule":"R7","status":"Stuck","days":6,"blocker":"Client hasn't approved the new size chart","suggested":"Send the before/after chart with the 14 return reasons quoted; ask for a yes by Wednesday."},{"brand":"Nordhaus Kitchen","rule":"R2","status":"In progress","days":2,"blocker":null,"suggested":null},{"brand":"Ridgeline Supply Co.","rule":"R1","status":"Stuck","days":4,"blocker":"Client's VA paused the negatives by mistake","suggested":"Lock the campaign with a naming rule and add the VA to the SOP walkthrough on Thursday."},{"brand":"Lumen Theory","rule":"R4","status":"In progress","days":1,"blocker":null,"suggested":null}],"clients":[{"client":"C001","joined":"2025-01","quick_win_day":9,"months_observed":24,"churned_after_months":2},{"client":"C002","joined":"2025-01","quick_win_day":21,"months_observed":24,"churned_after_months":null},{"client":"C003","joined":"2025-01","quick_win_day":null,"months_observed":24,"churned_after_months":8},{"client":"C004","joined":"2025-01","quick_win_day":null,"months_observed":24,"churned_after_months":1},{"client":"C005","joined":"2025-02","quick_win_day":null,"months_observed":23,"churned_after_months":1},{"client":"C006","joined":"2025-02","quick_win_day":13,"months_observed":23,"churned_after_months":19},{"client":"C007","joined":"2025-02","quick_win_day":28,"months_observed":23,"churned_after_months":null},{"client":"C008","joined":"2025-02","quick_win_day":null,"months_observed":23,"churned_after_months":7},{"client":"C009","joined":"2025-03","quick_win_day":11,"months_observed":22,"churned_after_months":null},{"client":"C010","joined":"2025-03","quick_win_day":22,"months_observed":22,"churned_after_months":null},{"client":"C011","joined":"2025-03","quick_win_day":null,"months_observed":22,"churned_after_months":null},{"client":"C012","joined":"2025-03","quick_win_day":25,"months_observed":22,"churned_after_months":6},{"client":"C013","joined":"2025-04","quick_win_day":null,"months_observed":21,"churned_after_months":14},{"client":"C014","joined":"2025-04","quick_win_day":null,"months_observed":21,"churned_after_months":5},{"client":"C015","joined":"2025-04","quick_win_day":null,"months_observed":21,"churned_after_months":20},{"client":"C016","joined":"2025-04","quick_win_day":13,"months_observed":21,"churned_after_months":null},{"client":"C017","joined":"2025-05","quick_win_day":null,"months_observed":20,"churned_after_months":18},{"client":"C018","joined":"2025-05","quick_win_day":null,"months_observed":20,"churned_after_months":12},{"client":"C019","joined":"2025-05","quick_win_day":null,"months_observed":20,"churned_after_months":5},{"client":"C020","joined":"2025-05","quick_win_day":19,"months_observed":20,"churned_after_months":null},{"client":"C021","joined":"2025-06","quick_win_day":null,"months_observed":19,"churned_after_months":7},{"client":"C022","joined":"2025-06","quick_win_day":12,"months_observed":19,"churned_after_months":11},{"client":"C023","joined":"2025-06","quick_win_day":22,"months_observed":19,"churned_after_months":14},{"client":"C024","joined":"2025-06","quick_win_day":13,"months_observed":19,"churned_after_months":null},{"client":"C025","joined":"2025-07","quick_win_day":26,"months_observed":18,"churned_after_months":10},{"client":"C026","joined":"2025-07","quick_win_day":null,"months_observed":18,"churned_after_months":null},{"client":"C027","joined":"2025-07","quick_win_day":12,"months_observed":18,"churned_after_months":18},{"client":"C028","joined":"2025-07","quick_win_day":22,"months_observed":18,"churned_after_months":15},{"client":"C029","joined":"2025-08","quick_win_day":null,"months_observed":17,"churned_after_months":10},{"client":"C030","joined":"2025-08","quick_win_day":10,"months_observed":17,"churned_after_months":6},{"client":"C031","joined":"2025-08","quick_win_day":13,"months_observed":17,"churned_after_months":null},{"client":"C032","joined":"2025-08","quick_win_day":21,"months_observed":17,"churned_after_months":null},{"client":"C033","joined":"2025-09","quick_win_day":20,"months_observed":16,"churned_after_months":13},{"client":"C034","joined":"2025-09","quick_win_day":18,"months_observed":16,"churned_after_months":5},{"client":"C035","joined":"2025-09","quick_win_day":22,"months_observed":16,"churned_after_months":null},{"client":"C036","joined":"2025-09","quick_win_day":28,"months_observed":16,"churned_after_months":null},{"client":"C037","joined":"2025-10","quick_win_day":null,"months_observed":15,"churned_after_months":null},{"client":"C038","joined":"2025-10","quick_win_day":null,"months_observed":15,"churned_after_months":1},{"client":"C039","joined":"2025-10","quick_win_day":null,"months_observed":15,"churned_after_months":1},{"client":"C040","joined":"2025-10","quick_win_day":26,"months_observed":15,"churned_after_months":null},{"client":"C041","joined":"2025-11","quick_win_day":27,"months_observed":14,"churned_after_months":13},{"client":"C042","joined":"2025-11","quick_win_day":24,"months_observed":14,"churned_after_months":null},{"client":"C043","joined":"2025-11","quick_win_day":null,"months_observed":14,"churned_after_months":6},{"client":"C044","joined":"2025-11","quick_win_day":17,"months_observed":14,"churned_after_months":5},{"client":"C045","joined":"2025-12","quick_win_day":11,"months_observed":13,"churned_after_months":2},{"client":"C046","joined":"2025-12","quick_win_day":null,"months_observed":13,"churned_after_months":null},{"client":"C047","joined":"2025-12","quick_win_day":24,"months_observed":13,"churned_after_months":null},{"client":"C048","joined":"2025-12","quick_win_day":28,"months_observed":13,"churned_after_months":2},{"client":"C049","joined":"2026-01","quick_win_day":27,"months_observed":12,"churned_after_months":11},{"client":"C050","joined":"2026-01","quick_win_day":null,"months_observed":12,"churned_after_months":null},{"client":"C051","joined":"2026-01","quick_win_day":9,"months_observed":12,"churned_after_months":8},{"client":"C052","joined":"2026-01","quick_win_day":15,"months_observed":12,"churned_after_months":null},{"client":"C053","joined":"2026-02","quick_win_day":10,"months_observed":11,"churned_after_months":11},{"client":"C054","joined":"2026-02","quick_win_day":11,"months_observed":11,"churned_after_months":5},{"client":"C055","joined":"2026-02","quick_win_day":15,"months_observed":11,"churned_after_months":null},{"client":"C056","joined":"2026-02","quick_win_day":7,"months_observed":11,"churned_after_months":null},{"client":"C057","joined":"2026-03","quick_win_day":9,"months_observed":10,"churned_after_months":null},{"client":"C058","joined":"2026-03","quick_win_day":19,"months_observed":10,"churned_after_months":9},{"client":"C059","joined":"2026-03","quick_win_day":10,"months_observed":10,"churned_after_months":null},{"client":"C060","joined":"2026-03","quick_win_day":null,"months_observed":10,"churned_after_months":1},{"client":"C061","joined":"2026-04","quick_win_day":null,"months_observed":9,"churned_after_months":null},{"client":"C062","joined":"2026-04","quick_win_day":null,"months_observed":9,"churned_after_months":null},{"client":"C063","joined":"2026-04","quick_win_day":12,"months_observed":9,"churned_after_months":null},{"client":"C064","joined":"2026-04","quick_win_day":null,"months_observed":9,"churned_after_months":7},{"client":"C065","joined":"2026-05","quick_win_day":null,"months_observed":8,"churned_after_months":3},{"client":"C066","joined":"2026-05","quick_win_day":null,"months_observed":8,"churned_after_months":null},{"client":"C067","joined":"2026-05","quick_win_day":21,"months_observed":8,"churned_after_months":null},{"client":"C068","joined":"2026-05","quick_win_day":null,"months_observed":8,"churned_after_months":null},{"client":"C069","joined":"2026-06","quick_win_day":null,"months_observed":7,"churned_after_months":2},{"client":"C070","joined":"2026-06","quick_win_day":10,"months_observed":7,"churned_after_months":null},{"client":"C071","joined":"2026-06","quick_win_day":20,"months_observed":7,"churned_after_months":null},{"client":"C072","joined":"2026-06","quick_win_day":null,"months_observed":7,"churned_after_months":null},{"client":"C073","joined":"2026-07","quick_win_day":null,"months_observed":6,"churned_after_months":null},{"client":"C074","joined":"2026-07","quick_win_day":28,"months_observed":6,"churned_after_months":null},{"client":"C075","joined":"2026-07","quick_win_day":null,"months_observed":6,"churned_after_months":null},{"client":"C076","joined":"2026-07","quick_win_day":27,"months_observed":6,"churned_after_months":null},{"client":"C077","joined":"2026-08","quick_win_day":6,"months_observed":5,"churned_after_months":null},{"client":"C078","joined":"2026-08","quick_win_day":15,"months_observed":5,"churned_after_months":4},{"client":"C079","joined":"2026-08","quick_win_day":28,"months_observed":5,"churned_after_months":1},{"client":"C080","joined":"2026-08","quick_win_day":28,"months_observed":5,"churned_after_months":null},{"client":"C081","joined":"2026-09","quick_win_day":10,"months_observed":4,"churned_after_months":null},{"client":"C082","joined":"2026-09","quick_win_day":22,"months_observed":4,"churned_after_months":null},{"client":"C083","joined":"2026-09","quick_win_day":20,"months_observed":4,"churned_after_months":null},{"client":"C084","joined":"2026-09","quick_win_day":9,"months_observed":4,"churned_after_months":4},{"client":"C085","joined":"2026-10","quick_win_day":null,"months_observed":3,"churned_after_months":null},{"client":"C086","joined":"2026-10","quick_win_day":11,"months_observed":3,"churned_after_months":null},{"client":"C087","joined":"2026-10","quick_win_day":28,"months_observed":3,"churned_after_months":null},{"client":"C088","joined":"2026-10","quick_win_day":13,"months_observed":3,"churned_after_months":null},{"client":"C089","joined":"2026-11","quick_win_day":9,"months_observed":2,"churned_after_months":null},{"client":"C090","joined":"2026-11","quick_win_day":null,"months_observed":2,"churned_after_months":null},{"client":"C091","joined":"2026-11","quick_win_day":14,"months_observed":2,"churned_after_months":null},{"client":"C092","joined":"2026-11","quick_win_day":27,"months_observed":2,"churned_after_months":null},{"client":"C093","joined":"2026-12","quick_win_day":null,"months_observed":1,"churned_after_months":null},{"client":"C094","joined":"2026-12","quick_win_day":8,"months_observed":1,"churned_after_months":null},{"client":"C095","joined":"2026-12","quick_win_day":null,"months_observed":1,"churned_after_months":null},{"client":"C096","joined":"2026-12","quick_win_day":10,"months_observed":1,"churned_after_months":null}],"retention":{"quick_win":{"clients":61,"churned":23,"client_months":589,"monthly_churn":3.9,"yearly_churn":38.0,"avg_lifetime_months":25.6,"survival":[98.4,93.3,93.3,89.5,83.4,79.1,79.1,76.7,74.2,71.7,63.4,63.4]},"no_quick_win":{"clients":35,"churned":19,"client_months":269,"monthly_churn":7.1,"yearly_churn":58.5,"avg_lifetime_months":14.2,"survival":[85.7,82.7,79.5,79.5,72.9,69.5,58.6,54.7,54.7,49.2,49.2,43.7]},"all":{"clients":96,"churned":42,"client_months":858,"monthly_churn":4.9,"yearly_churn":45.2,"avg_lifetime_months":20.4,"survival":[93.8,89.4,88.2,85.8,79.5,75.6,71.4,68.4,66.8,63.4,58.0,56.0]}},"tests":[{"name":"Dead search term at threshold","rule":"R1","input":{"terms":[{"clicks_30d":15,"spend_30d":42.0,"orders_30d":0}]},"expect_fire":true,"expect_impact":42.0},{"name":"Dead term just under threshold","rule":"R1","input":{"terms":[{"clicks_30d":14,"spend_30d":40.0,"orders_30d":0}]},"expect_fire":false,"expect_impact":0},{"name":"ACoS 10 points over break-even","rule":"R2","input":{"acos_14d":35,"breakeven_acos":25,"ad_sales_30d":50000},"expect_fire":true,"expect_impact":5000.0},{"name":"Stock runs out 12 days before restock","rule":"R3","input":{"days_cover":16,"lead_time_days":28,"monthly_revenue":90000,"net_margin":0.3},"expect_fire":true,"expect_impact":12420.0},{"name":"Conversion down 20%","rule":"R4","input":{"cvr_4w":15,"cvr_now":12,"sessions_30d":20000,"aov":40,"net_margin":0.3},"expect_fire":true,"expect_impact":7200.0},{"name":"Buy Box down 4 points (no alert)","rule":"R5","input":{"buybox_30d":97,"buybox_now":93,"monthly_revenue":100000,"net_margin":0.3},"expect_fire":false,"expect_impact":0},{"name":"Three promos stacked at 32%","rule":"R6","input":{"stack_pct":32,"units_30d":1000,"aov":30},"expect_fire":true,"expect_impact":2100.0},{"name":"Suppressed 61 hours","rule":"R8","input":{"hours":61,"revenue_share":0.1,"monthly_revenue":100000,"net_margin":0.3},"expect_fire":true,"expect_impact":3000.0}]};
+const DATA = {
+ "generated": "2027-01-04T07:00:00",
+ "consultants": [
+  "Daniel Reyes",
+  "Priya Shah",
+  "Marco Lindqvist",
+  "Aisha Karim"
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "name": "Search terms spending with no sales",
+   "area": "Advertising",
+   "plain": "A search term has had at least {min_clicks} clicks in 30 days and no orders.",
+   "params": {
+    "min_clicks": 15
+   },
+   "owner": "PPC lead",
+   "fix": "Add the terms as negative exact matches and move the budget to proven terms."
+  },
+  {
+   "id": "R2",
+   "name": "ACoS above break-even",
+   "area": "Advertising",
+   "plain": "14-day ACoS is more than {margin_pts} points above the brand's break-even ACoS.",
+   "params": {
+    "margin_pts": 5
+   },
+   "owner": "PPC lead",
+   "fix": "Cut bids on the worst 20% of targets and pause placements above break-even."
+  },
+  {
+   "id": "R3",
+   "name": "Bestseller running out before restock",
+   "area": "Inventory",
+   "plain": "A top-3 product has fewer days of stock than its restock lead time plus {buffer_days} days.",
+   "params": {
+    "buffer_days": 7
+   },
+   "owner": "Inventory lead",
+   "fix": "Place the reorder today, scale back ads on the product and send a partial shipment by air if needed."
+  },
+  {
+   "id": "R4",
+   "name": "Conversion rate falling",
+   "area": "Listings",
+   "plain": "Unit session percentage is down more than {drop_pct}% against the 4-week average.",
+   "params": {
+    "drop_pct": 15
+   },
+   "owner": "Listings lead",
+   "fix": "Check price, Buy Box, reviews and main image changes from the last 14 days, then A/B test the main image."
+  },
+  {
+   "id": "R5",
+   "name": "Buy Box share slipping",
+   "area": "Pricing",
+   "plain": "Buy Box share is more than {drop_pts} points below its 30-day average.",
+   "params": {
+    "drop_pts": 8
+   },
+   "owner": "Pricing lead",
+   "fix": "Check for hijackers and unauthorised resellers, then adjust the repricer floor."
+  },
+  {
+   "id": "R6",
+   "name": "Discounts stacking on one product",
+   "area": "Profit",
+   "plain": "Two or more promotions overlap on a product and the stacked discount is above {max_stack}%.",
+   "params": {
+    "max_stack": 25
+   },
+   "owner": "Profit lead",
+   "fix": "End the overlapping coupon and keep the single deepest deal."
+  },
+  {
+   "id": "R7",
+   "name": "Returns above category norm",
+   "area": "Profit",
+   "plain": "Return rate is more than {over_pts} points above the category benchmark.",
+   "params": {
+    "over_pts": 3
+   },
+   "owner": "Listings lead",
+   "fix": "Read the return reasons, fix the listing claim or size chart that drives them."
+  },
+  {
+   "id": "R8",
+   "name": "Suppressed or inactive listing",
+   "area": "Account health",
+   "plain": "A listing that sold in the last 60 days is suppressed or inactive for more than {hours} hours.",
+   "params": {
+    "hours": 24
+   },
+   "owner": "Account health lead",
+   "fix": "Fix the flagged attribute and resubmit the listing the same day."
+  }
+ ],
+ "brands": [
+  {
+   "id": "B01",
+   "name": "Halcyon & Vine",
+   "category": "Beauty & Personal Care",
+   "hero": "Vitamin C Brightening Serum",
+   "consultant": "Daniel Reyes",
+   "monthly_revenue": 276000,
+   "net_margin": 0.29,
+   "aov": 64,
+   "sessions_30d": 29807,
+   "ad_sales_30d": 128152,
+   "breakeven_acos": 27.19,
+   "acos_14d": 24.12,
+   "days_cover": 9,
+   "lead_time_days": 28,
+   "cvr_4w": 13.3,
+   "buybox_30d": 97.66,
+   "return_rate": 3.27,
+   "return_benchmark": 5.61,
+   "hero_share": 0.49,
+   "promos": [],
+   "suppressed": [],
+   "search_terms": [
+    {
+     "term": "serum premium",
+     "clicks_30d": 94,
+     "spend_30d": 150.95,
+     "orders_30d": 7
+    },
+    {
+     "term": "serum set",
+     "clicks_30d": 24,
+     "spend_30d": 27.69,
+     "orders_30d": 2
+    },
+    {
+     "term": "serum organic",
+     "clicks_30d": 114,
+     "spend_30d": 177.11,
+     "orders_30d": 11
+    },
+    {
+     "term": "serum large",
+     "clicks_30d": 113,
+     "spend_30d": 158.17,
+     "orders_30d": 13
+    },
+    {
+     "term": "serum natural",
+     "clicks_30d": 22,
+     "spend_30d": 37.88,
+     "orders_30d": 1
+    },
+    {
+     "term": "serum bulk",
+     "clicks_30d": 108,
+     "spend_30d": 114.48,
+     "orders_30d": 16
+    },
+    {
+     "term": "serum large review",
+     "clicks_30d": 12,
+     "spend_30d": 11.02,
+     "orders_30d": 0
+    },
+    {
+     "term": "serum set review",
+     "clicks_30d": 12,
+     "spend_30d": 12.33,
+     "orders_30d": 0
+    },
+    {
+     "term": "serum gift review",
+     "clicks_30d": 3,
+     "spend_30d": 3.33,
+     "orders_30d": 0
+    }
+   ],
+   "client_since": "2026-01-15",
+   "cvr_now": 13.64,
+   "buybox_now": 94.7,
+   "weekly_sales": [
+    61032,
+    65023,
+    63031,
+    64990,
+    63689,
+    67970,
+    64888,
+    65824
+   ]
+  },
+  {
+   "id": "B02",
+   "name": "Ridgeline Supply Co.",
+   "category": "Sports & Outdoors",
+   "hero": "Ultralight Trekking Poles",
+   "consultant": "Priya Shah",
+   "monthly_revenue": 276000,
+   "net_margin": 0.3,
+   "aov": 24,
+   "sessions_30d": 77022,
+   "ad_sales_30d": 112157,
+   "breakeven_acos": 27.47,
+   "acos_14d": 25.5,
+   "days_cover": 46,
+   "lead_time_days": 33,
+   "cvr_4w": 11.39,
+   "buybox_30d": 94.2,
+   "return_rate": 3.9,
+   "return_benchmark": 5.77,
+   "hero_share": 0.51,
+   "promos": [],
+   "suppressed": [],
+   "search_terms": [
+    {
+     "term": "poles travel",
+     "clicks_30d": 87,
+     "spend_30d": 144.73,
+     "orders_30d": 9
+    },
+    {
+     "term": "poles natural",
+     "clicks_30d": 140,
+     "spend_30d": 181.11,
+     "orders_30d": 13
+    },
+    {
+     "term": "poles premium",
+     "clicks_30d": 113,
+     "spend_30d": 175.13,
+     "orders_30d": 13
+    },
+    {
+     "term": "poles cheap",
+     "clicks_30d": 120,
+     "spend_30d": 212.5,
+     "orders_30d": 13
+    },
+    {
+     "term": "poles best",
+     "clicks_30d": 55,
+     "spend_30d": 95.49,
+     "orders_30d": 6
+    },
+    {
+     "term": "poles bulk",
+     "clicks_30d": 51,
+     "spend_30d": 87.09,
+     "orders_30d": 5
+    },
+    {
+     "term": "poles set review",
+     "clicks_30d": 9,
+     "spend_30d": 13.06,
+     "orders_30d": 0
+    },
+    {
+     "term": "poles cheap review",
+     "clicks_30d": 7,
+     "spend_30d": 9.98,
+     "orders_30d": 0
+    },
+    {
+     "term": "poles bulk review",
+     "clicks_30d": 4,
+     "spend_30d": 4.2,
+     "orders_30d": 0
+    },
+    {
+     "term": "trekking poles cheap",
+     "clicks_30d": 37,
+     "spend_30d": 98.94,
+     "orders_30d": 0
+    },
+    {
+     "term": "free sample",
+     "clicks_30d": 37,
+     "spend_30d": 125.32,
+     "orders_30d": 0
+    },
+    {
+     "term": "diy poles",
+     "clicks_30d": 79,
+     "spend_30d": 246.36,
+     "orders_30d": 0
+    },
+    {
+     "term": "ultralight alternative",
+     "clicks_30d": 46,
+     "spend_30d": 140.9,
+     "orders_30d": 0
+    },
+    {
+     "term": "wholesale lot",
+     "clicks_30d": 85,
+     "spend_30d": 244.06,
+     "orders_30d": 0
+    },
+    {
+     "term": "used poles",
+     "clicks_30d": 67,
+     "spend_30d": 232.66,
+     "orders_30d": 0
+    },
+    {
+     "term": "how to clean",
+     "clicks_30d": 67,
+     "spend_30d": 163.2,
+     "orders_30d": 0
+    }
+   ],
+   "client_since": "2026-02-22",
+   "cvr_now": 11.46,
+   "buybox_now": 91.52,
+   "weekly_sales": [
+    61173,
+    60154,
+    61298,
+    65015,
+    60409,
+    61731,
+    64254,
+    61103
+   ]
+  },
+  {
+   "id": "B03",
+   "name": "Bramble Pup",
+   "category": "Pet Supplies",
+   "hero": "Salmon Skin Dog Chews",
+   "consultant": "Marco Lindqvist",
+   "monthly_revenue": 104000,
+   "net_margin": 0.33,
+   "aov": 34,
+   "sessions_30d": 22712,
+   "ad_sales_30d": 44091,
+   "breakeven_acos": 29.2,
+   "acos_14d": 25.28,
+   "days_cover": 42,
+   "lead_time_days": 21,
+   "cvr_4w": 14.06,
+   "buybox_30d": 96.98,
+   "return_rate": 2.77,
+   "return_benchmark": 5.43,
+   "hero_share": 0.54,
+   "promos": [
+    {
+     "product": "Salmon Skin Dog Chews",
+     "promos": [
+      "Coupon 15%",
+      "Prime Exclusive 12%",
+      "Subscribe & Save 5%"
+     ],
+     "stack_pct": 32,
+     "units_30d": 1070
+    }
+   ],
+   "suppressed": [],
+   "search_terms": [
+    {
+     "term": "chews bulk",
+     "clicks_30d": 95,
+     "spend_30d": 119.97,
+     "orders_30d": 10
+    },
+    {
+     "term": "chews gift",
+     "clicks_30d": 82,
+     "spend_30d": 91.44,
+     "orders_30d": 11
+    },
+    {
+     "term": "chews best",
+     "clicks_30d": 84,
+     "spend_30d": 108.96,
+     "orders_30d": 9
+    },
+    {
+     "term": "chews premium",
+     "clicks_30d": 81,
+     "spend_30d": 107.47,
+     "orders_30d": 7
+    },
+    {
+     "term": "chews large",
+     "clicks_30d": 29,
+     "spend_30d": 38.41,
+     "orders_30d": 2
+    },
+    {
+     "term": "chews refill",
+     "clicks_30d": 92,
+     "spend_30d": 87.3,
+     "orders_30d": 13
+    },
+    {
+     "term": "chews 2 pack review",
+     "clicks_30d": 11,
+     "spend_30d": 10.11,
+     "orders_30d": 0
+    },
+    {
+     "term": "chews premium review",
+     "clicks_30d": 6,
+     "spend_30d": 7.13,
+     "orders_30d": 0
+    },
+    {
+     "term": "chews refill review",
+     "clicks_30d": 10,
+     "spend_30d": 11.26,
+     "orders_30d": 0
+    }
+   ],
+   "client_since": "2026-05-10",
+   "cvr_now": 13.53,
+   "buybox_now": 94.42,
+   "weekly_sales": [
+    23634,
+    23073,
+    25077,
+    23216,
+    25093,
+    24058,
+    23005,
+    24465
+   ]
+  },
+  {
+   "id": "B04",
+   "name": "Nordhaus Kitchen",
+   "category": "Home & Kitchen",
+   "hero": "Cast Iron Skillet Set",
+   "consultant": "Aisha Karim",
+   "monthly_revenue": 276000,
+   "net_margin": 0.24,
+   "aov": 24,
+   "sessions_30d": 80186,
+   "ad_sales_30d": 100283,
+   "breakeven_acos": 22.6,
+   "acos_14d": 35.2,
+   "days_cover": 53,
+   "lead_time_days": 27,
+   "cvr_4w": 15.35,
+   "buybox_30d": 94.22,
+   "return_rate": 2.72,
+   "return_benchmark": 5.12,
+   "hero_share": 0.41,
+   "promos": [],
+   "suppressed": [],
+   "search_terms": [
+    {
+     "term": "set set",
+     "clicks_30d": 22,
+     "spend_30d": 21.9,
+     "orders_30d": 3
+    },
+    {
+     "term": "set organic",
+     "clicks_30d": 69,
+     "spend_30d": 95.92,
+     "orders_30d": 9
+    },
+    {
+     "term": "set large",
+     "clicks_30d": 134,
+     "spend_30d": 201.36,
+     "orders_30d": 21
+    },
+    {
+     "term": "set men",
+     "clicks_30d": 116,
+     "spend_30d": 157.85,
+     "orders_30d": 15
+    },
+    {
+     "term": "set best",
+     "clicks_30d": 42,
+     "spend_30d": 51.81,
+     "orders_30d": 3
+    },
+    {
+     "term": "set premium",
+     "clicks_30d": 64,
+     "spend_30d": 83.94,
+     "orders_30d": 5
+    },
+    {
+     "term": "set large review",
+     "clicks_30d": 4,
+     "spend_30d": 5.96,
+     "orders_30d": 0
+    },
+    {
+     "term": "set organic review",
+     "clicks_30d": 8,
+     "spend_30d": 8.93,
+     "orders_30d": 0
+    },
+    {
+     "term": "set best review",
+     "clicks_30d": 8,
+     "spend_30d": 9.01,
+     "orders_30d": 0
+    }
+   ],
+   "client_since": "2026-02-19",
+   "cvr_now": 15.24,
+   "buybox_now": 94.1,
+   "weekly_sales": [
+    60036,
+    60318,
+    63158,
+    66220,
+    66262,
+    60822,
+    60036,
+    61058
+   ]
+  },
+  {
+   "id": "B05",
+   "name": "Lumen Theory",
+   "category": "Health & Household",
+   "hero": "Magnesium Glycinate Capsules",
+   "consultant": "Daniel Reyes",
+   "monthly_revenue": 158000,
+   "net_margin": 0.29,
+   "aov": 72,
+   "sessions_30d": 14041,
+   "ad_sales_30d": 73302,
+   "breakeven_acos": 24.28,
+   "acos_14d": 20.96,
+   "days_cover": 63,
+   "lead_time_days": 28,
+   "cvr_4w": 14.95,
+   "buybox_30d": 97.35,
+   "return_rate": 3.36,
+   "return_benchmark": 5.46,
+   "hero_share": 0.48,
+   "promos": [],
+   "suppressed": [],
+   "search_terms": [
+    {
+     "term": "capsules large",
+     "clicks_30d": 56,
+     "spend_30d": 97.08,
+     "orders_30d": 5
+    },
+    {
+     "term": "capsules kids",
+     "clicks_30d": 57,
+     "spend_30d": 56.04,
+     "orders_30d": 5
+    },
+    {
+     "term": "capsules for women",
+     "clicks_30d": 128,
+     "spend_30d": 181.18,
+     "orders_30d": 12
+    },
+    {
+     "term": "capsules gift",
+     "clicks_30d": 39,
+     "spend_30d": 54.21,
+     "orders_30d": 4
+    },
+    {
+     "term": "capsules natural",
+     "clicks_30d": 116,
+     "spend_30d": 143.42,
+     "orders_30d": 15
+    },
+    {
+     "term": "capsules set",
+     "clicks_30d": 49,
+     "spend_30d": 78.86,
+     "orders_30d": 5
+    },
+    {
+     "term": "capsules bulk review",
+     "clicks_30d": 9,
+     "spend_30d": 12.23,
+     "orders_30d": 0
+    },
+    {
+     "term": "capsules natural review",
+     "clicks_30d": 3,
+     "spend_30d": 4.44,
+     "orders_30d": 0
+    },
+    {
+     "term": "capsules men review",
+     "clicks_30d": 3,
+     "spend_30d": 3.32,
+     "orders_30d": 0
+    },
+    {
+     "term": "cheap knockoff",
+     "clicks_30d": 26,
+     "spend_30d": 36.4,
+     "orders_30d": 0
+    },
+    {
+     "term": "diy version",
+     "clicks_30d": 22,
+     "spend_30d": 30.8,
+     "orders_30d": 0
+    }
+   ],
+   "client_since": "2026-03-08",
+   "cvr_now": 11.64,
+   "buybox_now": 97.27,
+   "weekly_sales": [
+    35917,
+    35058,
+    36143,
+    34686,
+    36779,
+    38516,
+    30442,
+    29618
+   ]
+  },
+  {
+   "id": "B06",
+   "name": "Oakhart Baby",
+   "category": "Baby",
+   "hero": "Organic Muslin Swaddles",
+   "consultant": "Priya Shah",
+   "monthly_revenue": 340000,
+   "net_margin": 0.33,
+   "aov": 29,
+   "sessions_30d": 73847,
+   "ad_sales_30d": 148609,
+   "breakeven_acos": 29.6,
+   "acos_14d": 25.72,
+   "days_cover": 39,
+   "lead_time_days": 22,
+   "cvr_4w": 16.68,
+   "buybox_30d": 96.84,
+   "return_rate": 2.99,
+   "return_benchmark": 4.98,
+   "hero_share": 0.43,
+   "promos": [],
+   "suppressed": [],
+   "search_terms": [
+    {
+     "term": "swaddles best",
+     "clicks_30d": 65,
+     "spend_30d": 80.18,
+     "orders_30d": 7
+    },
+    {
+     "term": "swaddles 2 pack",
+     "clicks_30d": 95,
+     "spend_30d": 162.33,
+     "orders_30d": 14
+    },
+    {
+     "term": "swaddles cheap",
+     "clicks_30d": 86,
+     "spend_30d": 89.71,
+     "orders_30d": 11
+    },
+    {
+     "term": "swaddles kids",
+     "clicks_30d": 108,
+     "spend_30d": 115.1,
+     "orders_30d": 11
+    },
+    {
+     "term": "swaddles travel",
+     "clicks_30d": 101,
+     "spend_30d": 115.46,
+     "orders_30d": 10
+    },
+    {
+     "term": "swaddles natural",
+     "clicks_30d": 83,
+     "spend_30d": 92.98,
+     "orders_30d": 11
+    },
+    {
+     "term": "swaddles gift review",
+     "clicks_30d": 4,
+     "spend_30d": 3.85,
+     "orders_30d": 0
+    },
+    {
+     "term": "swaddles organic review",
+     "clicks_30d": 7,
+     "spend_30d": 10.89,
+     "orders_30d": 0
+    },
+    {
+     "term": "swaddles for women review",
+     "clicks_30d": 8,
+     "spend_30d": 11.68,
+     "orders_30d": 0
+    }
+   ],
+   "client_since": "2026-01-05",
+   "cvr_now": 16.67,
+   "buybox_now": 94.99,
+   "weekly_sales": [
+    82812,
+    75455,
+    83088,
+    75205,
+    77119,
+    73879,
+    78465,
+    74582
+   ]
+  },
+  {
+   "id": "B07",
+   "name": "Fieldnote Coffee",
+   "category": "Grocery",
+   "hero": "Single Origin Whole Bean",
+   "consultant": "Marco Lindqvist",
+   "monthly_revenue": 88000,
+   "net_margin": 0.35,
+   "aov": 46,
+   "sessions_30d": 14505,
+   "ad_sales_30d": 29437,
+   "breakeven_acos": 31.6,
+   "acos_14d": 27.75,
+   "days_cover": 47,
+   "lead_time_days": 35,
+   "cvr_4w": 12.79,
+   "buybox_30d": 98.74,
+   "return_rate": 3.64,
+   "return_benchmark": 4.54,
+   "hero_share": 0.46,
+   "promos": [],
+   "suppressed": [],
+   "search_terms": [
+    {
+     "term": "bean best",
+     "clicks_30d": 77,
+     "spend_30d": 93.32,
+     "orders_30d": 9
+    },
+    {
+     "term": "bean set",
+     "clicks_30d": 69,
+     "spend_30d": 80.98,
+     "orders_30d": 8
+    },
+    {
+     "term": "bean kids",
+     "clicks_30d": 140,
+     "spend_30d": 182.31,
+     "orders_30d": 12
+    },
+    {
+     "term": "bean travel",
+     "clicks_30d": 57,
+     "spend_30d": 74.78,
+     "orders_30d": 6
+    },
+    {
+     "term": "bean men",
+     "clicks_30d": 39,
+     "spend_30d": 63.77,
+     "orders_30d": 6
+    },
+    {
+     "term": "bean 2 pack",
+     "clicks_30d": 137,
+     "spend_30d": 134.25,
+     "orders_30d": 14
+    },
+    {
+     "term": "bean best review",
+     "clicks_30d": 7,
+     "spend_30d": 7.71,
+     "orders_30d": 0
+    },
+    {
+     "term": "bean refill review",
+     "clicks_30d": 6,
+     "spend_30d": 9.52,
+     "orders_30d": 0
+    },
+    {
+     "term": "bean kids review",
+     "clicks_30d": 6,
+     "spend_30d": 9.35,
+     "orders_30d": 0
+    }
+   ],
+   "client_since": "2026-09-07",
+   "cvr_now": 12.41,
+   "buybox_now": 98.08,
+   "weekly_sales": [
+    20360,
+    21298,
+    20389,
+    20930,
+    20738,
+    20549,
+    21358,
+    20552
+   ]
+  },
+  {
+   "id": "B08",
+   "name": "Kestrel Fitness",
+   "category": "Sports & Outdoors",
+   "hero": "Adjustable Kettlebell",
+   "consultant": "Aisha Karim",
+   "monthly_revenue": 340000,
+   "net_margin": 0.27,
+   "aov": 64,
+   "sessions_30d": 35797,
+   "ad_sales_30d": 132129,
+   "breakeven_acos": 22.66,
+   "acos_14d": 20.01,
+   "days_cover": 44,
+   "lead_time_days": 21,
+   "cvr_4w": 15.69,
+   "buybox_30d": 96.97,
+   "return_rate": 2.43,
+   "return_benchmark": 5.92,
+   "hero_share": 0.44,
+   "promos": [],
+   "suppressed": [],
+   "search_terms": [
+    {
+     "term": "kettlebell large",
+     "clicks_30d": 45,
+     "spend_30d": 48.01,
+     "orders_30d": 6
+    },
+    {
+     "term": "kettlebell refill",
+     "clicks_30d": 107,
+     "spend_30d": 112.78,
+     "orders_30d": 13
+    },
+    {
+     "term": "kettlebell travel",
+     "clicks_30d": 120,
+     "spend_30d": 198.24,
+     "orders_30d": 12
+    },
+    {
+     "term": "kettlebell for women",
+     "clicks_30d": 71,
+     "spend_30d": 119.32,
+     "orders_30d": 9
+    },
+    {
+     "term": "kettlebell cheap",
+     "clicks_30d": 26,
+     "spend_30d": 34.39,
+     "orders_30d": 3
+    },
+    {
+     "term": "kettlebell 2 pack",
+     "clicks_30d": 73,
+     "spend_30d": 76.73,
+     "orders_30d": 7
+    },
+    {
+     "term": "kettlebell kids review",
+     "clicks_30d": 10,
+     "spend_30d": 12.02,
+     "orders_30d": 0
+    },
+    {
+     "term": "kettlebell men review",
+     "clicks_30d": 4,
+     "spend_30d": 4.27,
+     "orders_30d": 0
+    },
+    {
+     "term": "kettlebell organic review",
+     "clicks_30d": 10,
+     "spend_30d": 12.53,
+     "orders_30d": 0
+    }
+   ],
+   "client_since": "2026-07-08",
+   "cvr_now": 15.8,
+   "buybox_now": 77.41,
+   "weekly_sales": [
+    74009,
+    75630,
+    76711,
+    74356,
+    77173,
+    81717,
+    80217,
+    78718
+   ]
+  },
+  {
+   "id": "B09",
+   "name": "Juniper Lane",
+   "category": "Home & Kitchen",
+   "hero": "Soy Candle Trio",
+   "consultant": "Daniel Reyes",
+   "monthly_revenue": 212000,
+   "net_margin": 0.36,
+   "aov": 29,
+   "sessions_30d": 44074,
+   "ad_sales_30d": 96560,
+   "breakeven_acos": 30.68,
+   "acos_14d": 29.07,
+   "days_cover": 38,
+   "lead_time_days": 27,
+   "cvr_4w": 14.27,
+   "buybox_30d": 94.08,
+   "return_rate": 2.18,
+   "return_benchmark": 5.92,
+   "hero_share": 0.4,
+   "promos": [],
+   "suppressed": [],
+   "search_terms": [
+    {
+     "term": "trio kids",
+     "clicks_30d": 88,
+     "spend_30d": 86.5,
+     "orders_30d": 11
+    },
+    {
+     "term": "trio organic",
+     "clicks_30d": 36,
+     "spend_30d": 38.57,
+     "orders_30d": 4
+    },
+    {
+     "term": "trio men",
+     "clicks_30d": 46,
+     "spend_30d": 49.04,
+     "orders_30d": 6
+    },
+    {
+     "term": "trio natural",
+     "clicks_30d": 111,
+     "spend_30d": 188.74,
+     "orders_30d": 15
+    },
+    {
+     "term": "trio travel",
+     "clicks_30d": 69,
+     "spend_30d": 71.87,
+     "orders_30d": 9
+    },
+    {
+     "term": "trio for women",
+     "clicks_30d": 119,
+     "spend_30d": 212.59,
+     "orders_30d": 10
+    },
+    {
+     "term": "trio 2 pack review",
+     "clicks_30d": 3,
+     "spend_30d": 2.95,
+     "orders_30d": 0
+    },
+    {
+     "term": "trio for women review",
+     "clicks_30d": 8,
+     "spend_30d": 7.64,
+     "orders_30d": 0
+    },
+    {
+     "term": "trio kids review",
+     "clicks_30d": 7,
+     "spend_30d": 10.86,
+     "orders_30d": 0
+    }
+   ],
+   "client_since": "2026-09-23",
+   "cvr_now": 14.25,
+   "buybox_now": 91.33,
+   "weekly_sales": [
+    47548,
+    51132,
+    48079,
+    50829,
+    46755,
+    51550,
+    48640,
+    47409
+   ]
+  },
+  {
+   "id": "B10",
+   "name": "Saltmarsh Swim",
+   "category": "Clothing & Accessories",
+   "hero": "Recycled Swim Shorts",
+   "consultant": "Priya Shah",
+   "monthly_revenue": 340000,
+   "net_margin": 0.38,
+   "aov": 64,
+   "sessions_30d": 40815,
+   "ad_sales_30d": 132574,
+   "breakeven_acos": 31.43,
+   "acos_14d": 29.65,
+   "days_cover": 39,
+   "lead_time_days": 31,
+   "cvr_4w": 16.5,
+   "buybox_30d": 97.5,
+   "return_rate": 13.3,
+   "return_benchmark": 5.56,
+   "hero_share": 0.5,
+   "promos": [],
+   "suppressed": [],
+   "search_terms": [
+    {
+     "term": "shorts refill",
+     "clicks_30d": 77,
+     "spend_30d": 122.75,
+     "orders_30d": 10
+    },
+    {
+     "term": "shorts large",
+     "clicks_30d": 41,
+     "spend_30d": 54.69,
+     "orders_30d": 4
+    },
+    {
+     "term": "shorts cheap",
+     "clicks_30d": 28,
+     "spend_30d": 28.95,
+     "orders_30d": 3
+    },
+    {
+     "term": "shorts bulk",
+     "clicks_30d": 39,
+     "spend_30d": 42.63,
+     "orders_30d": 5
+    },
+    {
+     "term": "shorts organic",
+     "clicks_30d": 116,
+     "spend_30d": 131.48,
+     "orders_30d": 10
+    },
+    {
+     "term": "shorts gift",
+     "clicks_30d": 107,
+     "spend_30d": 176.66,
+     "orders_30d": 13
+    },
+    {
+     "term": "shorts for women review",
+     "clicks_30d": 5,
+     "spend_30d": 7.13,
+     "orders_30d": 0
+    },
+    {
+     "term": "shorts men review",
+     "clicks_30d": 8,
+     "spend_30d": 10.58,
+     "orders_30d": 0
+    },
+    {
+     "term": "shorts natural review",
+     "clicks_30d": 10,
+     "spend_30d": 14.64,
+     "orders_30d": 0
+    }
+   ],
+   "client_since": "2026-11-25",
+   "cvr_now": 16.27,
+   "buybox_now": 94.89,
+   "weekly_sales": [
+    76666,
+    81115,
+    80875,
+    82776,
+    77715,
+    74839,
+    78677,
+    80198
+   ]
+  },
+  {
+   "id": "B11",
+   "name": "Pinecrest Tools",
+   "category": "Tools & Home Improvement",
+   "hero": "Magnetic Wristband",
+   "consultant": "Marco Lindqvist",
+   "monthly_revenue": 158000,
+   "net_margin": 0.35,
+   "aov": 58,
+   "sessions_30d": 24522,
+   "ad_sales_30d": 65251,
+   "breakeven_acos": 32.69,
+   "acos_14d": 29.1,
+   "days_cover": 67,
+   "lead_time_days": 32,
+   "cvr_4w": 13.01,
+   "buybox_30d": 96.57,
+   "return_rate": 2.42,
+   "return_benchmark": 5.63,
+   "hero_share": 0.41,
+   "promos": [],
+   "suppressed": [],
+   "search_terms": [
+    {
+     "term": "wristband gift",
+     "clicks_30d": 121,
+     "spend_30d": 197.44,
+     "orders_30d": 11
+    },
+    {
+     "term": "wristband refill",
+     "clicks_30d": 105,
+     "spend_30d": 172.21,
+     "orders_30d": 14
+    },
+    {
+     "term": "wristband cheap",
+     "clicks_30d": 47,
+     "spend_30d": 83.99,
+     "orders_30d": 5
+    },
+    {
+     "term": "wristband for women",
+     "clicks_30d": 41,
+     "spend_30d": 55.98,
+     "orders_30d": 6
+    },
+    {
+     "term": "wristband organic",
+     "clicks_30d": 119,
+     "spend_30d": 116.07,
+     "orders_30d": 18
+    },
+    {
+     "term": "wristband bulk",
+     "clicks_30d": 76,
+     "spend_30d": 124.6,
+     "orders_30d": 9
+    },
+    {
+     "term": "wristband large review",
+     "clicks_30d": 3,
+     "spend_30d": 4.35,
+     "orders_30d": 0
+    },
+    {
+     "term": "wristband for women review",
+     "clicks_30d": 11,
+     "spend_30d": 10.75,
+     "orders_30d": 0
+    },
+    {
+     "term": "wristband travel review",
+     "clicks_30d": 10,
+     "spend_30d": 13.45,
+     "orders_30d": 0
+    }
+   ],
+   "client_since": "2026-06-03",
+   "cvr_now": 13.39,
+   "buybox_now": 94.56,
+   "weekly_sales": [
+    36118,
+    34308,
+    36755,
+    37323,
+    36729,
+    36054,
+    36697,
+    34758
+   ]
+  },
+  {
+   "id": "B12",
+   "name": "Marigold Tea House",
+   "category": "Grocery",
+   "hero": "Turmeric Chai Loose Leaf",
+   "consultant": "Aisha Karim",
+   "monthly_revenue": 158000,
+   "net_margin": 0.25,
+   "aov": 39,
+   "sessions_30d": 24626,
+   "ad_sales_30d": 52569,
+   "breakeven_acos": 20.87,
+   "acos_14d": 17.99,
+   "days_cover": 51,
+   "lead_time_days": 27,
+   "cvr_4w": 14.97,
+   "buybox_30d": 96.37,
+   "return_rate": 2.24,
+   "return_benchmark": 5.24,
+   "hero_share": 0.4,
+   "promos": [],
+   "suppressed": [],
+   "search_terms": [
+    {
+     "term": "leaf refill",
+     "clicks_30d": 38,
+     "spend_30d": 58.26,
+     "orders_30d": 4
+    },
+    {
+     "term": "leaf set",
+     "clicks_30d": 129,
+     "spend_30d": 183.27,
+     "orders_30d": 17
+    },
+    {
+     "term": "leaf men",
+     "clicks_30d": 114,
+     "spend_30d": 175.63,
+     "orders_30d": 11
+    },
+    {
+     "term": "leaf gift",
+     "clicks_30d": 28,
+     "spend_30d": 34.44,
+     "orders_30d": 3
+    },
+    {
+     "term": "leaf kids",
+     "clicks_30d": 138,
+     "spend_30d": 172.84,
+     "orders_30d": 11
+    },
+    {
+     "term": "leaf travel",
+     "clicks_30d": 47,
+     "spend_30d": 83.01,
+     "orders_30d": 6
+    },
+    {
+     "term": "leaf cheap review",
+     "clicks_30d": 4,
+     "spend_30d": 5.41,
+     "orders_30d": 0
+    },
+    {
+     "term": "leaf best review",
+     "clicks_30d": 12,
+     "spend_30d": 18.31,
+     "orders_30d": 0
+    },
+    {
+     "term": "leaf for women review",
+     "clicks_30d": 6,
+     "spend_30d": 8.81,
+     "orders_30d": 0
+    }
+   ],
+   "client_since": "2026-05-08",
+   "cvr_now": 14.39,
+   "buybox_now": 95.63,
+   "weekly_sales": [
+    35809,
+    37168,
+    38236,
+    36748,
+    38556,
+    37805,
+    38101,
+    38054
+   ]
+  },
+  {
+   "id": "B13",
+   "name": "Copperfield Home",
+   "category": "Home & Kitchen",
+   "hero": "Linen Duvet Cover",
+   "consultant": "Daniel Reyes",
+   "monthly_revenue": 276000,
+   "net_margin": 0.38,
+   "aov": 29,
+   "sessions_30d": 74375,
+   "ad_sales_30d": 96878,
+   "breakeven_acos": 32.9,
+   "acos_14d": 30.61,
+   "days_cover": 38,
+   "lead_time_days": 24,
+   "cvr_4w": 12.24,
+   "buybox_30d": 95.75,
+   "return_rate": 3.53,
+   "return_benchmark": 5.12,
+   "hero_share": 0.42,
+   "promos": [],
+   "suppressed": [],
+   "search_terms": [
+    {
+     "term": "cover men",
+     "clicks_30d": 39,
+     "spend_30d": 63.37,
+     "orders_30d": 5
+    },
+    {
+     "term": "cover kids",
+     "clicks_30d": 97,
+     "spend_30d": 158.17,
+     "orders_30d": 14
+    },
+    {
+     "term": "cover bulk",
+     "clicks_30d": 36,
+     "spend_30d": 59.83,
+     "orders_30d": 5
+    },
+    {
+     "term": "cover cheap",
+     "clicks_30d": 136,
+     "spend_30d": 215.33,
+     "orders_30d": 11
+    },
+    {
+     "term": "cover set",
+     "clicks_30d": 61,
+     "spend_30d": 84.0,
+     "orders_30d": 6
+    },
+    {
+     "term": "cover best",
+     "clicks_30d": 72,
+     "spend_30d": 87.7,
+     "orders_30d": 11
+    },
+    {
+     "term": "cover 2 pack review",
+     "clicks_30d": 5,
+     "spend_30d": 6.08,
+     "orders_30d": 0
+    },
+    {
+     "term": "cover natural review",
+     "clicks_30d": 9,
+     "spend_30d": 11.51,
+     "orders_30d": 0
+    },
+    {
+     "term": "cover bulk review",
+     "clicks_30d": 7,
+     "spend_30d": 7.36,
+     "orders_30d": 0
+    }
+   ],
+   "client_since": "2026-04-19",
+   "cvr_now": 12.48,
+   "buybox_now": 95.58,
+   "weekly_sales": [
+    64997,
+    62799,
+    65342,
+    65988,
+    61702,
+    67212,
+    65390,
+    65036
+   ]
+  },
+  {
+   "id": "B14",
+   "name": "Atlas Grip",
+   "category": "Sports & Outdoors",
+   "hero": "Lifting Chalk Balls",
+   "consultant": "Priya Shah",
+   "monthly_revenue": 62000,
+   "net_margin": 0.34,
+   "aov": 34,
+   "sessions_30d": 14875,
+   "ad_sales_30d": 28533,
+   "breakeven_acos": 28.43,
+   "acos_14d": 26.26,
+   "days_cover": 64,
+   "lead_time_days": 23,
+   "cvr_4w": 14.85,
+   "buybox_30d": 96.19,
+   "return_rate": 2.67,
+   "return_benchmark": 5.75,
+   "hero_share": 0.41,
+   "promos": [],
+   "suppressed": [],
+   "search_terms": [
+    {
+     "term": "balls bulk",
+     "clicks_30d": 32,
+     "spend_30d": 55.38,
+     "orders_30d": 3
+    },
+    {
+     "term": "balls cheap",
+     "clicks_30d": 114,
+     "spend_30d": 171.91,
+     "orders_30d": 12
+    },
+    {
+     "term": "balls organic",
+     "clicks_30d": 136,
+     "spend_30d": 182.28,
+     "orders_30d": 12
+    },
+    {
+     "term": "balls refill",
+     "clicks_30d": 98,
+     "spend_30d": 107.86,
+     "orders_30d": 13
+    },
+    {
+     "term": "balls for women",
+     "clicks_30d": 77,
+     "spend_30d": 133.61,
+     "orders_30d": 9
+    },
+    {
+     "term": "balls natural",
+     "clicks_30d": 136,
+     "spend_30d": 129.51,
+     "orders_30d": 15
+    },
+    {
+     "term": "balls bulk review",
+     "clicks_30d": 10,
+     "spend_30d": 11.3,
+     "orders_30d": 0
+    },
+    {
+     "term": "balls 2 pack review",
+     "clicks_30d": 4,
+     "spend_30d": 5.62,
+     "orders_30d": 0
+    },
+    {
+     "term": "balls refill review",
+     "clicks_30d": 11,
+     "spend_30d": 13.86,
+     "orders_30d": 0
+    }
+   ],
+   "client_since": "2026-06-13",
+   "cvr_now": 14.73,
+   "buybox_now": 94.77,
+   "weekly_sales": [
+    14247,
+    14932,
+    13591,
+    14212,
+    13836,
+    14509,
+    14872,
+    14191
+   ]
+  }
+ ],
+ "fix_log": [
+  {
+   "brand": "Marigold Tea House",
+   "rule": "R6",
+   "done": "2026-12-07",
+   "before": "3 promotions stacked, 34% off",
+   "after": "1 deal, 15% off",
+   "profit_before": 4120,
+   "profit_after": 7480,
+   "consultant": "Aisha Karim"
+  },
+  {
+   "brand": "Pinecrest Tools",
+   "rule": "R1",
+   "done": "2026-12-09",
+   "before": "$2,310 a month on 11 dead terms",
+   "after": "$240 a month",
+   "profit_before": 9310,
+   "profit_after": 11380,
+   "consultant": "Daniel Reyes"
+  },
+  {
+   "brand": "Copperfield Home",
+   "rule": "R3",
+   "done": "2026-12-10",
+   "before": "12 days of cover",
+   "after": "41 days of cover",
+   "profit_before": 15200,
+   "profit_after": 19850,
+   "consultant": "Priya Shah"
+  },
+  {
+   "brand": "Atlas Grip",
+   "rule": "R2",
+   "done": "2026-12-14",
+   "before": "ACoS 38.4%",
+   "after": "ACoS 27.9%",
+   "profit_before": 5640,
+   "profit_after": 8010,
+   "consultant": "Marco Lindqvist"
+  },
+  {
+   "brand": "Juniper Lane",
+   "rule": "R7",
+   "done": "2026-12-15",
+   "before": "Returns 11.2%",
+   "after": "Returns 6.1%",
+   "profit_before": 6980,
+   "profit_after": 8420,
+   "consultant": "Aisha Karim"
+  },
+  {
+   "brand": "Kestrel Fitness",
+   "rule": "R4",
+   "done": "2026-12-16",
+   "before": "Conversion 9.8%",
+   "after": "Conversion 13.4%",
+   "profit_before": 12400,
+   "profit_after": 15960,
+   "consultant": "Daniel Reyes"
+  },
+  {
+   "brand": "Oakhart Baby",
+   "rule": "R8",
+   "done": "2026-12-17",
+   "before": "2-pack suppressed 3 days",
+   "after": "Live, selling",
+   "profit_before": 10150,
+   "profit_after": 11900,
+   "consultant": "Priya Shah"
+  },
+  {
+   "brand": "Fieldnote Coffee",
+   "rule": "R5",
+   "done": "2026-12-18",
+   "before": "Buy Box 74%",
+   "after": "Buy Box 96%",
+   "profit_before": 7020,
+   "profit_after": 9310,
+   "consultant": "Marco Lindqvist"
+  }
+ ],
+ "open_fixes": [
+  {
+   "brand": "Saltmarsh Swim",
+   "rule": "R7",
+   "status": "Stuck",
+   "days": 6,
+   "blocker": "Client hasn't approved the new size chart",
+   "suggested": "Send the before/after chart with the 14 return reasons quoted; ask for a yes by Wednesday."
+  },
+  {
+   "brand": "Nordhaus Kitchen",
+   "rule": "R2",
+   "status": "In progress",
+   "days": 2,
+   "blocker": null,
+   "suggested": null
+  },
+  {
+   "brand": "Ridgeline Supply Co.",
+   "rule": "R1",
+   "status": "Stuck",
+   "days": 4,
+   "blocker": "Client's VA paused the negatives by mistake",
+   "suggested": "Lock the campaign with a naming rule and add the VA to the SOP walkthrough on Thursday."
+  },
+  {
+   "brand": "Lumen Theory",
+   "rule": "R4",
+   "status": "In progress",
+   "days": 1,
+   "blocker": null,
+   "suggested": null
+  }
+ ],
+ "clients": [
+  {
+   "client": "C001",
+   "joined": "2025-01",
+   "quick_win_day": 9,
+   "months_observed": 24,
+   "churned_after_months": 2
+  },
+  {
+   "client": "C002",
+   "joined": "2025-01",
+   "quick_win_day": 21,
+   "months_observed": 24,
+   "churned_after_months": null
+  },
+  {
+   "client": "C003",
+   "joined": "2025-01",
+   "quick_win_day": null,
+   "months_observed": 24,
+   "churned_after_months": 8
+  },
+  {
+   "client": "C004",
+   "joined": "2025-01",
+   "quick_win_day": null,
+   "months_observed": 24,
+   "churned_after_months": 1
+  },
+  {
+   "client": "C005",
+   "joined": "2025-02",
+   "quick_win_day": null,
+   "months_observed": 23,
+   "churned_after_months": 1
+  },
+  {
+   "client": "C006",
+   "joined": "2025-02",
+   "quick_win_day": 13,
+   "months_observed": 23,
+   "churned_after_months": 19
+  },
+  {
+   "client": "C007",
+   "joined": "2025-02",
+   "quick_win_day": 28,
+   "months_observed": 23,
+   "churned_after_months": null
+  },
+  {
+   "client": "C008",
+   "joined": "2025-02",
+   "quick_win_day": null,
+   "months_observed": 23,
+   "churned_after_months": 7
+  },
+  {
+   "client": "C009",
+   "joined": "2025-03",
+   "quick_win_day": 11,
+   "months_observed": 22,
+   "churned_after_months": null
+  },
+  {
+   "client": "C010",
+   "joined": "2025-03",
+   "quick_win_day": 22,
+   "months_observed": 22,
+   "churned_after_months": null
+  },
+  {
+   "client": "C011",
+   "joined": "2025-03",
+   "quick_win_day": null,
+   "months_observed": 22,
+   "churned_after_months": null
+  },
+  {
+   "client": "C012",
+   "joined": "2025-03",
+   "quick_win_day": 25,
+   "months_observed": 22,
+   "churned_after_months": 6
+  },
+  {
+   "client": "C013",
+   "joined": "2025-04",
+   "quick_win_day": null,
+   "months_observed": 21,
+   "churned_after_months": 14
+  },
+  {
+   "client": "C014",
+   "joined": "2025-04",
+   "quick_win_day": null,
+   "months_observed": 21,
+   "churned_after_months": 5
+  },
+  {
+   "client": "C015",
+   "joined": "2025-04",
+   "quick_win_day": null,
+   "months_observed": 21,
+   "churned_after_months": 20
+  },
+  {
+   "client": "C016",
+   "joined": "2025-04",
+   "quick_win_day": 13,
+   "months_observed": 21,
+   "churned_after_months": null
+  },
+  {
+   "client": "C017",
+   "joined": "2025-05",
+   "quick_win_day": null,
+   "months_observed": 20,
+   "churned_after_months": 18
+  },
+  {
+   "client": "C018",
+   "joined": "2025-05",
+   "quick_win_day": null,
+   "months_observed": 20,
+   "churned_after_months": 12
+  },
+  {
+   "client": "C019",
+   "joined": "2025-05",
+   "quick_win_day": null,
+   "months_observed": 20,
+   "churned_after_months": 5
+  },
+  {
+   "client": "C020",
+   "joined": "2025-05",
+   "quick_win_day": 19,
+   "months_observed": 20,
+   "churned_after_months": null
+  },
+  {
+   "client": "C021",
+   "joined": "2025-06",
+   "quick_win_day": null,
+   "months_observed": 19,
+   "churned_after_months": 7
+  },
+  {
+   "client": "C022",
+   "joined": "2025-06",
+   "quick_win_day": 12,
+   "months_observed": 19,
+   "churned_after_months": 11
+  },
+  {
+   "client": "C023",
+   "joined": "2025-06",
+   "quick_win_day": 22,
+   "months_observed": 19,
+   "churned_after_months": 14
+  },
+  {
+   "client": "C024",
+   "joined": "2025-06",
+   "quick_win_day": 13,
+   "months_observed": 19,
+   "churned_after_months": null
+  },
+  {
+   "client": "C025",
+   "joined": "2025-07",
+   "quick_win_day": 26,
+   "months_observed": 18,
+   "churned_after_months": 10
+  },
+  {
+   "client": "C026",
+   "joined": "2025-07",
+   "quick_win_day": null,
+   "months_observed": 18,
+   "churned_after_months": null
+  },
+  {
+   "client": "C027",
+   "joined": "2025-07",
+   "quick_win_day": 12,
+   "months_observed": 18,
+   "churned_after_months": 18
+  },
+  {
+   "client": "C028",
+   "joined": "2025-07",
+   "quick_win_day": 22,
+   "months_observed": 18,
+   "churned_after_months": 15
+  },
+  {
+   "client": "C029",
+   "joined": "2025-08",
+   "quick_win_day": null,
+   "months_observed": 17,
+   "churned_after_months": 10
+  },
+  {
+   "client": "C030",
+   "joined": "2025-08",
+   "quick_win_day": 10,
+   "months_observed": 17,
+   "churned_after_months": 6
+  },
+  {
+   "client": "C031",
+   "joined": "2025-08",
+   "quick_win_day": 13,
+   "months_observed": 17,
+   "churned_after_months": null
+  },
+  {
+   "client": "C032",
+   "joined": "2025-08",
+   "quick_win_day": 21,
+   "months_observed": 17,
+   "churned_after_months": null
+  },
+  {
+   "client": "C033",
+   "joined": "2025-09",
+   "quick_win_day": 20,
+   "months_observed": 16,
+   "churned_after_months": 13
+  },
+  {
+   "client": "C034",
+   "joined": "2025-09",
+   "quick_win_day": 18,
+   "months_observed": 16,
+   "churned_after_months": 5
+  },
+  {
+   "client": "C035",
+   "joined": "2025-09",
+   "quick_win_day": 22,
+   "months_observed": 16,
+   "churned_after_months": null
+  },
+  {
+   "client": "C036",
+   "joined": "2025-09",
+   "quick_win_day": 28,
+   "months_observed": 16,
+   "churned_after_months": null
+  },
+  {
+   "client": "C037",
+   "joined": "2025-10",
+   "quick_win_day": null,
+   "months_observed": 15,
+   "churned_after_months": null
+  },
+  {
+   "client": "C038",
+   "joined": "2025-10",
+   "quick_win_day": null,
+   "months_observed": 15,
+   "churned_after_months": 1
+  },
+  {
+   "client": "C039",
+   "joined": "2025-10",
+   "quick_win_day": null,
+   "months_observed": 15,
+   "churned_after_months": 1
+  },
+  {
+   "client": "C040",
+   "joined": "2025-10",
+   "quick_win_day": 26,
+   "months_observed": 15,
+   "churned_after_months": null
+  },
+  {
+   "client": "C041",
+   "joined": "2025-11",
+   "quick_win_day": 27,
+   "months_observed": 14,
+   "churned_after_months": 13
+  },
+  {
+   "client": "C042",
+   "joined": "2025-11",
+   "quick_win_day": 24,
+   "months_observed": 14,
+   "churned_after_months": null
+  },
+  {
+   "client": "C043",
+   "joined": "2025-11",
+   "quick_win_day": null,
+   "months_observed": 14,
+   "churned_after_months": 6
+  },
+  {
+   "client": "C044",
+   "joined": "2025-11",
+   "quick_win_day": 17,
+   "months_observed": 14,
+   "churned_after_months": 5
+  },
+  {
+   "client": "C045",
+   "joined": "2025-12",
+   "quick_win_day": 11,
+   "months_observed": 13,
+   "churned_after_months": 2
+  },
+  {
+   "client": "C046",
+   "joined": "2025-12",
+   "quick_win_day": null,
+   "months_observed": 13,
+   "churned_after_months": null
+  },
+  {
+   "client": "C047",
+   "joined": "2025-12",
+   "quick_win_day": 24,
+   "months_observed": 13,
+   "churned_after_months": null
+  },
+  {
+   "client": "C048",
+   "joined": "2025-12",
+   "quick_win_day": 28,
+   "months_observed": 13,
+   "churned_after_months": 2
+  },
+  {
+   "client": "C049",
+   "joined": "2026-01",
+   "quick_win_day": 27,
+   "months_observed": 12,
+   "churned_after_months": 11
+  },
+  {
+   "client": "C050",
+   "joined": "2026-01",
+   "quick_win_day": null,
+   "months_observed": 12,
+   "churned_after_months": null
+  },
+  {
+   "client": "C051",
+   "joined": "2026-01",
+   "quick_win_day": 9,
+   "months_observed": 12,
+   "churned_after_months": 8
+  },
+  {
+   "client": "C052",
+   "joined": "2026-01",
+   "quick_win_day": 15,
+   "months_observed": 12,
+   "churned_after_months": null
+  },
+  {
+   "client": "C053",
+   "joined": "2026-02",
+   "quick_win_day": 10,
+   "months_observed": 11,
+   "churned_after_months": 11
+  },
+  {
+   "client": "C054",
+   "joined": "2026-02",
+   "quick_win_day": 11,
+   "months_observed": 11,
+   "churned_after_months": 5
+  },
+  {
+   "client": "C055",
+   "joined": "2026-02",
+   "quick_win_day": 15,
+   "months_observed": 11,
+   "churned_after_months": null
+  },
+  {
+   "client": "C056",
+   "joined": "2026-02",
+   "quick_win_day": 7,
+   "months_observed": 11,
+   "churned_after_months": null
+  },
+  {
+   "client": "C057",
+   "joined": "2026-03",
+   "quick_win_day": 9,
+   "months_observed": 10,
+   "churned_after_months": null
+  },
+  {
+   "client": "C058",
+   "joined": "2026-03",
+   "quick_win_day": 19,
+   "months_observed": 10,
+   "churned_after_months": 9
+  },
+  {
+   "client": "C059",
+   "joined": "2026-03",
+   "quick_win_day": 10,
+   "months_observed": 10,
+   "churned_after_months": null
+  },
+  {
+   "client": "C060",
+   "joined": "2026-03",
+   "quick_win_day": null,
+   "months_observed": 10,
+   "churned_after_months": 1
+  },
+  {
+   "client": "C061",
+   "joined": "2026-04",
+   "quick_win_day": null,
+   "months_observed": 9,
+   "churned_after_months": null
+  },
+  {
+   "client": "C062",
+   "joined": "2026-04",
+   "quick_win_day": null,
+   "months_observed": 9,
+   "churned_after_months": null
+  },
+  {
+   "client": "C063",
+   "joined": "2026-04",
+   "quick_win_day": 12,
+   "months_observed": 9,
+   "churned_after_months": null
+  },
+  {
+   "client": "C064",
+   "joined": "2026-04",
+   "quick_win_day": null,
+   "months_observed": 9,
+   "churned_after_months": 7
+  },
+  {
+   "client": "C065",
+   "joined": "2026-05",
+   "quick_win_day": null,
+   "months_observed": 8,
+   "churned_after_months": 3
+  },
+  {
+   "client": "C066",
+   "joined": "2026-05",
+   "quick_win_day": null,
+   "months_observed": 8,
+   "churned_after_months": null
+  },
+  {
+   "client": "C067",
+   "joined": "2026-05",
+   "quick_win_day": 21,
+   "months_observed": 8,
+   "churned_after_months": null
+  },
+  {
+   "client": "C068",
+   "joined": "2026-05",
+   "quick_win_day": null,
+   "months_observed": 8,
+   "churned_after_months": null
+  },
+  {
+   "client": "C069",
+   "joined": "2026-06",
+   "quick_win_day": null,
+   "months_observed": 7,
+   "churned_after_months": 2
+  },
+  {
+   "client": "C070",
+   "joined": "2026-06",
+   "quick_win_day": 10,
+   "months_observed": 7,
+   "churned_after_months": null
+  },
+  {
+   "client": "C071",
+   "joined": "2026-06",
+   "quick_win_day": 20,
+   "months_observed": 7,
+   "churned_after_months": null
+  },
+  {
+   "client": "C072",
+   "joined": "2026-06",
+   "quick_win_day": null,
+   "months_observed": 7,
+   "churned_after_months": null
+  },
+  {
+   "client": "C073",
+   "joined": "2026-07",
+   "quick_win_day": null,
+   "months_observed": 6,
+   "churned_after_months": null
+  },
+  {
+   "client": "C074",
+   "joined": "2026-07",
+   "quick_win_day": 28,
+   "months_observed": 6,
+   "churned_after_months": null
+  },
+  {
+   "client": "C075",
+   "joined": "2026-07",
+   "quick_win_day": null,
+   "months_observed": 6,
+   "churned_after_months": null
+  },
+  {
+   "client": "C076",
+   "joined": "2026-07",
+   "quick_win_day": 27,
+   "months_observed": 6,
+   "churned_after_months": null
+  },
+  {
+   "client": "C077",
+   "joined": "2026-08",
+   "quick_win_day": 6,
+   "months_observed": 5,
+   "churned_after_months": null
+  },
+  {
+   "client": "C078",
+   "joined": "2026-08",
+   "quick_win_day": 15,
+   "months_observed": 5,
+   "churned_after_months": 4
+  },
+  {
+   "client": "C079",
+   "joined": "2026-08",
+   "quick_win_day": 28,
+   "months_observed": 5,
+   "churned_after_months": 1
+  },
+  {
+   "client": "C080",
+   "joined": "2026-08",
+   "quick_win_day": 28,
+   "months_observed": 5,
+   "churned_after_months": null
+  },
+  {
+   "client": "C081",
+   "joined": "2026-09",
+   "quick_win_day": 10,
+   "months_observed": 4,
+   "churned_after_months": null
+  },
+  {
+   "client": "C082",
+   "joined": "2026-09",
+   "quick_win_day": 22,
+   "months_observed": 4,
+   "churned_after_months": null
+  },
+  {
+   "client": "C083",
+   "joined": "2026-09",
+   "quick_win_day": 20,
+   "months_observed": 4,
+   "churned_after_months": null
+  },
+  {
+   "client": "C084",
+   "joined": "2026-09",
+   "quick_win_day": 9,
+   "months_observed": 4,
+   "churned_after_months": 4
+  },
+  {
+   "client": "C085",
+   "joined": "2026-10",
+   "quick_win_day": null,
+   "months_observed": 3,
+   "churned_after_months": null
+  },
+  {
+   "client": "C086",
+   "joined": "2026-10",
+   "quick_win_day": 11,
+   "months_observed": 3,
+   "churned_after_months": null
+  },
+  {
+   "client": "C087",
+   "joined": "2026-10",
+   "quick_win_day": 28,
+   "months_observed": 3,
+   "churned_after_months": null
+  },
+  {
+   "client": "C088",
+   "joined": "2026-10",
+   "quick_win_day": 13,
+   "months_observed": 3,
+   "churned_after_months": null
+  },
+  {
+   "client": "C089",
+   "joined": "2026-11",
+   "quick_win_day": 9,
+   "months_observed": 2,
+   "churned_after_months": null
+  },
+  {
+   "client": "C090",
+   "joined": "2026-11",
+   "quick_win_day": null,
+   "months_observed": 2,
+   "churned_after_months": null
+  },
+  {
+   "client": "C091",
+   "joined": "2026-11",
+   "quick_win_day": 14,
+   "months_observed": 2,
+   "churned_after_months": null
+  },
+  {
+   "client": "C092",
+   "joined": "2026-11",
+   "quick_win_day": 27,
+   "months_observed": 2,
+   "churned_after_months": null
+  },
+  {
+   "client": "C093",
+   "joined": "2026-12",
+   "quick_win_day": null,
+   "months_observed": 1,
+   "churned_after_months": null
+  },
+  {
+   "client": "C094",
+   "joined": "2026-12",
+   "quick_win_day": 8,
+   "months_observed": 1,
+   "churned_after_months": null
+  },
+  {
+   "client": "C095",
+   "joined": "2026-12",
+   "quick_win_day": null,
+   "months_observed": 1,
+   "churned_after_months": null
+  },
+  {
+   "client": "C096",
+   "joined": "2026-12",
+   "quick_win_day": 10,
+   "months_observed": 1,
+   "churned_after_months": null
+  }
+ ],
+ "retention": {
+  "quick_win": {
+   "clients": 61,
+   "churned": 23,
+   "client_months": 589,
+   "monthly_churn": 3.9,
+   "yearly_churn": 38.0,
+   "avg_lifetime_months": 25.6,
+   "survival": [
+    98.4,
+    93.3,
+    93.3,
+    89.5,
+    83.4,
+    79.1,
+    79.1,
+    76.7,
+    74.2,
+    71.7,
+    63.4,
+    63.4
+   ]
+  },
+  "no_quick_win": {
+   "clients": 35,
+   "churned": 19,
+   "client_months": 269,
+   "monthly_churn": 7.1,
+   "yearly_churn": 58.5,
+   "avg_lifetime_months": 14.2,
+   "survival": [
+    85.7,
+    82.7,
+    79.5,
+    79.5,
+    72.9,
+    69.5,
+    58.6,
+    54.7,
+    54.7,
+    49.2,
+    49.2,
+    43.7
+   ]
+  },
+  "all": {
+   "clients": 96,
+   "churned": 42,
+   "client_months": 858,
+   "monthly_churn": 4.9,
+   "yearly_churn": 45.2,
+   "avg_lifetime_months": 20.4,
+   "survival": [
+    93.8,
+    89.4,
+    88.2,
+    85.8,
+    79.5,
+    75.6,
+    71.4,
+    68.4,
+    66.8,
+    63.4,
+    58.0,
+    56.0
+   ]
+  }
+ },
+ "tests": [
+  {
+   "name": "Dead search term at threshold",
+   "rule": "R1",
+   "input": {
+    "terms": [
+     {
+      "clicks_30d": 15,
+      "spend_30d": 42.0,
+      "orders_30d": 0
+     }
+    ]
+   },
+   "expect_fire": true,
+   "expect_impact": 42.0
+  },
+  {
+   "name": "Dead term just under threshold",
+   "rule": "R1",
+   "input": {
+    "terms": [
+     {
+      "clicks_30d": 14,
+      "spend_30d": 40.0,
+      "orders_30d": 0
+     }
+    ]
+   },
+   "expect_fire": false,
+   "expect_impact": 0
+  },
+  {
+   "name": "ACoS 10 points over break-even",
+   "rule": "R2",
+   "input": {
+    "acos_14d": 35,
+    "breakeven_acos": 25,
+    "ad_sales_30d": 50000
+   },
+   "expect_fire": true,
+   "expect_impact": 5000.0
+  },
+  {
+   "name": "Stock runs out 12 days before restock",
+   "rule": "R3",
+   "input": {
+    "days_cover": 16,
+    "lead_time_days": 28,
+    "monthly_revenue": 90000,
+    "net_margin": 0.3
+   },
+   "expect_fire": true,
+   "expect_impact": 12420.0
+  },
+  {
+   "name": "Conversion down 20%",
+   "rule": "R4",
+   "input": {
+    "cvr_4w": 15,
+    "cvr_now": 12,
+    "sessions_30d": 20000,
+    "aov": 40,
+    "net_margin": 0.3
+   },
+   "expect_fire": true,
+   "expect_impact": 7200.0
+  },
+  {
+   "name": "Buy Box down 4 points (no alert)",
+   "rule": "R5",
+   "input": {
+    "buybox_30d": 97,
+    "buybox_now": 93,
+    "monthly_revenue": 100000,
+    "net_margin": 0.3
+   },
+   "expect_fire": false,
+   "expect_impact": 0
+  },
+  {
+   "name": "Three promos stacked at 32%",
+   "rule": "R6",
+   "input": {
+    "stack_pct": 32,
+    "units_30d": 1000,
+    "aov": 30
+   },
+   "expect_fire": true,
+   "expect_impact": 2100.0
+  },
+  {
+   "name": "Suppressed 61 hours",
+   "rule": "R8",
+   "input": {
+    "hours": 61,
+    "revenue_share": 0.1,
+    "monthly_revenue": 100000,
+    "net_margin": 0.3
+   },
+   "expect_fire": true,
+   "expect_impact": 3000.0
+  }
+ ]
+};
 const $ = s => document.querySelector(s);
 const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
 const COLORS = {"Daniel Reyes":"#2F5D8A","Priya Shah":"#8A4F7D","Marco Lindqvist":"#3E7B5B","Aisha Karim":"#A27B36"};
@@ -476,7 +2997,7 @@ function openBrand(id){
   const x = check(DATA.brands.find(b=>b.id===id)); const b = x.b, r = x.top;
   const max = Math.max(...x.res.map(y=>y.impact),1);
   const dr = $('#drawer');
-  const dm = r?drafts(r,b):null;
+  const dm = r?drafts(r,b):null; const src=['tpl','tpl'];
   dr.innerHTML = `<div class="dh"><button class="x" aria-label="Close" id="dx">×</button>
       <h3 id="dTitle">${b.name}</h3><p>${b.category} · ${fmt(b.monthly_revenue)} monthly sales · ${Math.round(b.net_margin*100)}% net margin · ${b.consultant}</p></div>
     <div class="db">
@@ -490,12 +3011,14 @@ function openBrand(id){
       <div class="card"><h4>Messages, ready to approve</h4>
         <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="0">To ${b.consultant.split(' ')[0]} on Slack</button><button role="tab" aria-selected="false" data-t="1">To the client</button></div>
         <div class="msgh" id="mh"></div><div class="msg" id="mt"></div>
+        <div class="aiw"><button class="btn ai" id="aiw">Write with Claude</button><button class="pill" data-tone="shorter">Shorter</button><button class="pill" data-tone="firmer">Firmer</button><button class="pill" data-tone="friendlier">Friendlier</button></div>
         <div class="row"><button class="btn gold" id="approve">Approve and send</button><button class="btn" id="copy">Copy</button><button class="btn" id="markdone">Mark fix done</button></div>
       </div>`:''}
     </div>`;
   let tab=0;
   const paint=()=>{ if(!r) return;
-    $('#mh').innerHTML = tab===0?`<span class="av" style="background:${COLORS[b.consultant]}">${initials(b.consultant)}</span><span>To <b>${b.consultant}</b> in #${b.name.toLowerCase().replace(/[^a-z]+/g,'-').replace(/-$/,'')}</span>`:`<span class="av" style="background:#5B5E66">${b.name[0]}</span><span>To <b>${b.name}</b>, client channel</span>`;
+    const tag = src[tab]==='ai'?'<span class="tag ai">Written by Claude just now</span>':'<span class="tag">Template draft</span>';
+    $('#mh').innerHTML = (tab===0?`<span class="av" style="background:${COLORS[b.consultant]}">${initials(b.consultant)}</span><span>To <b>${b.consultant}</b> in #${b.name.toLowerCase().replace(/[^a-z]+/g,'-').replace(/-$/,'')}</span>`:`<span class="av" style="background:#5B5E66">${b.name[0]}</span><span>To <b>${b.name}</b>, client channel</span>`)+tag;
     $('#mt').textContent = dm[tab];
     dr.querySelectorAll('.tabs button').forEach(t=>t.setAttribute('aria-selected', String(+t.dataset.t===tab)));
   };
@@ -505,6 +3028,18 @@ function openBrand(id){
     $('#approve').onclick=()=>{status[id]='prog'; toast(tab===0?`Sent to ${b.consultant.split(' ')[0]} on Slack. Status set to Fix started.`:`Sent to ${b.name}. Status set to Fix started.`); renderQueue();};
     $('#copy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(dm[tab]); toast('Message copied');};
     $('#markdone').onclick=()=>{status[id]='done'; toast('Fix marked done. Re-measure booked for 14 days from today.'); renderQueue();};
+    const write = async tone=>{
+      if(!apiKey()){ openKey(); toast('Connect Claude first'); return; }
+      const t=tab, box=$('#mt'), btns=dr.querySelectorAll('.aiw button'); btns.forEach(x=>x.disabled=true);
+      box.textContent=''; box.classList.add('typing'); $('#aiw').textContent='Claude is writing';
+      try{
+        await claudeDraft(r,b,t,tone,dm[t], txt=>{ if(tab===t) box.textContent=txt; dm[t]=txt; });
+        src[t]='ai'; paint();
+      }catch(e){ box.textContent=dm[t]; toast(e.message); }
+      box.classList.remove('typing'); $('#aiw').textContent='Write with Claude'; btns.forEach(x=>x.disabled=false);
+    };
+    $('#aiw').onclick=()=>write(null);
+    dr.querySelectorAll('.pill').forEach(p=>p.onclick=()=>write(p.dataset.tone));
   }
   $('#dx').onclick=closeDrawer;
   dr.classList.add('on'); dr.setAttribute('aria-hidden','false'); $('#scrim').classList.add('on');
@@ -514,13 +3049,148 @@ function closeDrawer(){ $('#drawer').classList.remove('on'); $('#drawer').setAtt
 $('#scrim').onclick=closeDrawer;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
 
-/* ---------- Run checks animation ---------- */
-$('#run').onclick = ()=>{
-  const bt=$('#run'); bt.disabled=true; const rows=[...document.querySelectorAll('.qr')]; let i=0;
-  bt.textContent='Checking 0 of '+DATA.brands.length;
-  const step=()=>{ if(i<rows.length){ rows[i].classList.remove('scan'); void rows[i].offsetWidth; rows[i].classList.add('scan'); i++; bt.textContent=`Checking ${i} of ${rows.length}`; setTimeout(step,140);} else { renderQueue(); bt.disabled=false; bt.textContent='Run checks now'; const t=new Date(); toast(`${DATA.brands.length*RULES.length} checks run across ${DATA.brands.length} brands`);} };
-  step();
+/* ---------- Run checks, live ---------- */
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+const clock = () => new Date().toLocaleTimeString('en-GB');
+function logLine(html, right=''){ const l=$('#log'); const d=document.createElement('div'); d.innerHTML=`<time>${clock()}</time><span>${html}</span><span>${right}</span>`; l.appendChild(d); l.scrollTop=l.scrollHeight; }
+$('#run').onclick = async ()=>{
+  const bt=$('#run'); bt.disabled=true; closeDrawer();
+  const log=$('#log'); log.innerHTML=''; log.classList.add('on');
+  const q=$('#queue'); q.querySelectorAll('.qr').forEach(n=>n.remove());
+  const brands = DATA.brands.filter(b=>filter==='All'||b.consultant===filter);
+  bt.textContent='Pulling exports';
+  logLine(`Pulling yesterday's Seller Central and Ads reports for <b>${brands.length} brands</b>`); await sleep(650);
+  logLine(`<span class="ok">Loaded</span> search terms, stock, Buy Box, promotions, returns and listing health`, `${brands.length*6} files`); await sleep(400);
+  let leaks=0, total=0;
+  for(let i=0;i<brands.length;i++){
+    const b=brands[i]; bt.textContent=`Checking ${i+1} of ${brands.length}`;
+    const el=document.createElement('div'); el.className='qr live';
+    el.innerHTML=`<span class="rank">${i+1}</span><div class="bn"><b>${b.name}</b><span>${b.category}</span></div>
+      <div class="why c3"><b>Running the 8 expert rules</b><div class="dots">${RULES.map(r=>`<i title="${r.id}"></i>`).join('')}</div></div>
+      <div class="who c4"><span class="av" style="background:${COLORS[b.consultant]}">${initials(b.consultant)}</span>${b.consultant.split(' ')[0]}</div>
+      <div class="val"></div><div class="c6"><span class="chip ok">Checking</span></div>`;
+    q.appendChild(el); el.scrollIntoView({block:'nearest'});
+    const dots=el.querySelectorAll('.dots i');
+    for(let k=0;k<RULES.length;k++){ await sleep(38); dots[k].className = ENGINE[RULES[k].id](b).fire?'f':'p'; }
+    const x=check(b);
+    if(x.top){ leaks++; total+=x.top.impact;
+      el.querySelector('.why b').textContent=x.top.rule.name; el.querySelector('.val').innerHTML=`<b>${fmt(x.top.impact)} <small>/ month</small></b>`;
+      el.querySelector('.c6').innerHTML='<span class="chip new">Flagged</span>';
+      logLine(`<b>${b.name}</b>: ${x.top.rule.name.toLowerCase()}`, `<span class="amt">${fmt(x.top.impact)}</span>`);
+    } else { el.querySelector('.why b').textContent='No leak above threshold'; el.querySelector('.val').innerHTML='<b style="color:var(--mute);font-weight:500;font-size:14px">Nothing to fix</b>'; el.querySelector('.c6').innerHTML='<span class="chip ok">All clear</span>';
+      logLine(`<b>${b.name}</b>: all 8 checks passed`, `<span class="ok">Clear</span>`); }
+    await sleep(70);
+  }
+  bt.textContent='Ranking'; logLine(`Ranking brands by profit at stake`); await sleep(600);
+  renderQueue(); window.scrollTo({top:0,behavior:'smooth'});
+  logLine(`<b>Done.</b> ${brands.length*RULES.length} checks, ${leaks} leaks worth <span class="amt">${fmt(total)}</span> a month. Each consultant's list sent to Slack.`);
+  bt.disabled=false; bt.textContent='Run checks now';
+  toast(`${brands.length*RULES.length} checks run across ${brands.length} brands`);
 };
+
+/* ---------- Claude ---------- */
+const apiKey = () => { try{ return sessionStorage.getItem('qwr_key')||''; }catch(e){ return window.__k||''; } };
+function setKey(k){ try{ k?sessionStorage.setItem('qwr_key',k):sessionStorage.removeItem('qwr_key'); }catch(e){ window.__k=k; } paintKey(); }
+function paintKey(){ const on=!!apiKey(); $('#clDot').className='dot'+(on?'':' off'); $('#clTxt').textContent= on?'Claude API, connected':'Claude API, not connected'; }
+function openKey(){ $('#modal').classList.add('on'); $('#keyIn').value=''; setTimeout(()=>$('#keyIn').focus(),30); }
+$('#clBtn').onclick=openKey;
+$('#keyX').onclick=()=>$('#modal').classList.remove('on');
+$('#keySave').onclick=()=>{ const k=$('#keyIn').value.trim(); if(!k){ toast('Paste a key first'); return; } setKey(k); $('#keyIn').value=''; $('#modal').classList.remove('on'); toast('Claude connected for this tab'); };
+$('#keyOff').onclick=()=>{ setKey(''); $('#modal').classList.remove('on'); toast('Claude disconnected'); };
+$('#keyIn').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#keySave').click(); });
+async function claudeDraft(r,b,tab,tone,current,onText){
+  const facts = { brand:b.name, category:b.category, consultant_first_name:b.consultant.split(' ')[0], problem:r.rule.name, evidence:evidence(r,b), profit_at_stake_per_month:fmt(r.impact), agreed_fix:r.rule.fix, re_measured_after_days:14 };
+  const who = tab===0
+    ? 'a Slack message to the consultant who manages this brand. Under 90 words. Say what is wrong, the money at stake, the fix to do today, and that it is re-checked in 14 days.'
+    : 'a message to the client (the brand owner). Under 70 words. Friendly and plain. No internal terms like ACoS or Buy Box percentages. Say what we noticed, what we are doing, and anything we need from them.';
+  const sys = 'You write short operational messages for an Amazon growth agency. Plain British English. No emoji, no dashes used as punctuation, no buzzwords, no rhetorical questions. Use only the facts given; never invent numbers. Output the message text only.';
+  let user = `Write ${who}\n\nFacts:\n${JSON.stringify(facts,null,2)}`;
+  if(tone) user = `Rewrite this message to be ${tone}. Keep every fact and number.\n\n${current}\n\nFacts for reference:\n${JSON.stringify(facts,null,2)}`;
+  const res = await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':apiKey(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:500,stream:true,system:sys,messages:[{role:'user',content:user}]})});
+  if(!res.ok){ let m=`Claude returned ${res.status}`; try{ const j=await res.json(); if(j.error&&j.error.message) m+=`: ${j.error.message}`; }catch(e){} if(res.status===401) m='That API key was rejected. Reconnect Claude with a valid key.'; throw new Error(m); }
+  const rd=res.body.getReader(), dec=new TextDecoder(); let buf='', out='';
+  while(true){ const {done,value}=await rd.read(); if(done) break; buf+=dec.decode(value,{stream:true});
+    let i; while((i=buf.indexOf('\n'))>=0){ const line=buf.slice(0,i).trim(); buf=buf.slice(i+1);
+      if(!line.startsWith('data:')) continue; try{ const ev=JSON.parse(line.slice(5)); if(ev.type==='content_block_delta'&&ev.delta&&ev.delta.text){ out+=ev.delta.text; onText(out); } if(ev.type==='error') throw new Error(ev.error.message); }catch(e){ if(e.message&&!e.message.includes('JSON')) throw e; } } }
+  if(!out.trim()) throw new Error('Claude sent back an empty message. Try again.');
+  return out.trim();
+}
+
+/* ---------- How it works ---------- */
+const STEPS = [
+  {name:'Pull the data', tools:[['Seller Central'],['Amazon Ads'],['Apps Script']], when:'06:45 every day',
+   what:"Downloads yesterday's reports for every brand: search terms, stock, Buy Box, promotions, returns and listing health. They land in one Drive folder and the script loads them into the Sheet.",
+   hand:'Logging into each account and downloading six reports, one brand at a time.',
+   out:()=>[`${DATA.brands.length*6} files`, `${DATA.brands.length} brands`],
+   code:()=>{ const b=DATA.brands[1]; return `<span class="k">B02_search_terms.csv</span>  (${b.name})\nterm, clicks_30d, orders_30d, spend_30d\n`+b.search_terms.slice(0,5).map(t=>`${t.term}, ${t.clicks_30d}, ${t.orders_30d}, ${t.spend_30d.toFixed(2)}`).join('\n'); }},
+  {name:'Run the expert rules', tools:[['Google Sheets']], when:'07:00, straight after the pull',
+   what:'Eight rules the Amazon experts agreed, written as formulas. Every brand goes through all eight. The thresholds sit in gold cells that only the experts change, and the tests must pass before a change goes live.',
+   hand:'A consultant eyeballing reports and deciding what looks wrong, differently each time.',
+   out:()=>[`${DATA.brands.length*RULES.length} checks`, `8 rules per brand`],
+   code:()=>`<span class="k">Checks!D2</span>  Search terms spending with no sales\n=SUMIFS('Search terms'!F:F,\n   'Search terms'!A:A, A2,\n   'Search terms'!D:D, ">="&Rules!$E$2,\n   'Search terms'!E:E, 0)\n\n<span class="k">Rules!E2</span>  min clicks before a term counts as wasted = ${P('R1').min_clicks}`},
+  {name:'Pick the one thing', tools:[['Google Sheets']], when:'07:01',
+   what:"Each check puts a monthly profit figure on the problem. The biggest one becomes that brand's one thing, and the brands are ranked by it, so the morning starts with the most expensive problem.",
+   hand:'A long list of alerts with no order, so the loudest client gets the attention.',
+   out:()=>{ const l=runAll().filter(x=>x.top); return [`${l.length} leaks`, `${fmt(l.reduce((s,x)=>s+x.top.impact,0))} a month`]; },
+   code:()=>`<span class="k">Ranked by profit at stake</span>\n`+runAll().filter(x=>x.top).slice(0,5).map((x,i)=>`${i+1}. ${x.b.name.padEnd(22)} ${fmt(x.top.impact).padStart(8)}  ${x.top.rule.name}`).join('\n')},
+  {name:'Write the messages', tools:[['Claude API','ai']], when:'07:03',
+   what:'For each leak, Claude gets the facts and writes two messages: a Slack note for the consultant and a plain note for the client. Claude only writes words. It never decides what counts as a problem or how much it costs.',
+   hand:'Writing two messages per problem from scratch, about ten minutes each time.',
+   out:()=>{ const l=runAll().filter(x=>x.top).length; return [`${l*2} drafts`, `2 per leak`]; },
+   code:()=>{ const x=runAll().find(y=>y.top); return `<span class="k">POST api.anthropic.com/v1/messages</span>\nmodel: claude-sonnet-5-5\nsystem: "Short operational messages for an Amazon\n  agency. Use only the facts given. Never invent numbers."\nfacts: {\n  brand: "${x.b.name}",\n  problem: "${x.top.rule.name}",\n  evidence: "${evidence(x.top,x.b)}",\n  profit_at_stake: "${fmt(x.top.impact)} a month"\n}`; }},
+  {name:'Approve, send, measure', tools:[['Slack'],['Consultant approves','hu']], when:'From 07:05',
+   what:'Each consultant gets their own list in Slack. They read, edit if needed, and approve. Nothing reaches a client without a person. Marking a fix done books a re-check 14 days later, and the scoreboard posts itself every Monday.',
+   hand:'Fixes nobody follows up on, and a weekly report someone has to remember to write.',
+   out:()=>[`${DATA.consultants.length} consultants`, `notified in Slack`],
+   code:()=>{ const x=runAll().find(y=>y.top); return `<span class="k">#${x.b.name.toLowerCase().replace(/[^a-z]+/g,'-').replace(/-$/,'')}</span>  Quick Win Radar  07:05\n${drafts(x.top,x.b)[0].split('\n')[0]}\n\n[ Approve and send ]  [ Edit ]  [ Mark fix done ]`; }},
+];
+let sel=0;
+function renderPipe(lit=-1,busy=-1,shown=-1){
+  $('#pipe').innerHTML = STEPS.map((st,i)=>`<button class="step ${i<=lit?'lit':''} ${i===busy?'busy':''}" aria-pressed="${i===sel}" data-i="${i}">
+    <span class="n">Step ${i+1}<span class="sp" aria-hidden="true"></span></span><h3>${st.name}</h3>
+    <div class="tools">${st.tools.map(t=>`<span class="tool ${t[1]||''}">${t[0]}</span>`).join('')}</div>
+    <div class="out">${i<=shown?`${st.out()[0]}<small>${st.out()[1]}</small>`:''}</div></button>`).join('');
+  $('#pipe').querySelectorAll('.step').forEach(b=>b.onclick=()=>{ sel=+b.dataset.i; renderPipe(lit,busy,shown); renderStep(); });
+}
+function renderStep(){
+  const st=STEPS[sel];
+  $('#sd').innerHTML = `<div><h3>Step ${sel+1}. ${st.name}</h3><p>${st.what}</p>
+    <dl><dt>When</dt><dd>${st.when}</dd><dt>Tools</dt><dd>${st.tools.map(t=>t[0]).join(', ')}</dd><dt>Before this</dt><dd>${st.hand}</dd></dl></div>
+    <pre class="code">${st.code()}</pre>`;
+}
+$('#play').onclick = async ()=>{
+  const bt=$('#play'); bt.disabled=true;
+  for(let i=0;i<STEPS.length;i++){ sel=i; renderPipe(i-1,i,i-1); renderStep(); bt.textContent=`Running step ${i+1} of ${STEPS.length}`; await sleep(1100); }
+  renderPipe(STEPS.length-1,-1,STEPS.length-1); bt.disabled=false; bt.textContent='Play the 07:00 run';
+  toast('Morning run finished in under a minute');
+};
+const DAY = [
+  ['06:45','<b>Reports pull in</b> for every brand, before anyone is online.'],
+  ['07:00','<b>All 8 rules run</b> on every brand and each one gets its one thing.'],
+  ['07:05',"<b>Each consultant gets their list</b> in Slack, biggest problem first, with messages already written."],
+  ['09:00','<b>Approve and send.</b> Read the draft, change anything, send. Stuck items sit at the top until someone moves them.'],
+  ['Day 14','<b>Automatic re-check.</b> The fix either moved profit or it didn\'t, and the result goes into Fixes and proof.'],
+  ['Monday 08:00','<b>Scoreboard posts itself</b> to leadership: leaks, money recovered, stuck items and retention.'],
+];
+function renderDay(){ $('#day').innerHTML = DAY.map(d=>`<div><time>${d[0]}</time><span>${d[1]}</span></div>`).join(''); }
+const CALC = {brands:14, cons:4, mins:15, freq:2};
+function renderCalc(){
+  const f=[['brands','Brands per consultant',5,40,1,''],['cons','Consultants',1,30,1,''],['mins','Minutes to check one brand by hand',5,45,1,' min'],['freq','Manual checks per brand each week',1,5,1,'x']];
+  $('#sl').innerHTML = f.map(x=>`<label><span>${x[1]}<b id="v-${x[0]}">${CALC[x[0]]}${x[5]}</b></span><input type="range" min="${x[2]}" max="${x[3]}" step="${x[4]}" value="${CALC[x[0]]}" data-k="${x[0]}"></label>`).join('');
+  $('#sl').querySelectorAll('input').forEach(i=>i.oninput=()=>{ CALC[i.dataset.k]=+i.value; $('#v-'+i.dataset.k).textContent=i.value+(f.find(x=>x[0]===i.dataset.k)[5]); paintCalc(); });
+  paintCalc();
+}
+function paintCalc(){
+  const rate = runAll().filter(x=>x.top).length/DATA.brands.length;
+  const leaks = CALC.brands*rate;
+  const hand = CALC.brands*CALC.mins*CALC.freq + leaks*10;   // checks plus writing messages
+  const radar = 5*10 + leaks*3;                                // 10 min a day reading the list, 3 min per approval
+  const saved = Math.max(hand-radar,0)/60;
+  $('#res').innerHTML = `<div><div class="big">${saved.toFixed(1)} <small>hours a week, per consultant</small></div></div>
+    <div class="two"><div><b>${(saved*CALC.cons).toFixed(0)} h</b>a week across ${CALC.cons} consultants</div><div><b>${Math.round(saved*CALC.cons*46).toLocaleString()} h</b>a year, over 46 working weeks</div>
+    <div><b>${(hand/60).toFixed(1)} h</b>by hand each week, checking ${CALC.freq}x</div><div><b>${(radar/60).toFixed(1)} h</b>with the radar, checking daily</div></div>`;
+}
 
 /* ---------- Rules ---------- */
 function ruleHits(id){ return DATA.brands.filter(b=>ENGINE[id](b).fire).length; }
@@ -540,7 +3210,7 @@ function renderRules(){
     $('#hit-'+id).textContent = ruleHits(id);
     $('#imp-'+id).textContent = fmt(DATA.brands.reduce((s,b)=>s+ENGINE[id](b).impact,0));
     const card=$('#rule-'+id); card.classList.remove('changed'); void card.offsetWidth; card.classList.add('changed');
-    renderQueue(); renderScoreboard();
+    renderQueue(); renderScoreboard(); paintCalc();
   }));
 }
 $('#resetRules').onclick=()=>{ RULES.forEach((r,i)=>r.params=JSON.parse(JSON.stringify(DEFAULTS[i]))); renderRules(); renderQueue(); renderScoreboard(); toast('Rules reset to the values the team agreed'); };
@@ -647,7 +3317,7 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
-renderSeg(); renderQueue(); renderRules(); renderFixes(); renderRetention(); renderScoreboard(); renderTests(false); route();
+renderSeg(); renderQueue(); renderRules(); renderFixes(); renderRetention(); renderScoreboard(); renderTests(false); renderPipe(); renderStep(); renderDay(); renderCalc(); paintKey(); route();
 </script>
 </body>
 </html>
