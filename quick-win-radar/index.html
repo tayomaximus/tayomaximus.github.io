@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quick Win Radar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1E1F24; --ink2:#292B32; --ink3:#3A3D46;
+  --paper:#F2F3F5; --panel:#FFFFFF; --line:#E1E2E7; --line2:#ECEDF0;
+  --text:#1E1F24; --slate:#5B5E66; --mute:#8A8D96;
+  --gold:#A27B36; --gold2:#B99048; --goldlt:#F3ECDD; --goldln:#E4D3B0;
+  --leaf:#0E8F65; --leaflt:#E3F4EC; --rust:#B8432F; --rustlt:#F8E7E3; --amber:#B7791F; --amberlt:#FBF0DC;
+  --display:"Schibsted Grotesk",system-ui,sans-serif; --body:"Public Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--body);font-size:15px;line-height:1.5;color:var(--text);background:var(--paper);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.num{font-family:var(--display);font-variant-numeric:tabular-nums}
+
+/* Shell */
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.rail{background:var(--ink);color:#C9CBD2;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:22px 14px 18px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 22px}
+.brand svg{flex:none}
+.brand b{font-family:var(--display);font-weight:800;font-size:17px;color:#fff;letter-spacing:-.01em;display:block;line-height:1.15}
+.brand span{font-size:12px;color:#8F929B}
+.ws{margin:0 4px 18px;padding:10px 12px;border:1px solid var(--ink3);border-radius:8px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.ws small{color:#8F929B;display:block;font-size:11.5px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:7px;color:#C9CBD2;text-decoration:none;font-size:14px;font-weight:500}
+.nav a svg{opacity:.75}
+.nav a:hover{background:var(--ink2);color:#fff}
+.nav a[aria-current="page"]{background:var(--ink2);color:#fff;box-shadow:inset 3px 0 0 var(--gold2)}
+.nav a .badge{margin-left:auto;font-size:11.5px;background:var(--ink3);color:#E6E7EA;border-radius:999px;padding:1px 8px;font-family:var(--display)}
+.nav a .badge.hot{background:var(--gold);color:#fff}
+.conn{margin-top:auto;border-top:1px solid var(--ink3);padding:14px 8px 0;font-size:12.5px;display:grid;gap:7px}
+.conn div{display:flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;background:#2FBF88;flex:none}
+.by{margin-top:14px;padding:0 8px;font-size:11.5px;color:#7C7F88}
+
+.main{min-width:0;padding:28px 36px 60px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:22px}
+.top h1{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px;max-width:30ch;text-wrap:balance}
+.top p{margin:0;color:var(--slate);max-width:64ch}
+.actions{display:flex;gap:10px;flex:none}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:9px 14px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn:hover{border-color:#C9CBD2}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.pri:hover{background:var(--ink2)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.gold:hover{background:#8F6C2E}
+.btn:disabled{opacity:.6;cursor:default}
+.view{display:none}
+.view.on{display:block}
+
+/* Headline sentence */
+.lead{background:var(--ink);color:#E9EAED;border-radius:14px;padding:26px 30px;margin-bottom:22px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end}
+.lead .s{font-family:var(--display);font-weight:600;font-size:25px;line-height:1.3;letter-spacing:-.015em;max-width:34ch}
+.lead .s em{font-style:normal;color:#fff;border-bottom:2px solid var(--gold2)}
+.lead .meta{font-size:13px;color:#9A9DA6;margin-top:10px}
+.lead .stats{display:flex;gap:26px}
+.lead .stats div{min-width:92px}
+.lead .stats b{font-family:var(--display);font-size:26px;font-weight:700;color:#fff;display:block;font-variant-numeric:tabular-nums}
+.lead .stats span{font-size:12.5px;color:#9A9DA6}
+
+/* Queue */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 12px}
+.bar h2{font-family:var(--display);font-size:18px;margin:0;font-weight:700}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px}
+.seg button{border:0;background:none;padding:5px 11px;border-radius:6px;font-size:13px;font-weight:600;color:var(--slate)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.queue{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.qh,.qr{display:grid;grid-template-columns:44px minmax(180px,1.2fr) minmax(240px,2fr) 150px 190px 120px;align-items:center;gap:14px;padding:0 18px}
+.qh{height:40px;font-size:12.5px;color:var(--mute);border-bottom:1px solid var(--line);font-weight:600}
+.qr{min-height:74px;border-bottom:1px solid var(--line2);cursor:pointer;position:relative}
+.qr:last-child{border-bottom:0}
+.qr:hover{background:#FAFAFB}
+.qr.scan::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(185,144,72,.16),transparent);animation:sweep .5s ease-out}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.rank{font-family:var(--display);font-weight:700;color:var(--mute);font-size:15px}
+.bn b{display:block;font-weight:600;font-size:14.5px}
+.bn span{font-size:12.5px;color:var(--mute)}
+.why b{display:block;font-size:14px;font-weight:600}
+.why span{font-size:13px;color:var(--slate);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--slate)}
+.av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;flex:none}
+.val{display:grid;gap:5px}
+.val b{font-family:var(--display);font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.val b small{font-size:12px;color:var(--mute);font-weight:500}
+.track{height:6px;background:var(--line2);border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--gold2);border-radius:3px;transition:width .5s}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.chip.new{background:var(--goldlt);color:#7A5B22}
+.chip.prog{background:#E8EEF8;color:#2F5D8A}
+.chip.done{background:var(--leaflt);color:var(--leaf)}
+.chip.stuck{background:var(--rustlt);color:var(--rust)}
+.chip.ok{background:var(--line2);color:var(--slate)}
+
+/* Drawer */
+.scrim{position:fixed;inset:0;background:rgba(20,21,25,.38);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:min(720px,100vw);background:var(--paper);z-index:41;transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 40px rgba(0,0,0,.12)}
+.drawer.on{transform:none}
+.dh{background:var(--panel);border-bottom:1px solid var(--line);padding:20px 26px 18px}
+.dh .x{float:right;border:0;background:none;font-size:22px;line-height:1;color:var(--mute);padding:4px 6px}
+.dh h3{font-family:var(--display);font-size:23px;margin:0;letter-spacing:-.01em}
+.dh p{margin:3px 0 0;color:var(--slate);font-size:13.5px}
+.db{overflow:auto;padding:22px 26px 40px;display:grid;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h4{font-family:var(--display);font-size:15.5px;margin:0 0 12px;font-weight:700}
+.one{border-color:var(--goldln);background:linear-gradient(180deg,#FFFCF6,#fff)}
+.one .big{font-family:var(--display);font-size:34px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.one .big small{font-size:15px;color:var(--slate);font-weight:500}
+.one p{margin:6px 0 0;color:var(--slate)}
+.rl{display:grid;gap:9px}
+.rl>div{display:grid;grid-template-columns:1fr 110px 90px;gap:12px;align-items:center;font-size:13.5px}
+.rl .track{height:8px}
+.rl .n{text-align:right;font-family:var(--display);font-weight:600;font-variant-numeric:tabular-nums}
+.rl .off{color:var(--mute)}
+.rl .off .track i{background:#D5D7DC}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:12.5px;padding:0 0 8px;border-bottom:1px solid var(--line)}
+td{padding:9px 0;border-bottom:1px solid var(--line2)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.flag td{color:var(--rust)}
+.steps{margin:0;padding-left:20px;display:grid;gap:6px}
+.tabs{display:flex;gap:4px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:8px 12px;font-weight:600;font-size:13.5px;color:var(--slate);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--text);border-color:var(--gold2)}
+.msg{background:#FBFBFC;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;white-space:pre-wrap;line-height:1.55}
+.msgh{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px;color:var(--slate)}
+.msgh b{color:var(--text)}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.spark{width:100%;height:120px}
+
+/* Rules */
+.rules{display:grid;gap:12px}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;grid-template-columns:52px 1fr 170px;gap:16px;align-items:center}
+.rule .id{font-family:var(--display);font-weight:800;color:var(--gold);font-size:15px}
+.rule h3{margin:0 0 4px;font-size:15.5px;font-family:var(--display);font-weight:700}
+.rule .sent{font-size:15px;color:var(--text)}
+.rule .sent input{width:64px;border:1px solid var(--goldln);background:var(--goldlt);border-radius:6px;padding:2px 6px;font-family:var(--display);font-weight:700;text-align:center;font-size:15px}
+.rule .sent input:focus{outline:2px solid var(--gold2);outline-offset:1px}
+.rule .meta{font-size:12.5px;color:var(--mute);margin-top:6px}
+.rule .hits{text-align:right}
+.rule .hits b{font-family:var(--display);font-size:20px;display:block;font-variant-numeric:tabular-nums}
+.rule .hits span{font-size:12.5px;color:var(--slate)}
+.changed{animation:pulse .9s}
+@keyframes pulse{0%{background:var(--goldlt)}100%{background:transparent}}
+
+/* Grid blocks */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.kpi b{font-family:var(--display);font-size:28px;font-weight:700;display:block;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi span{color:var(--slate);font-size:13px}
+.fx{display:grid;grid-template-columns:1.3fr 1.6fr 1fr 110px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line2);font-size:13.5px}
+.fx:last-child{border-bottom:0}
+.fx .ba{color:var(--slate)}
+.fx .ba b{color:var(--text);font-weight:600}
+.pb{display:grid;gap:4px}
+.pb .track{height:7px}
+.pb .track.b i{background:#CFD1D6}
+.pb .track.a i{background:var(--leaf)}
+.stuck{border-left:3px solid var(--rust);padding-left:14px;margin-bottom:12px}
+.stuck p{margin:4px 0 0;font-size:13.5px;color:var(--slate)}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--slate);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+
+/* Slack preview */
+.slack{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:760px}
+.slack .ch{background:#F8F8F9;border-bottom:1px solid var(--line);padding:10px 16px;font-weight:700;font-size:14px;display:flex;justify-content:space-between}
+.slack .ch span{font-weight:500;color:var(--mute);font-size:12.5px}
+.slack .bd{padding:16px 18px;display:grid;grid-template-columns:38px 1fr;gap:12px}
+.slack .bot{width:38px;height:38px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+.slack .nm{font-weight:700;font-size:14.5px}
+.slack .nm small{font-weight:500;color:var(--mute);margin-left:6px}
+.slack .tx{font-size:14.5px;line-height:1.6;margin-top:2px}
+.slack .tx h5{font-size:14.5px;margin:12px 0 4px}
+.slack .tx ul{margin:0;padding-left:20px}
+
+/* Tests */
+.tests{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tr{display:grid;grid-template-columns:34px 1.6fr 70px 1fr 1fr 90px;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line2);align-items:center;font-size:13.5px}
+.tr.h{font-size:12.5px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--line)}
+.tr:last-child{border-bottom:0}
+.tick{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--line2)}
+.tick.pass{background:var(--leaf)}
+.tick.fail{background:var(--rust)}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;z-index:60;display:flex;gap:10px;align-items:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.note{font-size:13px;color:var(--slate)}
+.sect{margin-top:26px}
+
+@media (max-width:1100px){
+  .qh,.qr{grid-template-columns:34px 1.2fr 2fr 170px 110px}
+  .qh .c4,.qr .c4{display:none}
+  .lead{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .rail{min-width:0}
+  .nav{min-width:0}
+  .lead{padding:20px}
+  .bar{flex-wrap:wrap}
+  .bar h2{width:100%}
+  .lead .stats{gap:18px;flex-wrap:wrap}
+  .rail{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;padding:12px}
+  .brand{padding:0}
+  .ws,.conn,.by{display:none}
+  .nav{flex-direction:row;overflow-x:auto;gap:4px;width:100%}
+  .nav a{white-space:nowrap;padding:7px 10px}
+  .main{padding:20px 16px 50px}
+  .top{flex-direction:column}
+  .qh{display:none}
+  .qr{grid-template-columns:28px 1fr 120px;padding:12px 14px}
+  .qr .c3,.qr .c4,.qr .c6{display:none}
+  .g2,.g3{grid-template-columns:1fr}
+  .rule{grid-template-columns:1fr}
+  .rule .hits{text-align:left}
+  .fx{grid-template-columns:1fr 1fr}
+  .tr{grid-template-columns:30px 1fr 80px}
+  .tr .c4,.tr .c5,.tr .c3{display:none}
+  .lead .s{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#2A2C33"/><circle cx="17" cy="17" r="10.5" fill="none" stroke="#5A5D66" stroke-width="1.4"/><circle cx="17" cy="17" r="5.5" fill="none" stroke="#5A5D66" stroke-width="1.4"/><path d="M17 17 L26.5 11" stroke="#B99048" stroke-width="2.2" stroke-linecap="round"/><circle cx="23.5" cy="13" r="2.4" fill="#B99048"/></svg>
+      <div><b>Quick Win Radar</b><span>Amazon client operations</span></div>
+    </div>
+    <div class="ws"><div>Demo workspace<small>14 brands, 4 consultants</small></div><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke="#8F929B" stroke-width="1.5" fill="none"/></svg></div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#today" data-v="today"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 8l3.5-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>This morning<span class="badge hot" id="nb-today">0</span></a>
+      <a href="#rules" data-v="rules"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Expert rules<span class="badge">8</span></a>
+      <a href="#fixes" data-v="fixes"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Fixes and proof<span class="badge" id="nb-stuck">2</span></a>
+      <a href="#retention" data-v="retention"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 12.5c3-1 4-7 11-9" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>Retention</a>
+      <a href="#scoreboard" data-v="scoreboard"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="8" width="2.6" height="5" rx=".6" fill="currentColor"/><rect x="6.7" y="5" width="2.6" height="8" rx=".6" fill="currentColor"/><rect x="10.9" y="2.5" width="2.6" height="10.5" rx=".6" fill="currentColor"/></svg>Weekly scoreboard</a>
+      <a href="#tests" data-v="tests"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5v4L3 12.5c-.4.8.2 1.5 1 1.5h8c.8 0 1.4-.7 1-1.5L10 6.5v-4M5 2.5h6" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/></svg>Rule tests</a>
+    </nav>
+    <div class="conn">
+      <div><span class="dot"></span>Seller Central exports, synced 06:45</div>
+      <div><span class="dot"></span>Google Sheets engine</div>
+      <div><span class="dot"></span>Slack, #client-ops</div>
+    </div>
+    <div class="by">Built by Omotayo Adesiyan</div>
+  </aside>
+
+  <main class="main">
+    <!-- TODAY -->
+    <section class="view" id="v-today" aria-labelledby="h-today">
+      <div class="top">
+        <div><h1 id="h-today">This morning's leaks</h1><p>Every brand is checked against the expert rules at 07:00. Each one gets a single next step: the leak costing the most profit right now.</p></div>
+        <div class="actions"><button class="btn pri" id="run">Run checks now</button></div>
+      </div>
+      <div class="lead">
+        <div><div class="s" id="leadS"></div><div class="meta" id="leadM"></div></div>
+        <div class="stats">
+          <div><b id="st-checks">0</b><span>checks run</span></div>
+          <div><b id="st-stuck">0</b><span>fixes stuck</span></div>
+          <div><b id="st-rec">$0</b><span>recovered in December</span></div>
+        </div>
+      </div>
+      <div class="bar">
+        <h2>The one thing, per brand</h2>
+        <div class="seg" id="seg" role="group" aria-label="Filter by consultant"></div>
+      </div>
+      <div class="queue" id="queue">
+        <div class="qh"><span>#</span><span>Brand</span><span>What's leaking</span><span class="c4">Consultant</span><span>Profit at stake</span><span class="c6">Status</span></div>
+      </div>
+    </section>
+
+    <!-- RULES -->
+    <section class="view" id="v-rules" aria-labelledby="h-rules">
+      <div class="top"><div><h1 id="h-rules">Expert rules</h1><p>Consultants own these. Change any number and every brand is re-checked instantly, in this view and in the Google Sheet.</p></div>
+      <div class="actions"><button class="btn" id="resetRules">Reset to agreed values</button></div></div>
+      <div class="rules" id="rules"></div>
+    </section>
+
+    <!-- FIXES -->
+    <section class="view" id="v-fixes" aria-labelledby="h-fixes">
+      <div class="top"><div><h1 id="h-fixes">Fixes and proof</h1><p>Every fix is re-measured 14 days after it's marked done, so we know which ones actually moved profit.</p></div></div>
+      <div class="g3" id="fxk"></div>
+      <div class="sect card"><h4>Needs attention</h4><div id="stuckList"></div></div>
+      <div class="sect card"><h4>Completed fixes, measured 14 days later</h4><div id="fixList"></div></div>
+    </section>
+
+    <!-- RETENTION -->
+    <section class="view" id="v-retention" aria-labelledby="h-ret">
+      <div class="top"><div><h1 id="h-ret">Do quick wins keep clients?</h1><p>96 clients who joined between January 2025 and December 2026, split by whether they saw a measurable win in their first 30 days.</p></div></div>
+      <div class="g2" id="cohorts"></div>
+      <div class="sect card">
+        <h4>Share of clients still with us, by month since joining</h4>
+        <svg id="surv" viewBox="0 0 720 280" role="img" aria-label="Survival curves for the two cohorts" style="width:100%;height:auto"></svg>
+        <div class="legend"><span><i style="background:var(--gold2)"></i>Quick win in first 30 days</span><span><i style="background:#9A9DA6"></i>No quick win</span></div>
+      </div>
+      <div class="sect card"><h4>How it's calculated</h4>
+        <p class="note" style="margin:0">Monthly churn = clients lost ÷ client-months at risk. Yearly churn = 1 − (1 − monthly churn)¹². Average lifetime = 1 ÷ monthly churn. Survival uses a month-by-month count of clients still active out of those who had been with us that long.</p>
+      </div>
+    </section>
+
+    <!-- SCOREBOARD -->
+    <section class="view" id="v-scoreboard" aria-labelledby="h-sb">
+      <div class="top"><div><h1 id="h-sb">Weekly scoreboard</h1><p>Posted to leadership every Monday at 08:00 without anyone asking. Built from the same data you see here.</p></div>
+      <div class="actions"><button class="btn gold" id="postSb">Post to #ops-leadership</button></div></div>
+      <div class="slack" id="slack"></div>
+    </section>
+
+    <!-- TESTS -->
+    <section class="view" id="v-tests" aria-labelledby="h-t">
+      <div class="top"><div><h1 id="h-t">Rule tests</h1><p>Known accounts with known answers. Every change to a rule has to pass these before it goes live.</p></div>
+      <div class="actions"><button class="btn pri" id="runTests">Run tests</button></div></div>
+      <div class="tests" id="tests"></div>
+      <p class="note" id="testSum" style="margin-top:12px"></p>
+    </section>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dTitle"></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const DATA = {"generated":"2027-01-04T07:00:00","consultants":["Daniel Reyes","Priya Shah","Marco Lindqvist","Aisha Karim"],"rules":[{"id":"R1","name":"Search terms spending with no sales","area":"Advertising","plain":"A search term has had at least {min_clicks} clicks in 30 days and no orders.","params":{"min_clicks":15},"owner":"PPC lead","fix":"Add the terms as negative exact matches and move the budget to proven terms."},{"id":"R2","name":"ACoS above break-even","area":"Advertising","plain":"14-day ACoS is more than {margin_pts} points above the brand's break-even ACoS.","params":{"margin_pts":5},"owner":"PPC lead","fix":"Cut bids on the worst 20% of targets and pause placements above break-even."},{"id":"R3","name":"Bestseller running out before restock","area":"Inventory","plain":"A top-3 product has fewer days of stock than its restock lead time plus {buffer_days} days.","params":{"buffer_days":7},"owner":"Inventory lead","fix":"Place the reorder today, scale back ads on the product and send a partial shipment by air if needed."},{"id":"R4","name":"Conversion rate falling","area":"Listings","plain":"Unit session percentage is down more than {drop_pct}% against the 4-week average.","params":{"drop_pct":15},"owner":"Listings lead","fix":"Check price, Buy Box, reviews and main image changes from the last 14 days, then A/B test the main image."},{"id":"R5","name":"Buy Box share slipping","area":"Pricing","plain":"Buy Box share is more than {drop_pts} points below its 30-day average.","params":{"drop_pts":8},"owner":"Pricing lead","fix":"Check for hijackers and unauthorised resellers, then adjust the repricer floor."},{"id":"R6","name":"Discounts stacking on one product","area":"Profit","plain":"Two or more promotions overlap on a product and the stacked discount is above {max_stack}%.","params":{"max_stack":25},"owner":"Profit lead","fix":"End the overlapping coupon and keep the single deepest deal."},{"id":"R7","name":"Returns above category norm","area":"Profit","plain":"Return rate is more than {over_pts} points above the category benchmark.","params":{"over_pts":3},"owner":"Listings lead","fix":"Read the return reasons, fix the listing claim or size chart that drives them."},{"id":"R8","name":"Suppressed or inactive listing","area":"Account health","plain":"A listing that sold in the last 60 days is suppressed or inactive for more than {hours} hours.","params":{"hours":24},"owner":"Account health lead","fix":"Fix the flagged attribute and resubmit the listing the same day."}],"brands":[{"id":"B01","name":"Halcyon & Vine","category":"Beauty & Personal Care","hero":"Vitamin C Brightening Serum","consultant":"Daniel Reyes","monthly_revenue":276000,"net_margin":0.29,"aov":64,"sessions_30d":29807,"ad_sales_30d":128152,"breakeven_acos":27.19,"acos_14d":24.12,"days_cover":9,"lead_time_days":28,"cvr_4w":13.3,"buybox_30d":97.66,"return_rate":3.27,"return_benchmark":5.61,"hero_share":0.49,"promos":[],"suppressed":[],"search_terms":[{"term":"serum premium","clicks_30d":94,"spend_30d":150.95,"orders_30d":7},{"term":"serum set","clicks_30d":24,"spend_30d":27.69,"orders_30d":2},{"term":"serum organic","clicks_30d":114,"spend_30d":177.11,"orders_30d":11},{"term":"serum large","clicks_30d":113,"spend_30d":158.17,"orders_30d":13},{"term":"serum natural","clicks_30d":22,"spend_30d":37.88,"orders_30d":1},{"term":"serum bulk","clicks_30d":108,"spend_30d":114.48,"orders_30d":16},{"term":"serum large review","clicks_30d":12,"spend_30d":11.02,"orders_30d":0},{"term":"serum set review","clicks_30d":12,"spend_30d":12.33,"orders_30d":0},{"term":"serum gift review","clicks_30d":3,"spend_30d":3.33,"orders_30d":0}],"client_since":"2026-01-15","cvr_now":13.64,"buybox_now":94.7,"weekly_sales":[61032,65023,63031,64990,63689,67970,64888,65824]},{"id":"B02","name":"Ridgeline Supply Co.","category":"Sports & Outdoors","hero":"Ultralight Trekking Poles","consultant":"Priya Shah","monthly_revenue":276000,"net_margin":0.3,"aov":24,"sessions_30d":77022,"ad_sales_30d":112157,"breakeven_acos":27.47,"acos_14d":25.5,"days_cover":46,"lead_time_days":33,"cvr_4w":11.39,"buybox_30d":94.2,"return_rate":3.9,"return_benchmark":5.77,"hero_share":0.51,"promos":[],"suppressed":[],"search_terms":[{"term":"poles travel","clicks_30d":87,"spend_30d":144.73,"orders_30d":9},{"term":"poles natural","clicks_30d":140,"spend_30d":181.11,"orders_30d":13},{"term":"poles premium","clicks_30d":113,"spend_30d":175.13,"orders_30d":13},{"term":"poles cheap","clicks_30d":120,"spend_30d":212.5,"orders_30d":13},{"term":"poles best","clicks_30d":55,"spend_30d":95.49,"orders_30d":6},{"term":"poles bulk","clicks_30d":51,"spend_30d":87.09,"orders_30d":5},{"term":"poles set review","clicks_30d":9,"spend_30d":13.06,"orders_30d":0},{"term":"poles cheap review","clicks_30d":7,"spend_30d":9.98,"orders_30d":0},{"term":"poles bulk review","clicks_30d":4,"spend_30d":4.2,"orders_30d":0},{"term":"dog treats cheap","clicks_30d":37,"spend_30d":59.08,"orders_30d":0},{"term":"free sample","clicks_30d":37,"spend_30d":87.67,"orders_30d":0},{"term":"diy poles","clicks_30d":79,"spend_30d":164.19,"orders_30d":0},{"term":"ultralight alternative","clicks_30d":46,"spend_30d":92.84,"orders_30d":0},{"term":"wholesale lot","clicks_30d":85,"spend_30d":153.9,"orders_30d":0},{"term":"used poles","clicks_30d":67,"spend_30d":164.94,"orders_30d":0},{"term":"how to clean","clicks_30d":67,"spend_30d":89.7,"orders_30d":0}],"client_since":"2026-02-22","cvr_now":11.46,"buybox_now":91.52,"weekly_sales":[61173,60154,61298,65015,60409,61731,64254,61103]},{"id":"B03","name":"Bramble Pup","category":"Pet Supplies","hero":"Salmon Skin Dog Chews","consultant":"Marco Lindqvist","monthly_revenue":104000,"net_margin":0.33,"aov":34,"sessions_30d":22712,"ad_sales_30d":44091,"breakeven_acos":29.2,"acos_14d":25.28,"days_cover":42,"lead_time_days":21,"cvr_4w":14.06,"buybox_30d":96.98,"return_rate":2.77,"return_benchmark":5.43,"hero_share":0.54,"promos":[{"product":"Salmon Skin Dog Chews","promos":["Coupon 15%","Prime Exclusive 12%","Subscribe & Save 5%"],"stack_pct":32,"units_30d":1070}],"suppressed":[],"search_terms":[{"term":"chews bulk","clicks_30d":95,"spend_30d":119.97,"orders_30d":10},{"term":"chews gift","clicks_30d":82,"spend_30d":91.44,"orders_30d":11},{"term":"chews best","clicks_30d":84,"spend_30d":108.96,"orders_30d":9},{"term":"chews premium","clicks_30d":81,"spend_30d":107.47,"orders_30d":7},{"term":"chews large","clicks_30d":29,"spend_30d":38.41,"orders_30d":2},{"term":"chews refill","clicks_30d":92,"spend_30d":87.3,"orders_30d":13},{"term":"chews 2 pack review","clicks_30d":11,"spend_30d":10.11,"orders_30d":0},{"term":"chews premium review","clicks_30d":6,"spend_30d":7.13,"orders_30d":0},{"term":"chews refill review","clicks_30d":10,"spend_30d":11.26,"orders_30d":0}],"client_since":"2026-05-10","cvr_now":13.53,"buybox_now":94.42,"weekly_sales":[23634,23073,25077,23216,25093,24058,23005,24465]},{"id":"B04","name":"Nordhaus Kitchen","category":"Home & Kitchen","hero":"Cast Iron Skillet Set","consultant":"Aisha Karim","monthly_revenue":276000,"net_margin":0.24,"aov":24,"sessions_30d":80186,"ad_sales_30d":100283,"breakeven_acos":22.6,"acos_14d":35.2,"days_cover":53,"lead_time_days":27,"cvr_4w":15.35,"buybox_30d":94.22,"return_rate":2.72,"return_benchmark":5.12,"hero_share":0.41,"promos":[],"suppressed":[],"search_terms":[{"term":"set set","clicks_30d":22,"spend_30d":21.9,"orders_30d":3},{"term":"set organic","clicks_30d":69,"spend_30d":95.92,"orders_30d":9},{"term":"set large","clicks_30d":134,"spend_30d":201.36,"orders_30d":21},{"term":"set men","clicks_30d":116,"spend_30d":157.85,"orders_30d":15},{"term":"set best","clicks_30d":42,"spend_30d":51.81,"orders_30d":3},{"term":"set premium","clicks_30d":64,"spend_30d":83.94,"orders_30d":5},{"term":"set large review","clicks_30d":4,"spend_30d":5.96,"orders_30d":0},{"term":"set organic review","clicks_30d":8,"spend_30d":8.93,"orders_30d":0},{"term":"set best review","clicks_30d":8,"spend_30d":9.01,"orders_30d":0}],"client_since":"2026-02-19","cvr_now":15.24,"buybox_now":94.1,"weekly_sales":[60036,60318,63158,66220,66262,60822,60036,61058]},{"id":"B05","name":"Lumen Theory","category":"Health & Household","hero":"Magnesium Glycinate Capsules","consultant":"Daniel Reyes","monthly_revenue":158000,"net_margin":0.29,"aov":72,"sessions_30d":14041,"ad_sales_30d":73302,"breakeven_acos":24.28,"acos_14d":20.96,"days_cover":63,"lead_time_days":28,"cvr_4w":14.95,"buybox_30d":97.35,"return_rate":3.36,"return_benchmark":5.46,"hero_share":0.48,"promos":[],"suppressed":[],"search_terms":[{"term":"capsules large","clicks_30d":56,"spend_30d":97.08,"orders_30d":5},{"term":"capsules kids","clicks_30d":57,"spend_30d":56.04,"orders_30d":5},{"term":"capsules for women","clicks_30d":128,"spend_30d":181.18,"orders_30d":12},{"term":"capsules gift","clicks_30d":39,"spend_30d":54.21,"orders_30d":4},{"term":"capsules natural","clicks_30d":116,"spend_30d":143.42,"orders_30d":15},{"term":"capsules set","clicks_30d":49,"spend_30d":78.86,"orders_30d":5},{"term":"capsules bulk review","clicks_30d":9,"spend_30d":12.23,"orders_30d":0},{"term":"capsules natural review","clicks_30d":3,"spend_30d":4.44,"orders_30d":0},{"term":"capsules men review","clicks_30d":3,"spend_30d":3.32,"orders_30d":0},{"term":"cheap knockoff","clicks_30d":26,"spend_30d":36.4,"orders_30d":0},{"term":"diy version","clicks_30d":22,"spend_30d":30.8,"orders_30d":0}],"client_since":"2026-03-08","cvr_now":11.64,"buybox_now":97.27,"weekly_sales":[35917,35058,36143,34686,36779,38516,30442,29618]},{"id":"B06","name":"Oakhart Baby","category":"Baby","hero":"Organic Muslin Swaddles","consultant":"Priya Shah","monthly_revenue":340000,"net_margin":0.33,"aov":29,"sessions_30d":73847,"ad_sales_30d":148609,"breakeven_acos":29.6,"acos_14d":25.72,"days_cover":39,"lead_time_days":22,"cvr_4w":16.68,"buybox_30d":96.84,"return_rate":11.65,"return_benchmark":4.98,"hero_share":0.43,"promos":[],"suppressed":[],"search_terms":[{"term":"swaddles best","clicks_30d":65,"spend_30d":80.18,"orders_30d":7},{"term":"swaddles 2 pack","clicks_30d":95,"spend_30d":162.33,"orders_30d":14},{"term":"swaddles cheap","clicks_30d":86,"spend_30d":89.71,"orders_30d":11},{"term":"swaddles kids","clicks_30d":108,"spend_30d":115.1,"orders_30d":11},{"term":"swaddles travel","clicks_30d":101,"spend_30d":115.46,"orders_30d":10},{"term":"swaddles natural","clicks_30d":83,"spend_30d":92.98,"orders_30d":11},{"term":"swaddles gift review","clicks_30d":4,"spend_30d":3.85,"orders_30d":0},{"term":"swaddles organic review","clicks_30d":7,"spend_30d":10.89,"orders_30d":0},{"term":"swaddles for women review","clicks_30d":8,"spend_30d":11.68,"orders_30d":0},{"term":"cheap knockoff","clicks_30d":28,"spend_30d":39.2,"orders_30d":0},{"term":"diy version","clicks_30d":21,"spend_30d":29.4,"orders_30d":0}],"client_since":"2026-01-05","cvr_now":16.67,"buybox_now":94.99,"weekly_sales":[82812,75455,83088,75205,77119,73879,78465,74582]},{"id":"B07","name":"Fieldnote Coffee","category":"Grocery","hero":"Single Origin Whole Bean","consultant":"Marco Lindqvist","monthly_revenue":104000,"net_margin":0.25,"aov":29,"sessions_30d":30200,"ad_sales_30d":39349,"breakeven_acos":23.96,"acos_14d":22.06,"days_cover":48,"lead_time_days":32,"cvr_4w":11.41,"buybox_30d":97.59,"return_rate":2.53,"return_benchmark":4.58,"hero_share":0.46,"promos":[],"suppressed":[],"search_terms":[{"term":"bean men","clicks_30d":99,"spend_30d":102.3,"orders_30d":13},{"term":"bean set","clicks_30d":32,"spend_30d":33.16,"orders_30d":2},{"term":"bean refill","clicks_30d":75,"spend_30d":125.53,"orders_30d":8},{"term":"bean cheap","clicks_30d":81,"spend_30d":140.01,"orders_30d":11},{"term":"bean 2 pack","clicks_30d":49,"spend_30d":47.74,"orders_30d":4},{"term":"bean travel","clicks_30d":89,"spend_30d":100.98,"orders_30d":9},{"term":"bean gift review","clicks_30d":3,"spend_30d":3.78,"orders_30d":0},{"term":"bean set review","clicks_30d":12,"spend_30d":15.23,"orders_30d":0},{"term":"bean refill review","clicks_30d":12,"spend_30d":14.37,"orders_30d":0}],"client_since":"2026-05-03","cvr_now":11.16,"buybox_now":95.05,"weekly_sales":[22776,24593,23919,24711,24343,23023,24422,24163]},{"id":"B08","name":"Kestrel Fitness","category":"Sports & Outdoors","hero":"Adjustable Kettlebell","consultant":"Aisha Karim","monthly_revenue":88000,"net_margin":0.24,"aov":64,"sessions_30d":8209,"ad_sales_30d":31632,"breakeven_acos":21.27,"acos_14d":19.25,"days_cover":63,"lead_time_days":24,"cvr_4w":15.27,"buybox_30d":98.46,"return_rate":2.64,"return_benchmark":4.91,"hero_share":0.45,"promos":[],"suppressed":[],"search_terms":[{"term":"kettlebell natural","clicks_30d":93,"spend_30d":117.34,"orders_30d":13},{"term":"kettlebell bulk","clicks_30d":27,"spend_30d":25.51,"orders_30d":4},{"term":"kettlebell refill","clicks_30d":96,"spend_30d":122.78,"orders_30d":11},{"term":"kettlebell organic","clicks_30d":140,"spend_30d":193.34,"orders_30d":13},{"term":"kettlebell for women","clicks_30d":37,"spend_30d":58.93,"orders_30d":4},{"term":"kettlebell set","clicks_30d":50,"spend_30d":67.72,"orders_30d":7},{"term":"kettlebell for women review","clicks_30d":5,"spend_30d":5.58,"orders_30d":0},{"term":"kettlebell best review","clicks_30d":3,"spend_30d":4.11,"orders_30d":0},{"term":"kettlebell gift review","clicks_30d":12,"spend_30d":15.18,"orders_30d":0},{"term":"cheap knockoff","clicks_30d":22,"spend_30d":30.8,"orders_30d":0},{"term":"diy version","clicks_30d":24,"spend_30d":33.6,"orders_30d":0}],"client_since":"2026-05-07","cvr_now":15.6,"buybox_now":81.23,"weekly_sales":[20552,21528,21444,21123,19892,21168,21413,21374]},{"id":"B09","name":"Juniper Lane","category":"Home & Kitchen","hero":"Soy Candle Trio","consultant":"Daniel Reyes","monthly_revenue":276000,"net_margin":0.24,"aov":34,"sessions_30d":73552,"ad_sales_30d":130464,"breakeven_acos":20.12,"acos_14d":16.98,"days_cover":70,"lead_time_days":23,"cvr_4w":13.95,"buybox_30d":95.98,"return_rate":7.6,"return_benchmark":4.39,"hero_share":0.49,"promos":[],"suppressed":[{"product":"Soy Candle Trio (2 pack)","hours":61,"reason":"Missing product safety attribute","revenue_share":0.14}],"search_terms":[{"term":"trio natural","clicks_30d":40,"spend_30d":39.32,"orders_30d":3},{"term":"trio 2 pack","clicks_30d":127,"spend_30d":116.21,"orders_30d":10},{"term":"trio organic","clicks_30d":71,"spend_30d":99.19,"orders_30d":7},{"term":"trio best","clicks_30d":53,"spend_30d":60.09,"orders_30d":8},{"term":"trio travel","clicks_30d":131,"spend_30d":150.47,"orders_30d":12},{"term":"trio cheap","clicks_30d":77,"spend_30d":134.5,"orders_30d":6},{"term":"trio men review","clicks_30d":7,"spend_30d":8.48,"orders_30d":0},{"term":"trio set review","clicks_30d":3,"spend_30d":2.84,"orders_30d":0},{"term":"trio gift review","clicks_30d":9,"spend_30d":11.09,"orders_30d":0}],"client_since":"2026-03-15","cvr_now":14.0,"buybox_now":94.14,"weekly_sales":[64476,67541,63903,62486,61916,60078,66925,65267]},{"id":"B10","name":"Saltmarsh Swim","category":"Clothing & Accessories","hero":"Recycled Swim Shorts","consultant":"Priya Shah","monthly_revenue":340000,"net_margin":0.33,"aov":34,"sessions_30d":81202,"ad_sales_30d":122908,"breakeven_acos":27.46,"acos_14d":24.49,"days_cover":48,"lead_time_days":29,"cvr_4w":12.03,"buybox_30d":94.98,"return_rate":11.64,"return_benchmark":4.47,"hero_share":0.41,"promos":[],"suppressed":[],"search_terms":[{"term":"shorts large","clicks_30d":79,"spend_30d":124.57,"orders_30d":10},{"term":"shorts refill","clicks_30d":102,"spend_30d":150.3,"orders_30d":10},{"term":"shorts natural","clicks_30d":123,"spend_30d":213.87,"orders_30d":19},{"term":"shorts kids","clicks_30d":120,"spend_30d":210.76,"orders_30d":16},{"term":"shorts gift","clicks_30d":73,"spend_30d":93.66,"orders_30d":6},{"term":"shorts for women","clicks_30d":48,"spend_30d":82.68,"orders_30d":6},{"term":"shorts cheap review","clicks_30d":12,"spend_30d":16.53,"orders_30d":0},{"term":"shorts kids review","clicks_30d":3,"spend_30d":4.59,"orders_30d":0},{"term":"shorts premium review","clicks_30d":12,"spend_30d":10.91,"orders_30d":0}],"client_since":"2026-11-07","cvr_now":11.86,"buybox_now":94.67,"weekly_sales":[77118,83134,76244,80302,80734,76860,79479,82155]},{"id":"B11","name":"Pinecrest Tools","category":"Tools & Home Improvement","hero":"Magnetic Wristband","consultant":"Marco Lindqvist","monthly_revenue":88000,"net_margin":0.38,"aov":24,"sessions_30d":23351,"ad_sales_30d":31542,"breakeven_acos":34.41,"acos_14d":43.96,"days_cover":74,"lead_time_days":33,"cvr_4w":12.13,"buybox_30d":98.07,"return_rate":8.11,"return_benchmark":4.68,"hero_share":0.43,"promos":[],"suppressed":[],"search_terms":[{"term":"wristband 2 pack","clicks_30d":82,"spend_30d":127.45,"orders_30d":9},{"term":"wristband cheap","clicks_30d":22,"spend_30d":34.29,"orders_30d":3},{"term":"wristband bulk","clicks_30d":120,"spend_30d":119.87,"orders_30d":13},{"term":"wristband best","clicks_30d":76,"spend_30d":96.81,"orders_30d":9},{"term":"wristband large","clicks_30d":20,"spend_30d":32.77,"orders_30d":2},{"term":"wristband men","clicks_30d":30,"spend_30d":37.82,"orders_30d":3},{"term":"wristband kids review","clicks_30d":7,"spend_30d":6.62,"orders_30d":0},{"term":"wristband for women review","clicks_30d":5,"spend_30d":8.0,"orders_30d":0},{"term":"wristband best review","clicks_30d":7,"spend_30d":10.97,"orders_30d":0}],"client_since":"2026-06-19","cvr_now":11.69,"buybox_now":96.88,"weekly_sales":[21319,20631,21390,19614,20718,20259,19366,20512]},{"id":"B12","name":"Marigold Tea House","category":"Grocery","hero":"Turmeric Chai Loose Leaf","consultant":"Aisha Karim","monthly_revenue":131000,"net_margin":0.3,"aov":64,"sessions_30d":17249,"ad_sales_30d":45873,"breakeven_acos":25.84,"acos_14d":24.38,"days_cover":44,"lead_time_days":34,"cvr_4w":15.21,"buybox_30d":96.89,"return_rate":3.63,"return_benchmark":5.26,"hero_share":0.42,"promos":[{"product":"Turmeric Chai Loose Leaf","promos":["Coupon 15%","Prime Exclusive 12%","Subscribe & Save 5%"],"stack_pct":32,"units_30d":716}],"suppressed":[],"search_terms":[{"term":"leaf travel","clicks_30d":20,"spend_30d":29.62,"orders_30d":2},{"term":"leaf 2 pack","clicks_30d":95,"spend_30d":103.46,"orders_30d":14},{"term":"leaf gift","clicks_30d":79,"spend_30d":117.68,"orders_30d":8},{"term":"leaf natural","clicks_30d":135,"spend_30d":228.81,"orders_30d":13},{"term":"leaf set","clicks_30d":43,"spend_30d":72.3,"orders_30d":6},{"term":"leaf best","clicks_30d":129,"spend_30d":161.66,"orders_30d":17},{"term":"leaf natural review","clicks_30d":6,"spend_30d":7.18,"orders_30d":0},{"term":"leaf travel review","clicks_30d":7,"spend_30d":9.36,"orders_30d":0},{"term":"leaf premium review","clicks_30d":7,"spend_30d":9.95,"orders_30d":0},{"term":"cheap knockoff","clicks_30d":22,"spend_30d":30.8,"orders_30d":0},{"term":"diy version","clicks_30d":23,"spend_30d":32.2,"orders_30d":0}],"client_since":"2026-07-12","cvr_now":15.37,"buybox_now":96.8,"weekly_sales":[28478,29191,29712,30969,30285,29255,31628,30525]},{"id":"B13","name":"Copperfield Home","category":"Home & Kitchen","hero":"Linen Duvet Cover","consultant":"Daniel Reyes","monthly_revenue":212000,"net_margin":0.25,"aov":34,"sessions_30d":40321,"ad_sales_30d":95163,"breakeven_acos":23.33,"acos_14d":19.79,"days_cover":43,"lead_time_days":32,"cvr_4w":15.56,"buybox_30d":98.75,"return_rate":2.74,"return_benchmark":5.15,"hero_share":0.45,"promos":[],"suppressed":[],"search_terms":[{"term":"cover organic","clicks_30d":53,"spend_30d":79.38,"orders_30d":5},{"term":"cover men","clicks_30d":68,"spend_30d":80.19,"orders_30d":5},{"term":"cover for women","clicks_30d":72,"spend_30d":126.6,"orders_30d":7},{"term":"cover travel","clicks_30d":111,"spend_30d":196.13,"orders_30d":11},{"term":"cover kids","clicks_30d":21,"spend_30d":20.39,"orders_30d":2},{"term":"cover natural","clicks_30d":132,"spend_30d":143.73,"orders_30d":12},{"term":"cover travel review","clicks_30d":9,"spend_30d":9.22,"orders_30d":0},{"term":"cover natural review","clicks_30d":10,"spend_30d":10.23,"orders_30d":0},{"term":"cover 2 pack review","clicks_30d":5,"spend_30d":4.9,"orders_30d":0}],"client_since":"2026-04-12","cvr_now":14.98,"buybox_now":96.76,"weekly_sales":[48247,47272,48730,50619,50740,50473,46198,47724]},{"id":"B14","name":"Atlas Grip","category":"Sports & Outdoors","hero":"Lifting Chalk Balls","consultant":"Priya Shah","monthly_revenue":212000,"net_margin":0.35,"aov":72,"sessions_30d":22140,"ad_sales_30d":73127,"breakeven_acos":29.22,"acos_14d":26.13,"days_cover":52,"lead_time_days":34,"cvr_4w":13.67,"buybox_30d":95.89,"return_rate":8.62,"return_benchmark":5.04,"hero_share":0.39,"promos":[],"suppressed":[],"search_terms":[{"term":"balls best","clicks_30d":77,"spend_30d":74.6,"orders_30d":11},{"term":"balls premium","clicks_30d":76,"spend_30d":82.64,"orders_30d":8},{"term":"balls organic","clicks_30d":33,"spend_30d":42.35,"orders_30d":4},{"term":"balls kids","clicks_30d":46,"spend_30d":78.74,"orders_30d":3},{"term":"balls 2 pack","clicks_30d":20,"spend_30d":34.84,"orders_30d":2},{"term":"balls men","clicks_30d":54,"spend_30d":54.23,"orders_30d":4},{"term":"balls gift review","clicks_30d":11,"spend_30d":15.97,"orders_30d":0},{"term":"balls natural review","clicks_30d":3,"spend_30d":3.94,"orders_30d":0},{"term":"balls 2 pack review","clicks_30d":8,"spend_30d":11.04,"orders_30d":0}],"client_since":"2026-10-27","cvr_now":10.55,"buybox_now":94.9,"weekly_sales":[46991,51507,46818,49263,51356,47090,37900,38167]}],"fix_log":[{"brand":"Marigold Tea House","rule":"R6","done":"2026-12-07","before":"3 promotions stacked, 34% off","after":"1 deal, 15% off","profit_before":4120,"profit_after":7480,"consultant":"Aisha Karim"},{"brand":"Pinecrest Tools","rule":"R1","done":"2026-12-09","before":"$2,310 a month on 11 dead terms","after":"$240 a month","profit_before":9310,"profit_after":11380,"consultant":"Daniel Reyes"},{"brand":"Copperfield Home","rule":"R3","done":"2026-12-10","before":"12 days of cover","after":"41 days of cover","profit_before":15200,"profit_after":19850,"consultant":"Priya Shah"},{"brand":"Atlas Grip","rule":"R2","done":"2026-12-14","before":"ACoS 38.4%","after":"ACoS 27.9%","profit_before":5640,"profit_after":8010,"consultant":"Marco Lindqvist"},{"brand":"Juniper Lane","rule":"R7","done":"2026-12-15","before":"Returns 11.2%","after":"Returns 6.1%","profit_before":6980,"profit_after":8420,"consultant":"Aisha Karim"},{"brand":"Kestrel Fitness","rule":"R4","done":"2026-12-16","before":"Conversion 9.8%","after":"Conversion 13.4%","profit_before":12400,"profit_after":15960,"consultant":"Daniel Reyes"},{"brand":"Oakhart Baby","rule":"R8","done":"2026-12-17","before":"2-pack suppressed 3 days","after":"Live, selling","profit_before":10150,"profit_after":11900,"consultant":"Priya Shah"},{"brand":"Fieldnote Coffee","rule":"R5","done":"2026-12-18","before":"Buy Box 74%","after":"Buy Box 96%","profit_before":7020,"profit_after":9310,"consultant":"Marco Lindqvist"}],"open_fixes":[{"brand":"Saltmarsh Swim","rule":"R7","status":"Stuck","days":6,"blocker":"Client hasn't approved the new size chart","suggested":"Send the before/after chart with the 14 return reasons quoted; ask for a yes by Wednesday."},{"brand":"Nordhaus Kitchen","rule":"R2","status":"In progress","days":2,"blocker":null,"suggested":null},{"brand":"Ridgeline Supply Co.","rule":"R1","status":"Stuck","days":4,"blocker":"Client's VA paused the negatives by mistake","suggested":"Lock the campaign with a naming rule and add the VA to the SOP walkthrough on Thursday."},{"brand":"Lumen Theory","rule":"R4","status":"In progress","days":1,"blocker":null,"suggested":null}],"clients":[{"client":"C001","joined":"2025-01","quick_win_day":15,"months_observed":24,"churned_after_months":20},{"client":"C002","joined":"2025-01","quick_win_day":22,"months_observed":24,"churned_after_months":null},{"client":"C003","joined":"2025-01","quick_win_day":18,"months_observed":24,"churned_after_months":null},{"client":"C004","joined":"2025-01","quick_win_day":null,"months_observed":24,"churned_after_months":1},{"client":"C005","joined":"2025-02","quick_win_day":null,"months_observed":23,"churned_after_months":2},{"client":"C006","joined":"2025-02","quick_win_day":11,"months_observed":23,"churned_after_months":null},{"client":"C007","joined":"2025-02","quick_win_day":13,"months_observed":23,"churned_after_months":null},{"client":"C008","joined":"2025-02","quick_win_day":22,"months_observed":23,"churned_after_months":19},{"client":"C009","joined":"2025-03","quick_win_day":null,"months_observed":22,"churned_after_months":14},{"client":"C010","joined":"2025-03","quick_win_day":null,"months_observed":22,"churned_after_months":5},{"client":"C011","joined":"2025-03","quick_win_day":null,"months_observed":22,"churned_after_months":20},{"client":"C012","joined":"2025-03","quick_win_day":13,"months_observed":22,"churned_after_months":null},{"client":"C013","joined":"2025-04","quick_win_day":null,"months_observed":21,"churned_after_months":17},{"client":"C014","joined":"2025-04","quick_win_day":null,"months_observed":21,"churned_after_months":12},{"client":"C015","joined":"2025-04","quick_win_day":null,"months_observed":21,"churned_after_months":5},{"client":"C016","joined":"2025-04","quick_win_day":19,"months_observed":21,"churned_after_months":null},{"client":"C017","joined":"2025-05","quick_win_day":12,"months_observed":20,"churned_after_months":5},{"client":"C018","joined":"2025-05","quick_win_day":12,"months_observed":20,"churned_after_months":11},{"client":"C019","joined":"2025-05","quick_win_day":22,"months_observed":20,"churned_after_months":14},{"client":"C020","joined":"2025-05","quick_win_day":13,"months_observed":20,"churned_after_months":null},{"client":"C021","joined":"2025-06","quick_win_day":null,"months_observed":19,"churned_after_months":5},{"client":"C022","joined":"2025-06","quick_win_day":19,"months_observed":19,"churned_after_months":3},{"client":"C023","joined":"2025-06","quick_win_day":null,"months_observed":19,"churned_after_months":null},{"client":"C024","joined":"2025-06","quick_win_day":22,"months_observed":19,"churned_after_months":3},{"client":"C025","joined":"2025-07","quick_win_day":null,"months_observed":18,"churned_after_months":null},{"client":"C026","joined":"2025-07","quick_win_day":27,"months_observed":18,"churned_after_months":9},{"client":"C027","joined":"2025-07","quick_win_day":null,"months_observed":18,"churned_after_months":17},{"client":"C028","joined":"2025-07","quick_win_day":19,"months_observed":18,"churned_after_months":null},{"client":"C029","joined":"2025-08","quick_win_day":21,"months_observed":17,"churned_after_months":null},{"client":"C030","joined":"2025-08","quick_win_day":20,"months_observed":17,"churned_after_months":13},{"client":"C031","joined":"2025-08","quick_win_day":18,"months_observed":17,"churned_after_months":5},{"client":"C032","joined":"2025-08","quick_win_day":22,"months_observed":17,"churned_after_months":17},{"client":"C033","joined":"2025-09","quick_win_day":null,"months_observed":16,"churned_after_months":5},{"client":"C034","joined":"2025-09","quick_win_day":null,"months_observed":16,"churned_after_months":null},{"client":"C035","joined":"2025-09","quick_win_day":null,"months_observed":16,"churned_after_months":11},{"client":"C036","joined":"2025-09","quick_win_day":null,"months_observed":16,"churned_after_months":1},{"client":"C037","joined":"2025-10","quick_win_day":26,"months_observed":15,"churned_after_months":null},{"client":"C038","joined":"2025-10","quick_win_day":27,"months_observed":15,"churned_after_months":13},{"client":"C039","joined":"2025-10","quick_win_day":24,"months_observed":15,"churned_after_months":null},{"client":"C040","joined":"2025-10","quick_win_day":27,"months_observed":15,"churned_after_months":15},{"client":"C041","joined":"2025-11","quick_win_day":null,"months_observed":14,"churned_after_months":null},{"client":"C042","joined":"2025-11","quick_win_day":14,"months_observed":14,"churned_after_months":null},{"client":"C043","joined":"2025-11","quick_win_day":null,"months_observed":14,"churned_after_months":13},{"client":"C044","joined":"2025-11","quick_win_day":null,"months_observed":14,"churned_after_months":null},{"client":"C045","joined":"2025-12","quick_win_day":10,"months_observed":13,"churned_after_months":6},{"client":"C046","joined":"2025-12","quick_win_day":15,"months_observed":13,"churned_after_months":null},{"client":"C047","joined":"2025-12","quick_win_day":12,"months_observed":13,"churned_after_months":10},{"client":"C048","joined":"2025-12","quick_win_day":11,"months_observed":13,"churned_after_months":5},{"client":"C049","joined":"2026-01","quick_win_day":15,"months_observed":12,"churned_after_months":null},{"client":"C050","joined":"2026-01","quick_win_day":11,"months_observed":12,"churned_after_months":null},{"client":"C051","joined":"2026-01","quick_win_day":27,"months_observed":12,"churned_after_months":null},{"client":"C052","joined":"2026-01","quick_win_day":null,"months_observed":12,"churned_after_months":6},{"client":"C053","joined":"2026-02","quick_win_day":10,"months_observed":11,"churned_after_months":null},{"client":"C054","joined":"2026-02","quick_win_day":12,"months_observed":11,"churned_after_months":null},{"client":"C055","joined":"2026-02","quick_win_day":null,"months_observed":11,"churned_after_months":null},{"client":"C056","joined":"2026-02","quick_win_day":null,"months_observed":11,"churned_after_months":null},{"client":"C057","joined":"2026-03","quick_win_day":null,"months_observed":10,"churned_after_months":null},{"client":"C058","joined":"2026-03","quick_win_day":11,"months_observed":10,"churned_after_months":null},{"client":"C059","joined":"2026-03","quick_win_day":null,"months_observed":10,"churned_after_months":10},{"client":"C060","joined":"2026-03","quick_win_day":null,"months_observed":10,"churned_after_months":null},{"client":"C061","joined":"2026-04","quick_win_day":15,"months_observed":9,"churned_after_months":null},{"client":"C062","joined":"2026-04","quick_win_day":17,"months_observed":9,"churned_after_months":null},{"client":"C063","joined":"2026-04","quick_win_day":16,"months_observed":9,"churned_after_months":null},{"client":"C064","joined":"2026-04","quick_win_day":27,"months_observed":9,"churned_after_months":null},{"client":"C065","joined":"2026-05","quick_win_day":null,"months_observed":8,"churned_after_months":null},{"client":"C066","joined":"2026-05","quick_win_day":9,"months_observed":8,"churned_after_months":null},{"client":"C067","joined":"2026-05","quick_win_day":null,"months_observed":8,"churned_after_months":1},{"client":"C068","joined":"2026-05","quick_win_day":28,"months_observed":8,"churned_after_months":null},{"client":"C069","joined":"2026-06","quick_win_day":27,"months_observed":7,"churned_after_months":null},{"client":"C070","joined":"2026-06","quick_win_day":null,"months_observed":7,"churned_after_months":null},{"client":"C071","joined":"2026-06","quick_win_day":17,"months_observed":7,"churned_after_months":1},{"client":"C072","joined":"2026-06","quick_win_day":null,"months_observed":7,"churned_after_months":4},{"client":"C073","joined":"2026-07","quick_win_day":25,"months_observed":6,"churned_after_months":null},{"client":"C074","joined":"2026-07","quick_win_day":13,"months_observed":6,"churned_after_months":null},{"client":"C075","joined":"2026-07","quick_win_day":9,"months_observed":6,"churned_after_months":null},{"client":"C076","joined":"2026-07","quick_win_day":20,"months_observed":6,"churned_after_months":null},{"client":"C077","joined":"2026-08","quick_win_day":null,"months_observed":5,"churned_after_months":4},{"client":"C078","joined":"2026-08","quick_win_day":25,"months_observed":5,"churned_after_months":null},{"client":"C079","joined":"2026-08","quick_win_day":null,"months_observed":5,"churned_after_months":5},{"client":"C080","joined":"2026-08","quick_win_day":16,"months_observed":5,"churned_after_months":null},{"client":"C081","joined":"2026-09","quick_win_day":15,"months_observed":4,"churned_after_months":null},{"client":"C082","joined":"2026-09","quick_win_day":null,"months_observed":4,"churned_after_months":null},{"client":"C083","joined":"2026-09","quick_win_day":17,"months_observed":4,"churned_after_months":null},{"client":"C084","joined":"2026-09","quick_win_day":null,"months_observed":4,"churned_after_months":null},{"client":"C085","joined":"2026-10","quick_win_day":null,"months_observed":3,"churned_after_months":null},{"client":"C086","joined":"2026-10","quick_win_day":null,"months_observed":3,"churned_after_months":null},{"client":"C087","joined":"2026-10","quick_win_day":25,"months_observed":3,"churned_after_months":null},{"client":"C088","joined":"2026-10","quick_win_day":null,"months_observed":3,"churned_after_months":null},{"client":"C089","joined":"2026-11","quick_win_day":null,"months_observed":2,"churned_after_months":null},{"client":"C090","joined":"2026-11","quick_win_day":13,"months_observed":2,"churned_after_months":null},{"client":"C091","joined":"2026-11","quick_win_day":24,"months_observed":2,"churned_after_months":null},{"client":"C092","joined":"2026-11","quick_win_day":13,"months_observed":2,"churned_after_months":null},{"client":"C093","joined":"2026-12","quick_win_day":null,"months_observed":1,"churned_after_months":null},{"client":"C094","joined":"2026-12","quick_win_day":15,"months_observed":1,"churned_after_months":null},{"client":"C095","joined":"2026-12","quick_win_day":9,"months_observed":1,"churned_after_months":null},{"client":"C096","joined":"2026-12","quick_win_day":26,"months_observed":1,"churned_after_months":null}],"retention":{"quick_win":{"clients":58,"churned":17,"client_months":599,"monthly_churn":2.8,"yearly_churn":29.2,"avg_lifetime_months":35.2,"survival":[98.3,98.3,94.4,94.4,88.3,86.1,86.1,86.1,83.5,80.5,77.4,77.4]},"no_quick_win":{"clients":38,"churned":20,"client_months":316,"monthly_churn":6.3,"yearly_churn":54.4,"avg_lifetime_months":15.8,"survival":[92.1,89.4,89.4,83.2,66.6,63.3,63.3,63.3,63.3,59.5,55.3,50.3]},"all":{"clients":96,"churned":37,"client_months":915,"monthly_churn":4.0,"yearly_churn":39.1,"avg_lifetime_months":24.7,"survival":[95.8,94.7,92.5,90.1,79.9,77.3,77.3,77.3,75.7,72.4,68.8,66.7]}},"tests":[{"name":"Dead search term at threshold","rule":"R1","input":{"terms":[{"clicks_30d":15,"spend_30d":42.0,"orders_30d":0}]},"expect_fire":true,"expect_impact":42.0},{"name":"Dead term just under threshold","rule":"R1","input":{"terms":[{"clicks_30d":14,"spend_30d":40.0,"orders_30d":0}]},"expect_fire":false,"expect_impact":0},{"name":"ACoS 10 points over break-even","rule":"R2","input":{"acos_14d":35,"breakeven_acos":25,"ad_sales_30d":50000},"expect_fire":true,"expect_impact":5000.0},{"name":"Stock runs out 12 days before restock","rule":"R3","input":{"days_cover":16,"lead_time_days":28,"monthly_revenue":90000,"net_margin":0.3},"expect_fire":true,"expect_impact":12420.0},{"name":"Conversion down 20%","rule":"R4","input":{"cvr_4w":15,"cvr_now":12,"sessions_30d":20000,"aov":40,"net_margin":0.3},"expect_fire":true,"expect_impact":7200.0},{"name":"Buy Box down 4 points (no alert)","rule":"R5","input":{"buybox_30d":97,"buybox_now":93,"monthly_revenue":100000,"net_margin":0.3},"expect_fire":false,"expect_impact":0},{"name":"Three promos stacked at 32%","rule":"R6","input":{"stack_pct":32,"units_30d":1000,"aov":30},"expect_fire":true,"expect_impact":2100.0},{"name":"Suppressed 61 hours","rule":"R8","input":{"hours":61,"revenue_share":0.1,"monthly_revenue":100000,"net_margin":0.3},"expect_fire":true,"expect_impact":3000.0}]};
+const $ = s => document.querySelector(s);
+const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+const COLORS = {"Daniel Reyes":"#2F5D8A","Priya Shah":"#8A4F7D","Marco Lindqvist":"#3E7B5B","Aisha Karim":"#A27B36"};
+const initials = n => n.split(' ').map(x=>x[0]).join('');
+const RULES = JSON.parse(JSON.stringify(DATA.rules));
+const DEFAULTS = JSON.parse(JSON.stringify(DATA.rules.map(r=>r.params)));
+const P = id => RULES.find(r=>r.id===id).params;
+const status = {}; // brandId -> status
+let filter = 'All';
+
+/* ---------- Rule engine (same logic as the Google Sheet) ---------- */
+const ENGINE = {
+  R1: b => { const t = b.search_terms.filter(x=>x.clicks_30d>=P('R1').min_clicks && x.orders_30d===0);
+             return {fire:t.length>0, impact:t.reduce((s,x)=>s+x.spend_30d,0), detail:t}; },
+  R2: b => { const over = b.acos_14d - b.breakeven_acos; const f = over > P('R2').margin_pts;
+             return {fire:f, impact:f? over/100*b.ad_sales_30d:0, detail:{over}}; },
+  R3: b => { const gap = b.lead_time_days + P('R3').buffer_days - b.days_cover; const f = gap>0;
+             const lost = Math.max(b.lead_time_days - b.days_cover, 1);
+             return {fire:f, impact:f? lost * (b.monthly_revenue*(b.hero_share||1)/30*b.net_margin) * 1.15 : 0, detail:{gap,lost}}; },
+  R4: b => { const drop = (b.cvr_4w-b.cvr_now)/b.cvr_4w*100; const f = drop > P('R4').drop_pct;
+             return {fire:f, impact:f? b.sessions_30d*(b.cvr_4w-b.cvr_now)/100*b.aov*b.net_margin:0, detail:{drop}}; },
+  R5: b => { const d = b.buybox_30d-b.buybox_now; const f = d > P('R5').drop_pts;
+             return {fire:f, impact:f? d/100*b.monthly_revenue*b.net_margin:0, detail:{d}}; },
+  R6: b => { const p = (b.promos||[]).filter(x=>x.stack_pct>P('R6').max_stack);
+             return {fire:p.length>0, impact:p.reduce((s,x)=>s+x.units_30d*b.aov*(x.stack_pct-P('R6').max_stack)/100,0), detail:p}; },
+  R7: b => { const o = b.return_rate-b.return_benchmark; const f = o > P('R7').over_pts;
+             return {fire:f, impact:f? o/100*b.monthly_revenue*0.5:0, detail:{o}}; },
+  R8: b => { const s = (b.suppressed||[]).filter(x=>x.hours>P('R8').hours);
+             return {fire:s.length>0, impact:s.reduce((t,x)=>t+x.revenue_share*b.monthly_revenue*b.net_margin,0), detail:s}; },
+};
+function check(b){
+  const res = RULES.map(r=>({rule:r, ...ENGINE[r.id](b)}));
+  res.sort((a,c)=>c.impact-a.impact);
+  const top = res.find(x=>x.fire) || null;
+  return {b, res, top};
+}
+function runAll(){ return DATA.brands.map(check).sort((a,c)=>(c.top?c.top.impact:0)-(a.top?a.top.impact:0)); }
+
+/* ---------- Plain-language evidence ---------- */
+function evidence(r, b){
+  const d = r.detail;
+  switch(r.rule.id){
+    case 'R1': return `${d.length} search terms took ${d.reduce((s,x)=>s+x.clicks_30d,0)} clicks and no orders in 30 days`;
+    case 'R2': return `ACoS ${b.acos_14d.toFixed(1)}% against break-even ${b.breakeven_acos.toFixed(1)}%`;
+    case 'R3': return `${b.hero}: ${b.days_cover} days of stock, restock takes ${b.lead_time_days}`;
+    case 'R4': return `Conversion ${b.cvr_now.toFixed(1)}%, down from ${b.cvr_4w.toFixed(1)}% (4-week average)`;
+    case 'R5': return `Buy Box ${b.buybox_now.toFixed(0)}%, down from ${b.buybox_30d.toFixed(0)}%`;
+    case 'R6': return `${d[0].promos.length} promotions stacked on ${d[0].product}, ${d[0].stack_pct}% off`;
+    case 'R7': return `Returns ${b.return_rate.toFixed(1)}% against a ${b.return_benchmark.toFixed(1)}% category norm`;
+    case 'R8': return `${d[0].product} suppressed for ${d[0].hours} hours: ${d[0].reason.toLowerCase()}`;
+  }
+}
+function drafts(r, b){
+  const first = b.consultant.split(' ')[0], amt = fmt(r.impact), d = r.detail;
+  const map = {
+    R1:()=>[`Hi ${first}, ${b.name} is spending ${fmt(r.impact)} a month on ${d.length} search terms that haven't sold once in 30 days (${d.slice(0,3).map(x=>'"'+x.term+'"').join(', ')} and ${d.length-3} more).\n\nSuggested fix: add them as negative exact matches today and move the budget to the 5 terms converting above 10%. I've put the full list in the brand's tab.\n\nOnce you mark it done, I'll re-check spend and orders in 14 days.`,
+        `Hi team, quick one from your weekly check. About ${amt} a month of ad spend is going to searches that have never turned into a sale. We'd like to block ${d.length} of them today and put that budget behind the searches that already sell. No action needed on your side, we'll share the result in two weeks.`],
+    R2:()=>[`Hi ${first}, ${b.name}'s ACoS has been ${b.acos_14d.toFixed(1)}% for 14 days, ${(b.acos_14d-b.breakeven_acos).toFixed(1)} points above break-even. That's roughly ${amt} a month of ad spend that isn't paying for itself.\n\nSuggested fix: cut bids 20% on the bottom fifth of targets by ACoS and pause top-of-search placement where it's above break-even. I'll re-measure in 14 days.`,
+        `Hi team, your ads are currently costing more than the profit they bring in on part of the account. We're trimming bids on the weakest targets this week. Expect ad spend to drop slightly while profit goes up. We'll show you the before and after in two weeks.`],
+    R3:()=>[`Hi ${first}, urgent on ${b.name}: ${b.hero} has ${b.days_cover} days of stock and the restock takes ${b.lead_time_days}. If nothing changes it's out for about ${d.lost} days, which is roughly ${amt} in lost profit plus the ranking hit.\n\nSuggested fix: reorder today, scale ads on it back by half to stretch the stock, and ask the client about a partial air shipment.`,
+        `Hi team, heads up: at the current pace your ${b.hero} will sell out before the next shipment lands. Can you confirm today whether we can place the reorder and split part of it into an air shipment? In the meantime we'll slow the ads on it slightly so the stock lasts longer.`],
+    R4:()=>[`Hi ${first}, ${b.name}'s conversion rate has dropped to ${b.cvr_now.toFixed(1)}% from a 4-week average of ${b.cvr_4w.toFixed(1)}%. At current traffic that's about ${amt} a month in lost profit.\n\nSuggested fix: check price, Buy Box, new reviews and any main image change in the last 14 days. If none explain it, start a main image A/B test this week.`,
+        `Hi team, fewer visitors than usual are buying after landing on your main product page. We're checking what changed in the last two weeks (price, reviews, images) and will come back with one clear fix by Thursday.`],
+    R5:()=>[`Hi ${first}, ${b.name} is winning the Buy Box ${b.buybox_now.toFixed(0)}% of the time, down from ${b.buybox_30d.toFixed(0)}%. That's about ${amt} a month in profit going to someone else.\n\nSuggested fix: check the offer listing for new sellers today. If it's a hijacker, file the brand report. If not, review the repricer floor.`,
+        `Hi team, another seller has started winning sales on your listing. We're checking whether it's an unauthorised reseller and will file a brand report today if so. We'll keep you posted.`],
+    R6:()=>[`Hi ${first}, ${b.name} has ${d[0].promos.join(' + ')} all live on ${d[0].product}. Stacked, that's ${d[0].stack_pct}% off, so some orders are close to zero margin. It's costing around ${amt} a month.\n\nSuggested fix: end the coupon today and keep the single deepest deal.`,
+        `Hi team, three discounts are currently stacking on your ${d[0].product}, so some customers are getting ${d[0].stack_pct}% off. We recommend ending the coupon today and keeping one deal. Can you confirm by end of day?`],
+    R7:()=>[`Hi ${first}, ${b.name}'s return rate is ${b.return_rate.toFixed(1)}% against a category norm of ${b.return_benchmark.toFixed(1)}%. That's about ${amt} a month.\n\nSuggested fix: pull the return reasons report. If one reason is over 40%, fix that claim, size chart or image first.`,
+        `Hi team, returns are running higher than normal for your category. We're reading through the return reasons this week and will come back with the one listing change most likely to bring them down.`],
+    R8:()=>[`Hi ${first}, ${d[0].product} at ${b.name} has been suppressed for ${d[0].hours} hours (${d[0].reason.toLowerCase()}). It normally makes ${Math.round(d[0].revenue_share*100)}% of the brand's sales, about ${amt} a month in profit.\n\nSuggested fix: add the missing attribute and resubmit today.`,
+        `Hi team, one of your listings is currently hidden from shoppers because Amazon flagged a missing detail. We're fixing and resubmitting it today and will confirm once it's live again.`],
+  };
+  return map[r.rule.id]();
+}
+
+/* ---------- Today ---------- */
+function renderSeg(){
+  const opts = ['All', ...DATA.consultants];
+  $('#seg').innerHTML = opts.map(o=>`<button aria-pressed="${o===filter}" data-f="${o}">${o==='All'?'All':o.split(' ')[0]}</button>`).join('');
+  $('#seg').querySelectorAll('button').forEach(bt=>bt.onclick=()=>{filter=bt.dataset.f; renderSeg(); renderQueue();});
+}
+function chipFor(id){
+  const s = status[id] || 'new';
+  return {new:'<span class="chip new">New</span>', prog:'<span class="chip prog">Fix started</span>', done:'<span class="chip done">Done</span>', ok:'<span class="chip ok">All clear</span>'}[s];
+}
+function renderQueue(scanIdx){
+  const all = runAll();
+  const rows = all.filter(x=>filter==='All'||x.b.consultant===filter);
+  const max = Math.max(...all.map(x=>x.top?x.top.impact:0),1);
+  const q = $('#queue');
+  q.querySelectorAll('.qr').forEach(n=>n.remove());
+  rows.forEach((x,i)=>{
+    const el = document.createElement('div');
+    el.className = 'qr'; el.tabIndex = 0; el.setAttribute('role','button');
+    const imp = x.top?x.top.impact:0;
+    if(!x.top) status[x.b.id] = 'ok';
+    el.innerHTML = `<span class="rank">${all.indexOf(x)+1}</span>
+      <div class="bn"><b>${x.b.name}</b><span>${x.b.category}</span></div>
+      <div class="why c3">${x.top?`<b>${x.top.rule.name}</b><span>${evidence(x.top,x.b)}</span>`:'<b>No leak above threshold</b><span>All 8 checks passed</span>'}</div>
+      <div class="who c4"><span class="av" style="background:${COLORS[x.b.consultant]}">${initials(x.b.consultant)}</span>${x.b.consultant.split(' ')[0]}</div>
+      <div class="val">${x.top?`<b>${fmt(imp)} <small>/ month</small></b><div class="track"><i style="width:${imp/max*100}%"></i></div>`:'<b style="color:var(--mute);font-weight:500;font-size:14px">Nothing to fix</b>'}</div>
+      <div class="c6">${chipFor(x.b.id)}</div>`;
+    el.onclick = ()=>openBrand(x.b.id);
+    el.onkeydown = e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBrand(x.b.id);}};
+    q.appendChild(el);
+  });
+  const leaks = all.filter(x=>x.top);
+  const total = leaks.reduce((s,x)=>s+x.top.impact,0);
+  $('#leadS').innerHTML = `${DATA.brands.length} brands checked at 07:00. <em>${leaks.length}</em> have a leak worth fixing today, worth <em>${fmt(total)}</em> a month in profit.`;
+  const biggest = leaks[0];
+  $('#leadM').textContent = biggest ? `Biggest single leak: ${biggest.b.name}, ${biggest.top.rule.name.toLowerCase()}.` : '';
+  $('#st-checks').textContent = (DATA.brands.length*RULES.length).toLocaleString();
+  $('#nb-today').textContent = leaks.filter(x=>(status[x.b.id]||'new')==='new').length;
+  return all;
+}
+
+/* ---------- Drawer ---------- */
+function spark(vals, color){
+  const w=620,h=120,p=8, mx=Math.max(...vals)*1.05, mn=Math.min(...vals)*0.92;
+  const pts = vals.map((v,i)=>[p+i*(w-2*p)/(vals.length-1), h-p-(v-mn)/(mx-mn)*(h-2*p)]);
+  const d = pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+    <path d="${d} L${w-p} ${h} L${p} ${h} Z" fill="${color}" opacity=".08"/><path d="${d}" fill="none" stroke="${color}" stroke-width="2.2"/>
+    ${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3" fill="#fff" stroke="${color}" stroke-width="1.6"/>`).join('')}</svg>`;
+}
+function detailBlock(r,b){
+  const d=r.detail;
+  if(r.rule.id==='R1') return `<table><thead><tr><th>Search term</th><th class="r">Clicks</th><th class="r">Orders</th><th class="r">Spend, 30 days</th></tr></thead><tbody>
+    ${b.search_terms.slice().sort((a,c)=>c.spend_30d-a.spend_30d).slice(0,12).map(t=>`<tr class="${t.clicks_30d>=P('R1').min_clicks&&t.orders_30d===0?'flag':''}"><td>${t.term}</td><td class="r">${t.clicks_30d}</td><td class="r">${t.orders_30d}</td><td class="r">${fmt(t.spend_30d)}</td></tr>`).join('')}</tbody></table>`;
+  if(r.rule.id==='R3'){ const pct = Math.min(b.days_cover/(b.lead_time_days+P('R3').buffer_days),1)*100;
+    return `<div style="display:grid;gap:8px"><div style="display:flex;justify-content:space-between;font-size:13.5px"><span>${b.days_cover} days of stock left</span><span>${b.lead_time_days} day restock + ${P('R3').buffer_days} day buffer</span></div>
+    <div class="track" style="height:14px;border-radius:7px"><i style="width:${pct}%;background:var(--rust)"></i></div>
+    <p class="note" style="margin:4px 0 0">Sales over the last 8 weeks</p>${spark(b.weekly_sales,'#B8432F')}</div>`; }
+  return `<p class="note" style="margin:0 0 4px">Sales over the last 8 weeks</p>${spark(b.weekly_sales,'#A27B36')}`;
+}
+function openBrand(id){
+  const x = check(DATA.brands.find(b=>b.id===id)); const b = x.b, r = x.top;
+  const max = Math.max(...x.res.map(y=>y.impact),1);
+  const dr = $('#drawer');
+  const dm = r?drafts(r,b):null;
+  dr.innerHTML = `<div class="dh"><button class="x" aria-label="Close" id="dx">×</button>
+      <h3 id="dTitle">${b.name}</h3><p>${b.category} · ${fmt(b.monthly_revenue)} monthly sales · ${Math.round(b.net_margin*100)}% net margin · ${b.consultant}</p></div>
+    <div class="db">
+      ${r?`<div class="card one"><h4>The one thing to fix this week</h4><div class="big">${fmt(r.impact)} <small>profit a month</small></div>
+        <p><b style="color:var(--text)">${r.rule.name}.</b> ${evidence(r,b)}.</p></div>`:`<div class="card one"><h4>All clear</h4><p>No rule is above its threshold for this brand today.</p></div>`}
+      <div class="card"><h4>Every check, ranked by profit at stake</h4><div class="rl">
+        ${x.res.map(y=>`<div class="${y.fire?'':'off'}"><span>${y.rule.id} ${y.rule.name}</span><div class="track"><i style="width:${y.impact/max*100}%"></i></div><span class="n">${y.fire?fmt(y.impact):'Pass'}</span></div>`).join('')}
+      </div></div>
+      ${r?`<div class="card"><h4>Evidence</h4>${detailBlock(r,b)}</div>
+      <div class="card"><h4>Fix</h4><ol class="steps"><li>${r.rule.fix}</li><li>Mark the fix done here. The check re-measures automatically 14 days later.</li><li>Owner: ${r.rule.owner}, reviewed by ${b.consultant}.</li></ol></div>
+      <div class="card"><h4>Messages, ready to approve</h4>
+        <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="0">To ${b.consultant.split(' ')[0]} on Slack</button><button role="tab" aria-selected="false" data-t="1">To the client</button></div>
+        <div class="msgh" id="mh"></div><div class="msg" id="mt"></div>
+        <div class="row"><button class="btn gold" id="approve">Approve and send</button><button class="btn" id="copy">Copy</button><button class="btn" id="markdone">Mark fix done</button></div>
+      </div>`:''}
+    </div>`;
+  let tab=0;
+  const paint=()=>{ if(!r) return;
+    $('#mh').innerHTML = tab===0?`<span class="av" style="background:${COLORS[b.consultant]}">${initials(b.consultant)}</span><span>To <b>${b.consultant}</b> in #${b.name.toLowerCase().replace(/[^a-z]+/g,'-').replace(/-$/,'')}</span>`:`<span class="av" style="background:#5B5E66">${b.name[0]}</span><span>To <b>${b.name}</b>, client channel</span>`;
+    $('#mt').textContent = dm[tab];
+    dr.querySelectorAll('.tabs button').forEach(t=>t.setAttribute('aria-selected', String(+t.dataset.t===tab)));
+  };
+  paint();
+  dr.querySelectorAll('.tabs button').forEach(t=>t.onclick=()=>{tab=+t.dataset.t;paint();});
+  if(r){
+    $('#approve').onclick=()=>{status[id]='prog'; toast(tab===0?`Sent to ${b.consultant.split(' ')[0]} on Slack. Status set to Fix started.`:`Sent to ${b.name}. Status set to Fix started.`); renderQueue();};
+    $('#copy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(dm[tab]); toast('Message copied');};
+    $('#markdone').onclick=()=>{status[id]='done'; toast('Fix marked done. Re-measure booked for 14 days from today.'); renderQueue();};
+  }
+  $('#dx').onclick=closeDrawer;
+  dr.classList.add('on'); dr.setAttribute('aria-hidden','false'); $('#scrim').classList.add('on');
+  setTimeout(()=>$('#dx').focus(),50);
+}
+function closeDrawer(){ $('#drawer').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); $('#scrim').classList.remove('on'); }
+$('#scrim').onclick=closeDrawer;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
+
+/* ---------- Run checks animation ---------- */
+$('#run').onclick = ()=>{
+  const bt=$('#run'); bt.disabled=true; const rows=[...document.querySelectorAll('.qr')]; let i=0;
+  bt.textContent='Checking 0 of '+DATA.brands.length;
+  const step=()=>{ if(i<rows.length){ rows[i].classList.remove('scan'); void rows[i].offsetWidth; rows[i].classList.add('scan'); i++; bt.textContent=`Checking ${i} of ${rows.length}`; setTimeout(step,140);} else { renderQueue(); bt.disabled=false; bt.textContent='Run checks now'; const t=new Date(); toast(`${DATA.brands.length*RULES.length} checks run across ${DATA.brands.length} brands`);} };
+  step();
+};
+
+/* ---------- Rules ---------- */
+function ruleHits(id){ return DATA.brands.filter(b=>ENGINE[id](b).fire).length; }
+function renderRules(){
+  $('#rules').innerHTML = RULES.map(r=>{
+    const key = Object.keys(r.params)[0];
+    const sent = r.plain.replace('{'+key+'}', `<input type="number" min="0" step="1" value="${r.params[key]}" data-r="${r.id}" data-k="${key}" aria-label="${r.name} threshold">`);
+    const impact = DATA.brands.reduce((s,b)=>s+ENGINE[r.id](b).impact,0);
+    return `<div class="rule" id="rule-${r.id}"><div class="id">${r.id}</div>
+      <div><h3>${r.name}</h3><div class="sent">${sent}</div><div class="meta">${r.area}. Owned by the ${r.owner}. Fix: ${r.fix}</div></div>
+      <div class="hits"><b class="num" id="hit-${r.id}">${ruleHits(r.id)}</b><span>brands flagged<br><span id="imp-${r.id}">${fmt(impact)}</span> a month</span></div></div>`;
+  }).join('');
+  $('#rules').querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{
+    const v = parseFloat(inp.value); if(isNaN(v)) return;
+    RULES.find(r=>r.id===inp.dataset.r).params[inp.dataset.k]=v;
+    const id=inp.dataset.r;
+    $('#hit-'+id).textContent = ruleHits(id);
+    $('#imp-'+id).textContent = fmt(DATA.brands.reduce((s,b)=>s+ENGINE[id](b).impact,0));
+    const card=$('#rule-'+id); card.classList.remove('changed'); void card.offsetWidth; card.classList.add('changed');
+    renderQueue(); renderScoreboard();
+  }));
+}
+$('#resetRules').onclick=()=>{ RULES.forEach((r,i)=>r.params=JSON.parse(JSON.stringify(DEFAULTS[i]))); renderRules(); renderQueue(); renderScoreboard(); toast('Rules reset to the values the team agreed'); };
+
+/* ---------- Fixes ---------- */
+const RN = id => DATA.rules.find(r=>r.id===id).name;
+function renderFixes(){
+  const f = DATA.fix_log; const rec = f.reduce((s,x)=>s+x.profit_after-x.profit_before,0);
+  const avg = f.reduce((s,x)=>s+(x.profit_after-x.profit_before)/x.profit_before,0)/f.length*100;
+  $('#st-rec').textContent = fmt(rec);
+  $('#fxk').innerHTML = `<div class="card kpi"><b>${fmt(rec)}</b><span>extra monthly profit from 8 completed fixes</span></div>
+    <div class="card kpi"><b>+${avg.toFixed(0)}%</b><span>average profit lift per fixed brand</span></div>
+    <div class="card kpi"><b>8 of 8</b><span>fixes confirmed by the 14-day re-check</span></div>`;
+  const stuck = DATA.open_fixes;
+  $('#st-stuck').textContent = stuck.filter(s=>s.status==='Stuck').length;
+  $('#stuckList').innerHTML = stuck.map(s=> s.status==='Stuck'
+    ? `<div class="stuck"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>${s.brand}</b><span class="chip stuck">Stuck ${s.days} days</span><span class="note">${RN(s.rule)}</span></div><p>Blocker: ${s.blocker}.</p><p><b style="color:var(--text)">Suggested fix:</b> ${s.suggested}</p></div>`
+    : `<div style="display:flex;gap:10px;align-items:center;padding:6px 0 6px 17px;flex-wrap:wrap"><b>${s.brand}</b><span class="chip prog">In progress, day ${s.days}</span><span class="note">${RN(s.rule)}</span></div>`).join('');
+  const mx = Math.max(...f.map(x=>x.profit_after));
+  $('#fixList').innerHTML = f.map(x=>`<div class="fx"><div><b>${x.brand}</b><div class="note">${RN(x.rule)}, done ${new Date(x.done).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</div></div>
+    <div class="ba">${x.before} <span aria-hidden="true">›</span> <b>${x.after}</b></div>
+    <div class="pb"><div class="track b"><i style="width:${x.profit_before/mx*100}%"></i></div><div class="track a"><i style="width:${x.profit_after/mx*100}%"></i></div></div>
+    <div style="text-align:right"><b class="num" style="color:var(--leaf)">+${fmt(x.profit_after-x.profit_before)}</b><div class="note">a month</div></div></div>`).join('');
+}
+
+/* ---------- Retention ---------- */
+function renderRetention(){
+  const R = DATA.retention, q=R.quick_win, n=R.no_quick_win;
+  const card=(t,c,accent)=>`<div class="card"><h4 style="display:flex;align-items:center;gap:8px"><i style="width:10px;height:10px;border-radius:50%;background:${accent};display:inline-block"></i>${t}</h4>
+    <div class="g3" style="gap:10px"><div class="kpi"><b>${c.monthly_churn}%</b><span>monthly churn</span></div><div class="kpi"><b>${c.yearly_churn}%</b><span>yearly churn</span></div><div class="kpi"><b>${c.avg_lifetime_months}</b><span>months average lifetime</span></div></div>
+    <p class="note" style="margin:10px 0 0">${c.clients} clients, ${c.churned} left, ${c.client_months} client-months observed.</p></div>`;
+  $('#cohorts').innerHTML = card('Quick win in the first 30 days', q, 'var(--gold2)') + card('No quick win in the first 30 days', n, '#9A9DA6');
+  const W=720,H=280,L=44,B=34,T=14,Rr=70;
+  const x=i=>L+i*(W-L-Rr)/12, y=v=>T+(100-v)/60*(H-T-B);
+  let g='';
+  [100,90,80,70,60,50,40].forEach(v=>{g+=`<line x1="${L}" x2="${W-Rr}" y1="${y(v)}" y2="${y(v)}" stroke="#ECEDF0"/><text x="${L-8}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="#8A8D96" font-family="Public Sans, system-ui, sans-serif">${v}%</text>`;});
+  for(let i=0;i<=12;i+=3) g+=`<text x="${x(i)}" y="${H-10}" font-size="11" text-anchor="middle" fill="#8A8D96" font-family="Public Sans, system-ui, sans-serif">${i===0?'Joined':'Month '+i}</text>`;
+  const line=(s,c,w)=>{const pts=[[x(0),y(100)],...s.map((v,i)=>[x(i+1),y(v)])]; return `<path d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`+`<circle cx="${pts[12][0]}" cy="${pts[12][1]}" r="4" fill="${c}"/><text x="${pts[12][0]+10}" y="${pts[12][1]+4}" font-size="13" font-weight="700" fill="${c}" font-family="Schibsted Grotesk, system-ui, sans-serif">${s[11]}%</text>`;};
+  $('#surv').innerHTML = g + line(n.survival,'#9A9DA6',2.2) + line(q.survival,'#A27B36',3);
+}
+
+/* ---------- Scoreboard ---------- */
+function renderScoreboard(){
+  const all = runAll(); const leaks = all.filter(x=>x.top); const total = leaks.reduce((s,x)=>s+x.top.impact,0);
+  const rec = DATA.fix_log.reduce((s,x)=>s+x.profit_after-x.profit_before,0);
+  const R = DATA.retention;
+  const stuck = DATA.open_fixes.filter(s=>s.status==='Stuck');
+  $('#slack').innerHTML = `<div class="ch">#ops-leadership <span>Monday 4 January, 08:00</span></div>
+    <div class="bd"><div class="bot"><svg width="22" height="22" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="10.5" fill="none" stroke="#5A5D66" stroke-width="2"/><path d="M17 17 L26.5 11" stroke="#B99048" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div><div class="nm">Quick Win Radar <small>APP 08:00</small></div><div class="tx">
+      <b>Weekly scoreboard, 28 Dec to 3 Jan</b>
+      <h5>This week</h5><ul>
+        <li>${(DATA.brands.length*RULES.length*7).toLocaleString()} checks run across ${DATA.brands.length} brands</li>
+        <li>${leaks.length} open leaks worth ${fmt(total)} a month. Top three: ${leaks.slice(0,3).map(x=>`${x.b.name} (${fmt(x.top.impact)})`).join(', ')}</li>
+        <li>8 fixes confirmed by the 14-day re-check, adding ${fmt(rec)} a month in client profit</li></ul>
+      <h5>Stuck, with a suggested fix</h5><ul>${stuck.map(s=>`<li><b>${s.brand}</b>, ${s.days} days: ${s.blocker.charAt(0).toLowerCase()+s.blocker.slice(1)}. ${s.suggested}</li>`).join('')}</ul>
+      <h5>Retention</h5><ul><li>Clients with a quick win in their first 30 days churn ${R.quick_win.monthly_churn}% a month against ${R.no_quick_win.monthly_churn}% without one. Average lifetime ${R.quick_win.avg_lifetime_months} months against ${R.no_quick_win.avg_lifetime_months}.</li></ul>
+      <h5>Decision needed</h5><ul><li>Make a confirmed quick win part of every new client's first 30 days. It's the clearest retention lever in the data.</li></ul>
+    </div></div></div>`;
+}
+$('#postSb').onclick=()=>toast('Scoreboard posted to #ops-leadership');
+
+/* ---------- Tests ---------- */
+function testEngine(t){
+  const base = {search_terms:[],acos_14d:0,breakeven_acos:100,ad_sales_30d:0,days_cover:999,lead_time_days:0,monthly_revenue:0,net_margin:0,cvr_4w:1,cvr_now:1,sessions_30d:0,aov:0,buybox_30d:0,buybox_now:0,promos:[],return_rate:0,return_benchmark:0,suppressed:[]};
+  const i=t.input, b=Object.assign({},base,i);
+  if(i.terms) b.search_terms=i.terms.map(x=>Object.assign({term:'test'},x));
+  if(t.rule==='R6') b.promos=[{product:'Test',promos:['A','B','C'],stack_pct:i.stack_pct,units_30d:i.units_30d}];
+  if(t.rule==='R8') b.suppressed=[{product:'Test',hours:i.hours,reason:'Test',revenue_share:i.revenue_share}];
+  const saved = JSON.parse(JSON.stringify(RULES.map(r=>r.params)));
+  RULES.forEach((r,k)=>r.params=JSON.parse(JSON.stringify(DEFAULTS[k])));
+  const out = ENGINE[t.rule](b);
+  RULES.forEach((r,k)=>r.params=saved[k]);
+  const pass = out.fire===t.expect_fire && Math.abs(out.impact - t.expect_impact) < 0.5;
+  return {out, pass};
+}
+function renderTests(ran){
+  $('#tests').innerHTML = `<div class="tr h"><span></span><span>Test account</span><span class="c3">Rule</span><span class="c4">Expected</span><span class="c5">Engine result</span><span>Result</span></div>` +
+    DATA.tests.map((t,i)=>{ const r = ran?testEngine(t):null;
+      return `<div class="tr" id="t${i}"><span class="tick ${r?(r.pass?'pass':'fail'):''}">${r?(r.pass?'<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>':'!'):''}</span>
+      <span>${t.name}</span><span class="c3 num">${t.rule}</span>
+      <span class="c4">${t.expect_fire?'Fires, '+fmt(t.expect_impact):'Does not fire'}</span>
+      <span class="c5">${r?(r.out.fire?'Fires, '+fmt(r.out.impact):'Does not fire'):'<span class="note">Not run yet</span>'}</span>
+      <span>${r?(r.pass?'<span class="chip done">Pass</span>':'<span class="chip stuck">Fail</span>'):'<span class="chip ok">Waiting</span>'}</span></div>`;}).join('');
+}
+$('#runTests').onclick=()=>{
+  const bt=$('#runTests'); bt.disabled=true; renderTests(false); let i=0;
+  const step=()=>{ if(i<DATA.tests.length){ const t=DATA.tests[i], r=testEngine(t), row=$('#t'+i);
+      row.querySelector('.tick').className='tick '+(r.pass?'pass':'fail'); row.querySelector('.tick').innerHTML=r.pass?'<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>':'!';
+      row.children[4].innerHTML = r.out.fire?'Fires, '+fmt(r.out.impact):'Does not fire';
+      row.children[5].innerHTML = r.pass?'<span class="chip done">Pass</span>':'<span class="chip stuck">Fail</span>';
+      i++; setTimeout(step,260);} else { bt.disabled=false; const p=DATA.tests.filter(t=>testEngine(t).pass).length; $('#testSum').textContent=`${p} of ${DATA.tests.length} passed against the agreed thresholds. Last run ${new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}.`; toast(`${p} of ${DATA.tests.length} tests passed`);} };
+  step();
+};
+
+/* ---------- Routing / toast ---------- */
+let tt; function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2600); }
+function route(){
+  const v = (location.hash||'#today').slice(1);
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on', s.id==='v-'+v));
+  document.querySelectorAll('.nav a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.v===v) || a.dataset.v===v && a.setAttribute('aria-current','page'));
+  document.querySelectorAll('.nav a').forEach(a=>{ if(a.dataset.v===v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  if(!document.getElementById('v-'+v)) { location.hash='#today'; }
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+renderSeg(); renderQueue(); renderRules(); renderFixes(); renderRetention(); renderScoreboard(); renderTests(false); route();
+</script>
+</body>
+</html>
