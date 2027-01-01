@@ -154,6 +154,10 @@ tr.flag td{color:var(--rust)}
 .rule .hits{text-align:right}
 .rule .hits b{font-family:var(--display);font-size:20px;display:block;font-variant-numeric:tabular-nums}
 .rule .hits span{font-size:12.5px;color:var(--slate)}
+.flg{grid-column:2 / -1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mute)}
+.flg button{border:1px solid var(--line);background:#FBFBFC;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;color:var(--text)}
+.flg button:hover{border-color:var(--gold2)}
+.flg button span{color:var(--gold);margin-left:6px;font-family:var(--display)}
 .changed{animation:pulse .9s}
 @keyframes pulse{0%{background:var(--goldlt)}100%{background:transparent}}
 
@@ -3196,6 +3200,12 @@ function paintCalc(){
 
 /* ---------- Rules ---------- */
 function ruleHits(id){ return DATA.brands.filter(b=>ENGINE[id](b).fire).length; }
+function flagList(id){
+  const hit = DATA.brands.map(b=>({b, r:ENGINE[id](b)})).filter(x=>x.r.fire).sort((a,c)=>c.r.impact-a.r.impact);
+  const el=$('#flg-'+id); if(!el) return;
+  el.innerHTML = hit.length ? 'Flagged:' + hit.map(x=>`<button data-b="${x.b.id}">${x.b.name}<span>${fmt(x.r.impact)}</span></button>`).join('') : 'No brands flagged at this number';
+  el.querySelectorAll('button').forEach(bt=>bt.onclick=()=>openBrand(bt.dataset.b));
+}
 function renderRules(){
   $('#rules').innerHTML = RULES.map(r=>{
     const key = Object.keys(r.params)[0];
@@ -3203,14 +3213,16 @@ function renderRules(){
     const impact = DATA.brands.reduce((s,b)=>s+ENGINE[r.id](b).impact,0);
     return `<div class="rule" id="rule-${r.id}"><div class="id">${r.id}</div>
       <div><h3>${r.name}</h3><div class="sent">${sent}</div><div class="meta">${r.area}. Owned by the ${r.owner}. Fix: ${r.fix}</div></div>
-      <div class="hits"><b class="num" id="hit-${r.id}">${ruleHits(r.id)}</b><span>brands flagged<br><span id="imp-${r.id}">${fmt(impact)}</span> a month</span></div></div>`;
+      <div class="hits"><b class="num" id="hit-${r.id}">${ruleHits(r.id)}</b><span>brands flagged<br><span id="imp-${r.id}">${fmt(impact)}</span> a month</span></div>
+      <div class="flg" id="flg-${r.id}"></div></div>`;
   }).join('');
+  RULES.forEach(r=>flagList(r.id));
   $('#rules').querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{
     const v = parseFloat(inp.value); if(isNaN(v)) return;
     RULES.find(r=>r.id===inp.dataset.r).params[inp.dataset.k]=v;
     const id=inp.dataset.r;
     $('#hit-'+id).textContent = ruleHits(id);
-    $('#imp-'+id).textContent = fmt(DATA.brands.reduce((s,b)=>s+ENGINE[id](b).impact,0));
+    $('#imp-'+id).textContent = fmt(DATA.brands.reduce((s,b)=>s+ENGINE[id](b).impact,0)); flagList(id);
     const card=$('#rule-'+id); card.classList.remove('changed'); void card.offsetWidth; card.classList.add('changed');
     renderQueue(); renderScoreboard(); paintCalc();
   }));
