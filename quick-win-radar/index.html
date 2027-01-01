@@ -27,7 +27,8 @@ button{cursor:pointer}
 
 /* Shell */
 .app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
-.rail{background:var(--ink);color:#C9CBD2;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:22px 14px 18px}
+.rail{background:var(--ink);color:#C9CBD2;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:22px 14px 18px;overflow-y:auto}
+@media (max-height:700px) and (min-width:821px){.ws{display:none}.brand{padding-bottom:14px}.nav a{padding:7px 10px}.conn{padding-top:10px;gap:4px}}
 .brand{display:flex;align-items:center;gap:10px;padding:0 8px 22px}
 .brand svg{flex:none}
 .brand b{font-family:var(--display);font-weight:800;font-size:17px;color:#fff;letter-spacing:-.01em;display:block;line-height:1.15}
